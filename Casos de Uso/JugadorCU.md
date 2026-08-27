@@ -79,35 +79,20 @@ El sistema informa esto al usuario, y carga solo los nuevos comportamientos.
 **Escenario excepcional:**
 - No a priori
 
-## Caso de uso #5: Ver jugadores de club propio.
+## Caso de uso #5: Buscar/Listar jugadores de club propio.
 
 **Actor primario:** Usuario
 
 **Precondición**: El usuario debe estar logueado.
 
 **Escenario exitoso principal:**
-1. El usuario solicita ver los jugadores de su club.
-2. El sistema muestra los jugadores del usuario con su nombre y atributos PACSS (Power, Agility, Control, Speed, Strength).
+
+1. El usuario solicita ver los jugadores de su club, opcionalmente indicando un texto de búsqueda por nombre de usuario.
+2. El sistema busca los jugadores del club que coincidan con el texto ingresado o todos, si no se ingresó texto.
+3. El sistema muestra la lista de jugadores resultante, con su nombre y atributos PACSS.
 
 **Escenario excepcional:**
 
-2. a) El usuario no tiene jugadores creados.
-    - El sistema muestra un mensaje indicando que el club del usuario no tiene jugadores.    
-
-## Caso de uso #6: Buscar jugador de club propio.
-
-**Actor primario:** Usuario
-
-**Precondición**: El usuario debe estar logueado.
-
-**Escenario exitoso principal:**
-1. El usuario ingresa un texto de búsqueda (parcial o completo) correspondiente al nombre de un jugador.
-2. El sistema busca entre los jugadores del club del usuario aquellos cuyo nombre coincida, total o parcialmente, con el texto ingresado.
-3. El sistema muestra la lista de jugadores que coinciden con la búsqueda, con su nombre y atributos PACSS.
-
-**Escenario excepcional:**
-
-1a) El usuario no ingresa ningún texto.
-  - El sistema muestra la lista completa de jugadores del club.
 2a) Ningún jugador coincide con el texto ingresado.
-  - El sistema muestra un mensaje indicando que no se encontraron jugadores coincidentes con su búsqueda.
+  - El sistema muestra un mensaje indicando que no se encontraron jugadores que coincidan con su búsqueda.
+
