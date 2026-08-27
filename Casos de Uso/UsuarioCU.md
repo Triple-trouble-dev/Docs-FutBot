@@ -51,3 +51,17 @@
    - El sistema informa al usuario y permite un reintento (hasta 3, luego lanza timer).
 
 ---
+
+### Caso de uso #4: Cerrar Sesión
+**Actor primario:** Usuario
+
+**Precondición:** 
+El usuario debe estar logueado.
+
+**Escenario exitoso principal:**
+1. El usuario solicita cerrar su sesión.
+2. El sistema limpia sus datos de sessión y redirige a Iniciar Sesión.
+
+**Escenario excepcional:**
+
+- No a prior
