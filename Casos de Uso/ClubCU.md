@@ -62,37 +62,3 @@
 2. El sistema presenta nombre, logotipo, jugadores titulares y suplentes, PACSS de los jugadores y estadísticas sobre partidos jugados. 
 
 **Escenario excepcional:**
-
-## Caso de uso #5: Definir titulares
-
-**Actor primario:** Usuario
-
-**Precondición**: Tener jugadores creados
-
-**Escenario exitoso principal:**
-1. El usuario despliega la [lista de sus jugadores](#).
-2. El sistema le presenta los jugadores disponibles.
-3. El usuario selecciona sus tres titulares.
-4. El sistema persiste los cambios efectuados en el club.
-
-**Escenario excepcional:**
-
-3. a. El jugador seleccionado cumple otro rol (suplente).
-   * El sistema informa sobre el error y le permite al usuario quitarlo de suplente.
-  
-## Caso de uso #6: Definir suplentes
-
-**Actor primario:** Usuario
-
-**Precondición**: Tener jugadores creados
-
-**Escenario exitoso principal:**
-1. El usuario despliega la [lista de sus jugadores](#).
-2. El sistema le presenta los jugadores disponibles.
-3. El usuario selecciona sus tres suplentes.
-4. El sistema persiste los cambios efectuados en el club.
-
-**Escenario excepcional:**
-
-3. a. El jugador seleccionado cumple otro rol (titular).
-   * El sistema informa sobre el error y le permite al usuario quitarlo de titular.
