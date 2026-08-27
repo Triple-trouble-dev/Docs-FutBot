@@ -9,16 +9,17 @@
 1.  El usuario ingresa su email, una contraseña y username.
 2.  El sistema verifica los datos, genera el usuario en BBDD y redirige a la página principal.
 3.  El sistema le solicita al usuario [crear su club](#).
+4.  El sistema le solicita al usuario [crear el lineup](#).
 
 **Escenario excepcional:**
 
 2. a. Ya existe una cuenta con ese email.
    -   el sistema informa de dicho evento al usuario.
 
-3. b. El formato del email no es válido.
+   b. El formato del email no es válido.
    -   el sistema informa de dicho evento al usuario.
 
-4. c. La contraseña no cumple los criterios de seguridad.
+   c. La contraseña no cumple los criterios de seguridad.
    -   el sistema informa de dicho evento al usuario.
 
 ---
