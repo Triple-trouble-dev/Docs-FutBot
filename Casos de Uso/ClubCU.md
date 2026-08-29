@@ -1,5 +1,3 @@
-# Casos de Uso - FutBot
-
 # **Clubes**
 
 ## Caso de uso #1: Crear club

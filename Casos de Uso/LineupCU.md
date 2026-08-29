@@ -1,8 +1,6 @@
-# Casos de Uso - FutBot
+# **Lineup**
 
-## **Lineup**
-
-### Caso de uso #1: Ver Lineup
+## Caso de uso #1: Ver Lineup
 **Actor primario:** Usuario
 
 **Precondición:** El usuario debe tener un club
@@ -19,7 +17,7 @@
 
 ---
 
-### Caso de uso #2: Crear lineup
+## Caso de uso #2: Crear lineup
 
 **Actor primario:** Usuario
 
@@ -40,7 +38,7 @@
 
 ---
 
-### Caso de uso #3: Modificar posicionamientos de Lineup
+## Caso de uso #3: Modificar posicionamientos de Lineup
 **Actor primario:** Usuario
 
 **Escenario exitoso principal:**
@@ -56,7 +54,7 @@
 
 ---
 
-### Caso de uso #4: Definir titulares
+## Caso de uso #4: Definir titulares
 
 **Actor primario:** Usuario
 
@@ -75,7 +73,7 @@
 
 ---
 
-### Caso de uso #5: Definir suplentes
+## Caso de uso #5: Definir suplentes
 
 **Actor primario:** Usuario
 

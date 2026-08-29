@@ -1,6 +1,4 @@
-# Casos de Uso - FutBot
-
-## **Ligas**
+# **Ligas**
 
 ### Caso de uso #1: Crear liga
 **Actor primario:** Usuario
@@ -122,7 +120,7 @@ no hay a priori
 
 ---
 
-### Caso de uso #6: Eliminar una liga
+### Caso de uso #7: Eliminar una liga
 **Actor primario:** Usuario
 
 **Precondición:**  El usuario debe estar logueado y ser dueño de la liga.

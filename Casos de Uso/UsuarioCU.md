@@ -1,8 +1,6 @@
-# Casos de Uso - FutBot
+# **Usuario**
 
-## **Usuario**
-
-### Caso de uso #1: Registro de usuario
+## Caso de uso #1: Registro de usuario
 **Actor primario:** Usuario
 
 **Escenario exitoso principal:**
@@ -24,7 +22,7 @@
 
 ---
 
-### Caso de uso #2: Inicio de sesión
+## Caso de uso #2: Inicio de sesión
 **Actor primario:** Usuario
 
 **Escenario exitoso principal:**
@@ -38,7 +36,7 @@
 
 ---
 
-### Caso de uso #3: Cambiar Contraseña
+## Caso de uso #3: Cambiar Contraseña
 **Actor primario:** Usuario
 
 **Escenario exitoso principal:**
@@ -52,7 +50,7 @@
 
 ---
 
-### Caso de uso #4: Cerrar Sesión
+## Caso de uso #4: Cerrar Sesión
 **Actor primario:** Usuario
 
 **Precondición:** 

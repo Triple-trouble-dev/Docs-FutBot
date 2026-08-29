@@ -1,6 +1,3 @@
-# Casos de Uso - FutBot
-***
-
 # **Jugador**
 
 ## Caso de uso #1: Crear Jugador
