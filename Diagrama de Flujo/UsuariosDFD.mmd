@@ -6,21 +6,15 @@ graph TD
 
     %% Entidades externas y Almacenes
     U[Usuario]:::actor
-    U2[Usuario]:::actor
     UserDB[(BBDD Usuarios)]:::db
-    UserDB2[(BBDD Usuarios)]:::db
-    FriendDB[(BBDD Amigos)]:::db
-    Inbox[(Inbox)]:::repo
+
 
     %% Procesos (Sistema)
     PVerifyUsers((Verificar<br>Datos)):::process
     PCreateUser((Generar<br>Usuario)):::process
     PLogIn((Inicio de<br>Sesión)):::process
     PChangePass((Cambiar<br>Contraseña)):::process
-    PFindUser((Buscar<br>Usuario)):::process
-    PMakeFriend((Agregar<br>Amigo)):::process
-    PAcceptFriend((Aceptar<br>Invitacion)):::process
-    
+
 
     
 
@@ -43,18 +37,3 @@ graph TD
     PLogIn -->|Confirmacion | PChangePass
     PChangePass -->|nueva contraseña| UserDB
     UserDB -->|Confirmacion | PChangePass
-
-    %% Caso de uso Amigos #1
-    U2 -->|username| PMakeFriend
-    PMakeFriend -->|username| PFindUser
-    PFindUser -->|username| UserDB2
-    UserDB2 -->|user| PFindUser
-    PFindUser -->|user| PMakeFriend
-    PMakeFriend -->|invite| Inbox
-
-    %% Caso de uso Amigos #2
-    Inbox -->|invite| PAcceptFriend
-    PAcceptFriend -->|invite| U
-    U -->|confirmacion| PAcceptFriend
-    PAcceptFriend -->|User| FriendDB
-    PAcceptFriend -->|confirmacion| U2
