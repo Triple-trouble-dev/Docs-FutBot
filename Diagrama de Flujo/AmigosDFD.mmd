@@ -1,0 +1,51 @@
+graph TD
+    %% Definición de estilos
+    classDef actor fill:#d4e157,stroke:#9e9d24,stroke-width:2px,color:#000;
+    classDef process fill:#81d4fa,stroke:#0277bd,stroke-width:2px,color:#000;
+    classDef db fill:#ffcc80,stroke:#ef6c00,stroke-width:2px,color:#000;
+
+    %% Entidades externas y Almacenes
+    U[Usuario]:::actor
+    U2[Usuario]:::actor
+    UserDB2[(BBDD Usuarios)]:::db
+    FriendDB[(BBDD Amigos)]:::db
+    Inbox[(Inbox)]:::repo
+
+    %% Procesos (Sistema)
+    PFindUser((Buscar<br>Usuario)):::process
+    PMakeFriend((Agregar<br>Amigo)):::process
+    PAcceptFriend((Aceptar/Rechazar<br>Invitacion)):::process
+    PSearchFriend((Buscar/Listar<br>Amigos)):::process
+    PMakeAmistoso((Crear<br>amistoso)):::process
+    PAcceptAmistoso((Aceptar/Rechazar<br>amistoso)):::process
+
+    %% Caso de uso Amigos #1
+    U2 -->|username| PMakeFriend
+    PMakeFriend -->|username| PFindUser
+    PFindUser -->|username| UserDB2
+    UserDB2 -->|user| PFindUser
+    PFindUser -->|user| PMakeFriend
+    PMakeFriend -->|invite| Inbox
+
+    %% Caso de uso Amigos #2 y 3
+    Inbox -->|invite| PAcceptFriend
+    PAcceptFriend -->|invite| U
+    U -->|confirmacion| PAcceptFriend
+    PAcceptFriend -->|User| FriendDB
+    PAcceptFriend -->|confirmacion| U2
+
+    %% Caso de uso Amigos #4
+    U2 -->|"user(optional)"| PSearchFriend
+    PSearchFriend -->|"user(optional)"| FriendDB
+    FriendDB -->|List of Users| PSearchFriend
+
+    %% Caso de uso Amigos #5
+    U2 -->|username| PMakeAmistoso
+    PMakeAmistoso -->|amistosoInvite| Inbox
+
+    %% Caso de uso Amigos #6 y 7
+    Inbox -->|amistosoInvite| PAcceptAmistoso
+    PAcceptAmistoso -->|amistosoInvite| U
+    U -->|confirmacion| PAcceptAmistoso
+    PAcceptAmistoso -->|Amistoso| U
+    PAcceptAmistoso -->|confirmacion| U2

@@ -1,0 +1,60 @@
+graph TD
+    %% Definición de estilos
+    classDef actor fill:#d4e157,stroke:#9e9d24,stroke-width:2px,color:#000;
+    classDef process fill:#81d4fa,stroke:#0277bd,stroke-width:2px,color:#000;
+    classDef db fill:#ffcc80,stroke:#ef6c00,stroke-width:2px,color:#000;
+
+    %% Entidades externas y Almacenes
+    U[Usuario]:::actor
+    U2[Usuario]:::actor
+    UserDB[(BBDD Usuarios)]:::db
+    UserDB2[(BBDD Usuarios)]:::db
+    FriendDB[(BBDD Amigos)]:::db
+    Inbox[(Inbox)]:::repo
+
+    %% Procesos (Sistema)
+    PVerifyUsers((Verificar<br>Datos)):::process
+    PCreateUser((Generar<br>Usuario)):::process
+    PLogIn((Inicio de<br>Sesión)):::process
+    PChangePass((Cambiar<br>Contraseña)):::process
+    PFindUser((Buscar<br>Usuario)):::process
+    PMakeFriend((Agregar<br>Amigo)):::process
+    PAcceptFriend((Aceptar<br>Invitacion)):::process
+    
+
+    
+
+    %% Caso de uso User #1
+    U -->|email, contraseña, username| PVerifyUsers
+    PVerifyUsers -->|email, contraseña, username| PCreateUser
+    PVerifyUsers -->|email| UserDB
+    UserDB -->|Confirmacion| PVerifyUsers
+    PCreateUser -->|User| UserDB
+
+    %% Caso de uso User #2
+    U -->|email, contraseña| PLogIn
+    PLogIn -->|email, contraseña| UserDB
+    UserDB -->| Confirmacion | PLogIn
+    PLogIn -->| user_token | U
+
+    %% Caso de uso User #3
+    U -->|email, contraseña, nuevacontraseña| PChangePass
+    PChangePass -->|email, contraseña| PLogIn
+    PLogIn -->|Confirmacion | PChangePass
+    PChangePass -->|nueva contraseña| UserDB
+    UserDB -->|Confirmacion | PChangePass
+
+    %% Caso de uso Amigos #1
+    U2 -->|username| PMakeFriend
+    PMakeFriend -->|username| PFindUser
+    PFindUser -->|username| UserDB2
+    UserDB2 -->|user| PFindUser
+    PFindUser -->|user| PMakeFriend
+    PMakeFriend -->|invite| Inbox
+
+    %% Caso de uso Amigos #2
+    Inbox -->|invite| PAcceptFriend
+    PAcceptFriend -->|invite| U
+    U -->|confirmacion| PAcceptFriend
+    PAcceptFriend -->|User| FriendDB
+    PAcceptFriend -->|confirmacion| U2
