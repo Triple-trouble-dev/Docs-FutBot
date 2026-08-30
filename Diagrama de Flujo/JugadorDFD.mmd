@@ -1,0 +1,46 @@
+graph TD
+    %% Definición de estilos
+    classDef actor fill:#d4e157,stroke:#9e9d24,stroke-width:2px,color:#000;
+    classDef process fill:#81d4fa,stroke:#0277bd,stroke-width:2px,color:#000;
+    classDef db fill:#ffcc80,stroke:#ef6c00,stroke-width:2px,color:#000;
+
+    %% Entidades externas y Almacenes
+    U[Usuario]:::actor
+    JugadorDB[(BBDD Jugadores)]:::db
+
+
+    %% Procesos (Sistema)
+    PVerifyPlayer((Verificar<br>Datos)):::process
+    PCreatePlayer((Generar<br>Jugador)):::process
+    PDeletePlayer((Eliminar<br>Jugador)):::process
+    PAssignBehaviour((Asignar<br>Comportamiento)):::process
+    PListPacks((Ver<br>PACSS)):::process
+    PListPlayer((Ver<br>Jugador)):::process
+
+
+    
+
+    %% Caso de uso User #1
+    U -->|Nombre, Numero, PACSS| PVerifyPlayer
+    PVerifyPlayer -->|Nombre, Numero, PACSS| PCreatePlayer
+    PVerifyPlayer -->|Nombre, Numero| JugadorDB
+    JugadorDB -->|Count| PVerifyPlayer
+    PCreatePlayer -->|Player| JugadorDB
+
+    %% Caso de uso User #2
+    U -->|Player| PDeletePlayer
+    PDeletePlayer -->|Player| JugadorDB
+
+    %% Caso de uso User #3
+    U -->|Player, Comportamiento| PAssignBehaviour
+    PAssignBehaviour -->|Player| JugadorDB
+
+    %% Caso de uso User #4 y 5
+    U -->|Player| PListPacks
+    PListPacks -->|Player| PListPlayer
+    PListPlayer -->|Player| JugadorDB
+    JugadorDB -->|Player| PListPlayer
+    PListPlayer -->|Player_data| U
+    PListPlayer -->|Player_data| PListPacks
+    PListPacks -->|PACCS| U
+    U -->|Player| PListPlayer
