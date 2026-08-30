@@ -1,6 +1,6 @@
 # **Ligas**
 
-### Caso de uso #1: Crear liga
+## Caso de uso #1: Crear liga
 **Actor primario:** Usuario
 
 **Precondición:** El usuario debe tener un club.
@@ -22,7 +22,7 @@
    * El sistema define los campos faltantes con valores estándar.
 ---
 
-### Caso de uso #2: Buscar/Listar ligas
+## Caso de uso #2: Buscar/Listar ligas
 **Actor primario:** Usuario
 
 **Precondición:** El usuario debe estar logueado.
@@ -40,24 +40,38 @@
 
 ---
 
-### Caso de uso #3: Mostrar ranking de equipos en una liga
+## Caso de uso #3: Ver detalle de liga
 **Actor primario:** Usuario
 
-**Precondición:** El usuario debe estar logueado.
+**Precondición:** El usuario debe estar logueado. El usuario ya seleccionó la liga a consultar (Ver CU: [Buscar/Listar Ligar](#caso-de-uso-2-buscarlistar-ligas)).
 
 **Escenario exitoso principal:**
-1. El usuario [lista las ligas](#caso-de-uso-2-buscarlistar-ligas).
-2. El sistema presenta las ligas disponibles.
-3. El usuario selecciona las ligas de la cual quiere obtener información.
-4. El sistema expone nombre de la liga y equipos ordenados de mayor a menor puntaje.
-   1. Si la liga ha finalizado, el sistema también los expone.
+1. El usuario solicita ver el detalle de la liga seleccionada.
+2. El sistema muestra la información de la liga (nombre, duración de partidos, cantidad mínima y máxima de equipos, cupos actual, si es pública o privada, estado (si finalizó, no empezó aún o se está jugando)) y la opción de unirse.
 
 **Escenario excepcional:**
-no hay a priori
+
+- No a priori
 
 ---
 
-### Caso de uso #4: Comenzar liga
+
+## Caso de uso #4: Mostrar ranking de equipos en una liga
+**Actor primario:** Usuario
+
+**Precondición:** El usuario debe estar logueado. El usuario ya visualizó el 
+detalle de la liga cuyo ranking desea ver (ver CU: Ver detalle de liga).
+
+**Escenario exitoso principal:**
+1. El usuario solicita ver la tabla de posiciones de la liga.
+2. El sistema muestra los equipos de la liga ordenados de mayor a menor puntaje.
+
+**Escenario excepcional:**
+- No hay a priori
+
+---
+
+## Caso de uso #5: Comenzar liga
 **Actor primario:** Usuario
 
 **Precondición:**  El usuario debe estar logueado y ser anfitrión de la liga.
@@ -77,53 +91,52 @@ no hay a priori
 
 ---
 
-### Caso de uso #5: Ver fixture de una liga
+## Caso de uso #6: Ver fixture de una liga
 **Actor primario:** Usuario
 
-**Precondición:**  El usuario debe estar logueado.
+**Precondición:**  El usuario debe estar logueado. El usuario ya 
+visualizó el detalle de la liga cuyo fixture quiere ver (ver CU: [Ver detalle de liga](#caso-de-uso-3-ver-detalle-de-liga)).
 
 **Escenario exitoso principal:**
-1. El usuario [busca la liga](#caso-de-uso-2-buscarlistar-ligas) sobre la cuál ver el fixture.
-2. El sistema presenta las ligas disponibles.
-3. El usuario selecciona la liga liga.
-4. El sistema despliega la información sobre el fixture de la liga seleccionada.
+1. El usuario solicita ver el fixture de la liga.
+2. El sistema despliega la información sobre el fixture de la liga seleccionada.
 
 **Escenario excepcional:**
-3. El usuario selecciona una liga finalizada.
-   * El sistema informa sobre el estado de la liga y permite seleccionar otra.
+
+2. a) La liga aún no ha comenzado, aún no se generó el fixture.
+- El sistema informa que el fixture aún no está disponible.
   
 
 ---
 
-### Caso de uso #6: Unirse a una liga
+## Caso de uso #7: Unirse a una liga
 **Actor primario:** Usuario
 
-**Precondición:**  El usuario debe estar logueado y tener un club.
+**Precondición:**  El usuario debe estar logueado y tener un club. El usuario ya 
+visualizó el detalle de la liga a la que desea unirse (ver CU: [Ver detalle de liga](#caso-de-uso-3-ver-detalle-de-liga)).
 
 **Escenario exitoso principal:**
-1. El usuario [lista las ligas](#caso-de-uso-2-buscarlistar-ligas).
-2. El sistema presenta las ligas disponibles.
-3. El usuario selecciona la liga.
-4. El sistema despliega la información sobre la liga (duración, nombre y cupo).
-   1. En caso de ser privada, el sistema solicita la contraseña.
-   2. El usuario ingresa la contraseña.
-5. El sistema confirma el ingreso y persiste la información.
+1. El usuario solicita unirse a la liga.
+2. El sistema verifica que la liga tenga cupo disponible.
+3. El sistema verifica si la liga es privada.
+   3a. Si es privada, el sistema solicita la contraseña.
+   3b. El usuario ingresa la contraseña.
+4. El sistema confirma el ingreso y registra la participación del equipo en la liga.
 
 **Escenario excepcional:**
 
-3. La liga no tiene cupo.
-   * El sistema informa y permite seleccionar otra liga.
+2. a) La liga no tiene cupo.
+   * El sistema informa y no permite continuar con la unión.
 
-4. 1.La contraseña ingresada es incorrecta.
+4b. a) 1.La contraseña ingresada es incorrecta.
    * El sistema informa sobre lo ocurrido y permite un reintento.
-   * El sistema da la opción de ver las ligas públicas.
 
 ---
 
-### Caso de uso #7: Eliminar una liga
+## Caso de uso #8: Eliminar una liga
 **Actor primario:** Usuario
 
-**Precondición:**  El usuario debe estar logueado y ser dueño de la liga.
+**Precondición:**  El usuario debe estar logueado, debe ser dueño de la liga y esta debe haber finalizado.
 
 **Escenario exitoso principal:**
 1. El usuario [busca su liga](#caso-de-uso-2-buscarlistar-ligas).
