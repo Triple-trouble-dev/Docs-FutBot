@@ -1,13 +1,13 @@
 # **Clubes**
 
-## Caso de uso #1: Enviar invitación de amigo.
+## Caso de uso #1: Enviar solicitud de amistad.
 
 **Actor primario:** Usuario (emisor)
 
 **Precondición**: El usuario emisor debe estar logueado. El usuario destinatario debe existir, y no debe aparecer en el sistema ya como amigo del usuario emisor.
 
 **Escenario exitoso principal:**
-1. El usuario solicitante [busca]() al usuario destinatario y le envía una solicitud de amistad.
+1. El usuario solicitante [busca](#caso-de-uso-3-listarbuscar-amigos) al usuario destinatario y le envía una solicitud de amistad.
 2. El sistema registra la solicitud como pendiente y notifica al usuario destinatario.
 
 **Escenario excepcional:**
@@ -15,23 +15,37 @@
 - No a priori
 
 
-## Caso de uso #2: Aceptar invitación de amigo.
+## Caso de uso #2: Aceptar solicitud de amistad.
 
 **Actor primario:** Usuario (receptor)
 
-**Precondición**: El usuario receptor debe estar logueado. Debe existir una solicitud de amistad pendiente dirigida a este usuario.
+**Precondición**: El usuario receptor debe estar logueado. Debe existir una solicitud de amistad pendiente dirigida a este usuario, ya visualizada por el receptor (Ver CU: [Ver Inbox]()).
 
 **Escenario exitoso principal:**
-1. El usuario visualiza las solicitudes de amistad pendientes.
-2. El usuario acepta la solictud del usuario emisor.
-3. El sistema registra la relación de amistad entre ambos usuarios, notifica al solicitante, y registra la solicitud de amistad entre estos dos usuarios como "Aceptada".
+1. El usuario acepta la solictud del usuario emisor.
+2. El sistema registra la relación de amistad entre ambos usuarios.
+3. El sistema notifica al solicitante, y registra la solicitud como "Aceptada".
 
 **Escenario excepcional:**
 
- 2a) El usuario receptor rechaza la solicitud.
-  - El sistema descarta la solicitud (la registra como "Rechazada") y notifica al solicitante.
+- No a priori.
 
-## Caso de uso #3: Listar/Buscar amigos
+## Caso de uso #3: Rechazar solicitud de amistad.
+
+**Actor primario:** Usuario (receptor)
+
+**Precondición**: El usuario receptor debe estar logueado. Debe existir una solicitud de amistad pendiente dirigida a este usuario, ya visualizada por el receptor (Ver CU: [Ver Inbox]()).
+
+**Escenario exitoso principal:**
+1. El usuario rechaza la solictud del usuario emisor.
+2. El sistema descarta la solicitud, la registra como "Rechazada" y notifica al solicitante.
+
+**Escenario excepcional:**
+
+- No a priori.
+
+
+## Caso de uso #4: Listar/Buscar amigos
 
 **Actor primario:** Usuario
 
@@ -47,7 +61,7 @@
 2a) Ningún amigo coincide con la búsqueda, o el usuario no tiene amigos.
   - El sistema muestra un mensaje indicando que no hay resultados.
 
-## Caso de uso #4: Crear amistoso
+## Caso de uso #5: Crear amistoso
 
 **Actor primario:** Usuario (solicitante/emisor)
 
@@ -61,18 +75,35 @@
 
 - No a priori
 
-## Caso de uso #5: Aceptar amistoso
+## Caso de uso #6: Aceptar amistoso
 
 **Actor primario:** Usuario (receptor/destinatario)
 
-**Precondición**: El usuario debe estar logueado. Debe existir al menos una propuesta de amistoso pendiente dirigida al usuario.
+**Precondición**: El usuario debe estar logueado. Debe existir al menos una propuesta de amistoso pendiente dirigida al usuario, ya visualizada por el receptor (Ver CU: [Ver Inbox]()).
 
 **Escenario exitoso principal:**
-1. El usuario visualiza las propuestas de amistoso pendientes.
-2. El usuario acepta una propuesta del usuario solicitante.
-3. El sistema crea el partido amistoso, notifica al solicitante y comienza el partido.
+1. El usuario acepta la invitación del usuario solicitante.
+2. El sistema registra la invitación como "Aceptada", crea el partido amistoso, notifica al solicitante y comienza el partido.
 
 **Escenarios excepcionales:**
 
-2a) El usuario rechaza la propuesta.
-  - El sistema descarta la propuesta y notifica al solicitante.
+- No a priori
+
+
+## Caso de uso #7: Rechazar amistoso
+
+**Actor primario:** Usuario (receptor/destinatario)
+
+**Precondición**: El usuario debe estar logueado. Debe existir al menos una propuesta de amistoso pendiente dirigida al usuario, ya visualizada por el receptor (Ver CU: [Ver Inbox]()).
+
+**Escenario exitoso principal:**
+1. El usuario rechaza la invitación del usuario solicitante.
+2. El sistema descarta la invitación, la registra como "Rechazada" y notifica al solicitante.
+
+
+**Escenarios excepcionales:**
+
+- No a priori
+
+
+
