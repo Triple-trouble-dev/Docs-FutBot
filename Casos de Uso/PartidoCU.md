@@ -115,9 +115,24 @@
 
 **Escenario exitoso principal:**
 1. El usuario solicita ver el historial del club seleccionado.
-2. El sistema muestra los partidos jugados junto con su información (club rival, liga a la que pertenece el partido/amistoso y resultados).
+2. El sistema muestra los partidos jugados junto con su información (club rival, liga a la que pertenece el partido y resultados).
 
 **Escenarios excepcionales:**
 
 2. No hay partidos jugados.
-    - El sistema informa esto al usuario a través de un mensaje
+    - El sistema informa esto al usuario a través de un mensaje.
+
+## Caso de uso #9: Ver historial de partidos amistosos.
+
+**Actor primario:** Usuario
+
+**Precondición**: El usuario debe estar logueado.
+
+**Escenario exitoso principal:**
+1. El usuario solicita ver su historial de partidos amistosos.
+2. El sistema muestra los partidos jugados junto con su información (club rival y resultados).
+
+**Escenarios excepcionales:**
+
+2. No hay partidos jugados.
+    - El sistema informa esto al usuario a través de un mensaje.
