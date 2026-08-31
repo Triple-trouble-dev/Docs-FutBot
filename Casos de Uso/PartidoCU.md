@@ -88,7 +88,7 @@
 
 **Escenarios excepcionales:**
 
-2. No hay partidos programados.
+2. a) No hay partidos programados.
     - El sistema informa esto al usuario a través de un mensaje.
 
 ## Caso de uso #7: Ver historial de partidos propio.
@@ -119,7 +119,7 @@
 
 **Escenarios excepcionales:**
 
-2. No hay partidos jugados.
+2. a) No hay partidos jugados.
     - El sistema informa esto al usuario a través de un mensaje.
 
 ## Caso de uso #9: Ver historial de partidos amistosos.
@@ -134,5 +134,5 @@
 
 **Escenarios excepcionales:**
 
-2. No hay partidos jugados.
+2. a) No hay partidos jugados.
     - El sistema informa esto al usuario a través de un mensaje.
