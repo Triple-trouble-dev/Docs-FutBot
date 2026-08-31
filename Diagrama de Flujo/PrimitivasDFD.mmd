@@ -1,0 +1,19 @@
+graph TD
+    classDef actor fill:#d4e157,stroke:#9e9d24,stroke-width:2px,color:#000;
+    classDef process fill:#81d4fa,stroke:#0277bd,stroke-width:2px,color:#000;
+    classDef db fill:#ffcc80,stroke:#ef6c00,stroke-width:2px,color:#000;
+
+    U[Usuario]:::actor
+    PrimDB[(BBDD Primitivas)]:::db
+
+    PList((Buscar/Listar<br>Primitivas)):::process
+    PDetail((Ver Detalle<br>Primitiva)):::process
+
+    U -->|Nombre| PList
+    PList -->|Consulta| PrimDB
+    PrimDB -->|Lista de primitivas| PList
+    PList -->|Resultados| U
+    U -->|Selección| PDetail
+    PDetail -->|Consulta detalle| PrimDB
+    PrimDB -->|Parámetros/Ejemplos| PDetail
+    PDetail -->|Información detallada| U

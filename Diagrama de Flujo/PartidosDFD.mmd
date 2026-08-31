@@ -1,0 +1,27 @@
+graph TD
+    classDef actor fill:#d4e157,stroke:#9e9d24,stroke-width:2px,color:#000;
+    classDef process fill:#81d4fa,stroke:#0277bd,stroke-width:2px,color:#000;
+    classDef db fill:#ffcc80,stroke:#ef6c00,stroke-width:2px,color:#000;
+
+    U[Usuario]:::actor
+    PartidosDB[(BBDD Partidos)]:::db
+    JugadorDB[(BBDD Jugadores)]:::db
+
+    PView((Ver/Ocultar<br>Partido)):::process
+    PChangeP((Cambiar<br>Jugador)):::process
+    PChangeC((Cambiar<br>Comportamiento)):::process
+    PHistory((Historial y<br>Próximos)):::process
+
+    U -->|Selección partido| PView
+    PView -->|Consulta estado| PartidosDB
+    PartidosDB -->|Estado en tiempo real| PView
+    PView -->|Visualización| U
+    U -->|Solicitud de cambio| PChangeP
+    PChangeP -->|Validación pausas/límites| PartidosDB
+    PChangeP -->|Cambio pendiente| PartidosDB
+    U -->|Selección comportamiento| PChangeC
+    PChangeC -->|Asignación a jugador| JugadorDB
+    U -->|Solicitud historial/próximos| PHistory
+    PHistory -->|Consulta| PartidosDB
+    PartidosDB -->|Lista de partidos| PHistory
+    PHistory -->|Resultados| U

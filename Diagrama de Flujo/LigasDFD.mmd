@@ -1,0 +1,29 @@
+graph TD
+    classDef actor fill:#d4e157,stroke:#9e9d24,stroke-width:2px,color:#000;
+    classDef process fill:#81d4fa,stroke:#0277bd,stroke-width:2px,color:#000;
+    classDef db fill:#ffcc80,stroke:#ef6c00,stroke-width:2px,color:#000;
+
+    U[Usuario]:::actor
+    LigasDB[(BBDD Ligas)]:::db
+
+    PCreate((Crear<br>Liga)):::process
+    PList((Buscar/Listar<br>Ligas)):::process
+    PDetail((Detalle, Fixture<br>y Ranking)):::process
+    PJoin((Unirse a<br>Liga)):::process
+    PAdmin((Comenzar/Eliminar<br>Liga)):::process
+
+    U -->|Parámetros de configuración| PCreate
+    PCreate -->|Liga| LigasDB
+    U -->|Nombre de Liga| PList
+    PList -->|Consulta| LigasDB
+    LigasDB -->|Ligas disponibles/propias| PList
+    PList -->|Resultados| U
+    U -->|Selección de liga| PDetail
+    PDetail -->|Consulta ranking/fixture| LigasDB
+    LigasDB -->|Datos de la liga| PDetail
+    PDetail -->|Información| U
+    U -->|Solicitud/Password| PJoin
+    PJoin -->|Validación cupos| LigasDB
+    PJoin -->|Inscripción| LigasDB
+    U -->|Acción anfitrión| PAdmin
+    PAdmin -->|Actualización/Borrado| LigasDB
