@@ -147,3 +147,18 @@ visualizó el detalle de la liga a la que desea unirse (ver CU: [Ver detalle de 
 **Escenario excepcional:**
 
 No hay a priori
+
+
+## Caso de uso #9: Ver ligas a la que pertenece el usuario.
+**Actor primario:** Usuario
+
+**Precondición:**  El usuario debe estar logueado.
+
+**Escenario exitoso principal:**
+1. El usuario solita ver las ligas en las cuales está inscripto.
+2. El sistema expone las ligas y su información (nombre de la liga, cupos y estado de la liga: en curso, finalizado o pendiente).
+
+**Escenario excepcional:**
+
+2. El usuario aún no se inscribió en ninguna liga
+      - El sistema le informa a través de un mensaje. 
