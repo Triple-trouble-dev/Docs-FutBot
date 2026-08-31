@@ -1,0 +1,43 @@
+graph TD
+    %% Definición de estilos
+    classDef actor fill:#d4e157,stroke:#9e9d24,stroke-width:2px,color:#000;
+    classDef process fill:#81d4fa,stroke:#0277bd,stroke-width:2px,color:#000;
+    classDef db fill:#ffcc80,stroke:#ef6c00,stroke-width:2px,color:#000;
+
+    %% Entidades externas y Almacenes
+    U[Usuario]:::actor
+    LineupDB[(BBDD Lineups)]:::db
+    JugadorDB[(BBDD Jugadores)]:::db
+
+    %% Procesos (Sistema)
+    PViewLineup((Ver<br>Lineup)):::process
+    PCreateLineup((Crear<br>Lineup)):::process
+    PModifyPos((Modificar<br>Posiciones)):::process
+    PSetStarters((Definir<br>Titulares)):::process
+    PSetSubs((Definir<br>Suplentes)):::process
+
+    %% Caso de uso Lineup #1
+    U -->|Solicitud| PViewLineup
+    PViewLineup -->|Consulta| LineupDB
+    LineupDB -->|Lineup actual| PViewLineup
+    PViewLineup -->|Vista Lineup| U
+
+    %% Caso de uso Lineup #2
+    U -->|Alineación seleccionada| PCreateLineup
+    PCreateLineup -->|Nuevo Lineup| LineupDB
+
+    %% Caso de uso Lineup #3
+    U -->|Nuevas posiciones| PModifyPos
+    PModifyPos -->|Actualización| LineupDB
+
+    %% Caso de uso Lineup #4
+    U -->|Selección 3 jugadores| PSetStarters
+    PSetStarters -->|Consulta rol| JugadorDB
+    JugadorDB -->|Validación| PSetStarters
+    PSetStarters -->|Titulares asignados| LineupDB
+
+    %% Caso de uso Lineup #5
+    U -->|Selección 3 jugadores| PSetSubs
+    PSetSubs -->|Consulta rol| JugadorDB
+    JugadorDB -->|Validación| PSetSubs
+    PSetSubs -->|Suplentes asignados| LineupDB
