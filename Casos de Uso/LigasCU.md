@@ -7,9 +7,9 @@
 
 **Escenario exitoso principal:**
 1.  El usuario solicita crear su liga.
-2.  El sistema redirige a la página adecueda.
-3.  El sistema solicita al usuario completar el nombre de la liga, la máxima cantidad de equipos, la minínima cantidad de equipos y la duración maxima del partido.
-4.  El usuario ingresa la información requerida. 
+2.  El sistema solicita al usuario completar el nombre de la liga, la máxima cantidad de equipos, la minínima cantidad de equipos y la duración del partido.
+3.  El usuario ingresa la información requerida.
+4.  El sistema verifica los datos ingresados.
 5.  El sistema consula sobre la privacidad de la liga.
 6.  El usuario selecciona el nivel de privacidad.
     1.  En caso de ser privada, el sistema solicita una password.
@@ -19,8 +19,11 @@
 
 **Escenario excepcional:**
 
-4. No se ingresó toda la información requerida.
-   * El sistema define los campos faltantes con valores estándar.
+4. a)No se ingresó toda la información requerida.
+   - El sistema define los campos faltantes con valores estándar.
+4. b) La cantidad máxima de equipos en menor a la cantidad mínima de equipos.
+   - El sistema informa de esto al usuario para que cambie alguno de los dos valores. 
+
 ---
 
 ## Caso de uso #2: Buscar/Listar ligas
@@ -48,7 +51,7 @@
 
 **Escenario exitoso principal:**
 1. El usuario solicita ver el detalle de la liga seleccionada.
-2. El sistema muestra la información de la liga (nombre, duración de partidos, cantidad mínima y máxima de equipos, cupos actual, si es pública o privada, estado (si finalizó, no empezó aún o se está jugando)) y la opción de unirse.
+2. El sistema muestra la información de la liga (nombre, duración de partidos, cantidad mínima y máxima de equipos, cupos actual, equipos inscriptos, si es pública o privada, estado (si finalizó, no empezó aún o se está jugando)) y la opción de unirse.
 
 **Escenario excepcional:**
 
@@ -75,20 +78,18 @@ detalle de la liga cuyo ranking desea ver (ver CU: Ver detalle de liga).
 ## Caso de uso #5: Comenzar liga
 **Actor primario:** Usuario
 
-**Precondición:**  El usuario debe estar logueado y ser anfitrión de la liga.
+**Precondición:**  El usuario debe estar logueado. El usuario ya visualizó el 
+detalle de la liga que quiere comenzar (ver CU: Ver detalle de liga) y debe ser anfitrión de la misma.
 
 **Escenario exitoso principal:**
-1. El usuario [busca su liga](#caso-de-uso-2-buscarlistar-ligas).
-2. El sistema presenta las ligas disponibles.
-3. El usuario selecciona su liga.
-4. El sistema despliega la información sobre la liga (duración, cantidad de equipos inscritos, ¿fixture?).
-5. El usuario solicita iniciar su liga.
-6. El sistema comienza los partidos.
+1. El usuario solicita iniciar su liga
+2. El sistema verifica que estén dadas las condiciones para comenzar la liga (están inscriptos la mínima cantidad de equipos definido en la liga)
+3. El sistema registra el cambiod e estado de la liga a "En Curso", notifica a los participantes, y comienza los partidos.
 
 **Escenario excepcional:**
 
-5. El usuario decide no iniciar la liga.
-   * El sistema redirige a la página principal.
+2. a) No hay suficientes equipos inscriptos para comenzar la liga. 
+   - El sistema indica al usuario que no hay suficientes equipos incriptos para comenzar la liga.
 
 ---
 
@@ -130,7 +131,7 @@ visualizó el detalle de la liga a la que desea unirse (ver CU: [Ver detalle de 
 2. a) La liga no tiene cupo.
    * El sistema informa y no permite continuar con la unión.
 
-5b. a) 1.La contraseña ingresada es incorrecta.
+3. a) 1.La contraseña ingresada es incorrecta.
    * El sistema informa sobre lo ocurrido y permite un reintento.
 
 ---
@@ -143,12 +144,12 @@ visualizó el detalle de la liga a la que desea unirse (ver CU: [Ver detalle de 
 **Escenario exitoso principal:**
 1. El usuario [busca su liga](#caso-de-uso-2-buscarlistar-ligas).
 2. El sistema expone la liga y su información.
-3. El usuario decide eliminar la liga.
+3. El usuario solicita eliminar la liga.
 4. El sistema borra toda la información asociada a esa liga.
 
 **Escenario excepcional:**
 
-No hay a priori
+- No hay a priori
 
 
 ## Caso de uso #9: Ver ligas a la que pertenece el usuario.
@@ -162,5 +163,5 @@ No hay a priori
 
 **Escenario excepcional:**
 
-2. El usuario aún no se inscribió en ninguna liga
+2. a) El usuario aún no se inscribió en ninguna liga
       - El sistema le informa a través de un mensaje. 
