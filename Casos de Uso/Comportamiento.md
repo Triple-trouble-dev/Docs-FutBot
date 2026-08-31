@@ -4,7 +4,7 @@
 
 **Actor primario:** Usuario
 
-**Precondición**: El usuario debe estar logueado. El usuario debe tener un club.
+**Precondición**: El usuario debe estar logueado. El usuario debe tener un club. El usuario no debe estar en un partido en curso.
 
 **Escenario exitoso principal:**
 1. El usuario ingresa nombre y código en Python
@@ -70,7 +70,7 @@
 
 **Escenario excepcional:**
 
-5. a) Ya existe un comportamiento con ese nombre. 
+4. a) Ya existe un comportamiento con ese nombre. 
 - El sistema informa de esto al usuario para que ingrese un nombre distinto.
 
 ## Caso de uso #5: Ver detalle de comportamiento

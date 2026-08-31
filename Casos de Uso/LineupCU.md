@@ -89,3 +89,19 @@
 
 3. a. El jugador seleccionado cumple otro rol (titular).
    * El sistema informa sobre el error y le permite al usuario quitarlo de titular.
+
+## Caso de uso #6: Definir Lineup previo a Liga / Amistoso
+
+**Actor primario:** Usuario
+
+**Precondición**: El usuario debe estar logueado.
+
+**Escenario exitoso principal:**
+1. El usuario solicita definir/cambiar su lineup.
+2. El sistema le muestra su lineup (jugadores y suplentes) y su posicionamiento configurado en su club.
+3. El usuario realiza cambios sobre su lineup y su posicionamiento o deja su configuración de club.
+4. El sistema registra ese lineup y posicionamiento para la liga / amistoso.
+
+**Escenario excepcional:**
+
+- No a priori
