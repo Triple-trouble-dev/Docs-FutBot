@@ -1,0 +1,35 @@
+graph TD
+    %% Definición de estilos
+    classDef actor fill:#d4e157,stroke:#9e9d24,stroke-width:2px,color:#000;
+    classDef process fill:#81d4fa,stroke:#0277bd,stroke-width:2px,color:#000;
+    classDef db fill:#ffcc80,stroke:#ef6c00,stroke-width:2px,color:#000;
+
+    %% Entidades externas y Almacenes
+    U[Usuario]:::actor
+    ClubDB[(BBDD Clubes)]:::db
+
+    %% Procesos (Sistema)
+    PCreateClub((Crear<br>Club)):::process
+    PSearchClub((Listar/Buscar<br>Clubes)):::process
+    PModifyClub((Modificar<br>Club)):::process
+    PInfoClub((Consultar<br>Info Club)):::process
+
+    %% Caso de uso Club #1
+    U -->|Nombre, Avatar| PCreateClub
+    PCreateClub -->|Club| ClubDB
+
+    %% Caso de uso Club #2
+    U -->|Nombre de Club| PSearchClub
+    PSearchClub -->|Consulta| ClubDB
+    ClubDB -->|Lista de clubes| PSearchClub
+    PSearchClub -->|Resultados| U
+
+    %% Caso de uso Club #3
+    U -->|Nombre, Logotipo| PModifyClub
+    PModifyClub -->|Club_data| ClubDB
+
+    %% Caso de uso Club #4
+    U -->|Selección de Club| PInfoClub
+    PInfoClub -->|ID Club| ClubDB
+    ClubDB -->|Club| PInfoClub
+    PInfoClub -->|Club_data| U
