@@ -42,7 +42,7 @@
 **Escenarios excepcionales:**
 - 1a) El usuario ya alcanzó el máximo de tres cambios en el partido.
   - El sistema informa que no puede realizar más cambios.
-- 1a) Ya no existen pausas restantes para realizar cambios.
+- 1b) Ya no existen pausas restantes para realizar cambios.
   - El sistema informa que no puede realizar más cambios.
 
 
@@ -73,3 +73,51 @@
 
 **Escenarios excepcionales:**
 - No a priori.
+
+
+
+## Caso de uso #6: Ver próximos partidos.
+
+**Actor primario:** Usuario
+
+**Precondición**: El usuario debe estar inscripto en al menos una liga y debe estar logueado.
+
+**Escenario exitoso principal:**
+1. El usuario solicita ver sus partidos pendientes.
+2. El sistema muestra los partidos a jugar junto con su información (club rival, liga a la que pertenece el partido).
+
+**Escenarios excepcionales:**
+
+2. No hay partidos programados.
+    - El sistema informa esto al usuario a través de un mensaje.
+
+## Caso de uso #7: Ver historial de partidos propio.
+
+**Actor primario:** Usuario
+
+**Precondición**: El usuario debe estar logueado.
+
+**Escenario exitoso principal:**
+1. El usuario solicita ver su historial de partidos.
+2. El sistema muestra los partidos jugados junto con su información (club rival, liga a la que pertenece el partido/amistoso y resultados).
+
+**Escenarios excepcionales:**
+
+2. No hay partidos jugados.
+    - El sistema informa esto al usuario a través de un mensaje.
+
+
+## Caso de uso #8: Ver historial de partidos ajeno.
+
+**Actor primario:** Usuario
+
+**Precondición**: El usuario debe estar logueado. El usuario ya seleccionó el club a consultar (Ver CU: [Buscar/Listar clubes](#)).
+
+**Escenario exitoso principal:**
+1. El usuario solicita ver el historial del club seleccionado.
+2. El sistema muestra los partidos jugados junto con su información (club rival, liga a la que pertenece el partido/amistoso y resultados).
+
+**Escenarios excepcionales:**
+
+2. No hay partidos jugados.
+    - El sistema informa esto al usuario a través de un mensaje
