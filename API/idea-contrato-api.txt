@@ -1,0 +1,115 @@
+Contrato API
+
+API para la comunicación entre cliente y servidor vía HTTP:
+Para la manejo de usuarios (se guarda el token de inicio de sesión en una cookie que se usa para las demás llamadas HTTP)
+POST /user/signup
+	Descripción: Crea un usuario nuevo
+	Input: {username: str, password: str}
+	Output: 
+		200: creó el usuario correctamente
+		400: el usuario ya está creado
+		401: datos inválidos
+		
+POST /user/password
+	Descripción: Cambia la contraseña del usuario (requiere el inicio de sesión)
+	Input {new_password: str}
+	Output: 
+		200: cambio la contraseña correctamente
+		400: la contraseña es la misma que la anterior
+		401: datos inválidos
+		POST /user/signin
+			Descripcion: Inicia sesion en un usuario
+			Input: {username: str, password: str}
+	Output: 
+		200: inició sesión correctamente
+		401: datos inválidos
+		404: nombre de usuario no encontrado
+		403: contraseña incorrecta
+
+Para matchmaking (creación de liga, leer ligas activas, entrar a liga, leer tabla de clasificaciones de los usuarios EN LA LIGA, NO LA TABLA GLOBAL) (CRUD sin el actualizar):
+
+POST /league
+	Descripción: crear liga
+	Input: {league_name: str, match_duration: float/int, min_teams: int, max_teams: int, public: bool, password: str (optional)}
+	Output:
+		200: se creó la liga correctamente
+		400: ya existe una liga con el nombre
+		401: datos inválidos
+
+GET /leagues
+	Descripción: lee las ligas activas
+	Output:
+		200: [league_name1: str, league_name2: str, ...]
+GET /league
+			Descripción: lee la información de una liga
+			Input: {league_name: str}
+Output:
+200: {match_duration: float/int, min_teams: int, max_teams: int, public: bool}
+404: no se encontró
+
+Para el manejo de jugadores:
+		POST /player/create
+			Descripción: crea jugador
+			Input: {playername: str, power: int, agility: int, control: int, speed: int, strength: int}
+			Output:
+				200: creo el jugador correctamente
+				400: la suma de los atributos no son 300
+				
+		GET /players
+			Descripción: obtiene la lista de jugadores creados por el usuario
+			Output: 
+200: [playername1: str, playername2: str,...]
+		GET /player
+			Descripción: obtiene los valores de un jugador específico
+			Input: {playername: str}
+			Output: {power: int, agility: int, control: int, speed: int, strength: int}
+
+		DELETE /player
+			Descripcion: borra un jugador
+			Input: {playername: str}
+
+		PUT /league
+			Descripcion: entrar a una liga
+			Input: {league_name: str, password: str (opcional)}
+			Output:
+			200: entro correctamente
+			400: la liga está llena
+			401: contraseña incorrecta
+			404: no se encontró la liga
+	GET /league/games
+		Descripción: obtener los fixtures de los partidos
+		GET /leagues/active
+			Descripción: lee las ligas que el jugador está actualmente
+			Output:
+				200: [league_name1: str, league_name2: str, ...]
+
+	GET /league/players
+		Descripción: obtener los jugadores dentro de la liga
+
+API por WebSockets:
+Para la creación/leer estado de juego (creación/manejo/lectura de jugador, creación/lectura de la partida, lectura de la tabla global). 
+
+
+
+API Scripting (no API web):
+		type PlayerId = str
+
+move(dx: float, dy: float) -> None. Mover a una dirección específica (relativa a la posición del jugador).
+
+wait(t: float) -> None. Esperar por t segundos [es float para que puedas poner milisegundo, o podría ser int pero que represente milisegundos].
+
+shoot(dx:float, dy: float) -> None. (PRE: has_ball(self)) Patea la pelota a la dirección correspondiente [se podría usar angulo como argumento para que no tengamos que normalizar las direcciones]
+
+leave_ball() -> None. (PRE: has_ball(self)) Deja la pelota
+
+position(p: PlayerId) -> List[float,float], devuelve la posición actual absoluta del jugador.
+		
+get_players_ids() -> List[PlayerId]. Lista todos los ids de los jugadores [así puede ver que jugador tiene pelota o chequear dónde están sus compañeros/oponentes].
+
+on_team(p: PlayerId) -> Bool. Dice si el jugador es de nuestro equipo
+
+get_ball_position() -> List[float, float]. Obtener la posicion de la pelota
+	
+has_ball(p: PlayerId) -> Bool. Dice si el jugador p tiene la pelota.
+
+
