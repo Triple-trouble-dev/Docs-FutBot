@@ -2,7 +2,7 @@
 
 ## Caso de uso #1: Visualizar como espectador un partido ajeno
 
-**Actor primario:** Usuario (espectador)
+**Actor primario:** Usuario (espectador).
 
 **Precondición**: El usuario debe estar logueado. 
 
@@ -17,7 +17,7 @@
 
 ## Caso de uso #2: Observar partido propio
 
-**Actor primario:** Usuario (jugador)
+**Actor primario:** Usuario (jugador).
 
 **Precondición**: El usuario debe estar logueado. Debe existir un partido en curso en el que el usuario participe.
 
@@ -29,8 +29,7 @@
 - No a priori.
 
 ## Caso de uso #3: Cambiar jugador en partido
-
-**Actor primario:** Usuario (jugador)
+**Actor primario:** Usuario (jugador).
 
 **Precondición**: El usuario debe estar logueado. Debe existir un partido en curso en el que el usuario participe.
 
@@ -40,15 +39,16 @@
 3. Al llegar la siguiente pausa del partido, el sistema efectiviza el cambio.
 
 **Escenarios excepcionales:**
-- 1a) El usuario ya alcanzó el máximo de tres cambios en el partido.
-  - El sistema informa que no puede realizar más cambios.
-- 1b) Ya no existen pausas restantes para realizar cambios.
-  - El sistema informa que no puede realizar más cambios.
+1. a. El usuario ya alcanzó el máximo de tres cambios en el partido.
+     - El sistema informa que no puede realizar más cambios.
+    
+    b.  Ya no existen pausas restantes para realizar cambios.
+     - El sistema informa que no puede realizar más cambios.
 
 
 ## Caso de uso #4: Cambiar comportamiento en partido
 
-**Actor primario:** Usuario (jugador)
+**Actor primario:** Usuario (jugador).
 
 **Precondición**: El usuario debe estar logueado. Debe existir un partido en curso en el que el usuario participe. El usuario debe tener al menos un comportamiento creado previamente.
 
@@ -63,7 +63,7 @@
 
 ## Caso de uso #5: Salir/Ocultar visualización de partido
 
-**Actor primario:** Usuario
+**Actor primario:** Usuario.
 
 **Precondición**: El usuario debe estar visualizando un partido (propio o ajeno).
 
@@ -78,7 +78,7 @@
 
 ## Caso de uso #6: Ver próximos partidos.
 
-**Actor primario:** Usuario
+**Actor primario:** Usuario.
 
 **Precondición**: El usuario debe estar inscripto en al menos una liga y debe estar logueado.
 
@@ -88,12 +88,12 @@
 
 **Escenarios excepcionales:**
 
-2. a) No hay partidos programados.
+2. a. No hay partidos programados.
     - El sistema informa esto al usuario a través de un mensaje.
 
 ## Caso de uso #7: Ver historial de partidos propio.
 
-**Actor primario:** Usuario
+**Actor primario:** Usuario.
 
 **Precondición**: El usuario debe estar logueado.
 
@@ -103,13 +103,13 @@
 
 **Escenarios excepcionales:**
 
-2. No hay partidos jugados.
+2. a. No hay partidos jugados.
     - El sistema informa esto al usuario a través de un mensaje.
 
 
 ## Caso de uso #8: Ver historial de partidos ajeno.
 
-**Actor primario:** Usuario
+**Actor primario:** Usuario.
 
 **Precondición**: El usuario debe estar logueado. El usuario ya seleccionó el club a consultar (Ver CU: [Buscar/Listar clubes](#)).
 
@@ -119,12 +119,12 @@
 
 **Escenarios excepcionales:**
 
-2. a) No hay partidos jugados.
+2. a. No hay partidos jugados.
     - El sistema informa esto al usuario a través de un mensaje.
 
 ## Caso de uso #9: Ver historial de partidos amistosos.
 
-**Actor primario:** Usuario
+**Actor primario:** Usuario.
 
 **Precondición**: El usuario debe estar logueado.
 
@@ -134,5 +134,5 @@
 
 **Escenarios excepcionales:**
 
-2. a) No hay partidos jugados.
+2. a. No hay partidos jugados.
     - El sistema informa esto al usuario a través de un mensaje.

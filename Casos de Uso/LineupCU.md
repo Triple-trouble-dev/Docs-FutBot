@@ -1,7 +1,7 @@
 # **Lineup**
 
 ## Caso de uso #1: Ver Lineup
-**Actor primario:** Usuario
+**Actor primario:** Usuario.
 
 **Precondición:** El usuario debe estar logueado. El usuario debe tener un club.
 
@@ -15,11 +15,10 @@
    -   El sistema informa de dicho evento al usuario y le efectua un lineup default.
    -   El sistema le permite crear un nuevo lineup al usuario o continuar con el preestablecido por defecto.
 
----
 
 ## Caso de uso #2: Crear lineup
 
-**Actor primario:** Usuario
+**Actor primario:** Usuario.
 
 **Precondición:** El usuario debe estar en la etapa de creación.
 
@@ -36,10 +35,9 @@
 3. a. El usuario no seleccionó un lineup.
    -   El sistema informa de dicho evento al usuario y establece un lineup aleatoriamente con sus jugadores.
 
----
 
 ## Caso de uso #3: Modificar posicionamientos de Lineup
-**Actor primario:** Usuario
+**Actor primario:** Usuario.
 
 **Precondición:**  El usuario debe estar logueado y debe tener un club.
 
@@ -53,13 +51,12 @@
 
 - No a priori
 
----
 
 ## Caso de uso #4: Definir titulares
 
-**Actor primario:** Usuario
+**Actor primario:** Usuario.
 
-**Precondición**: Tener jugadores creados
+**Precondición**: El usuario debe tener jugadores creados.
 
 **Escenario exitoso principal:**
 1. El usuario solicita definir sus titulares.
@@ -70,15 +67,14 @@
 **Escenario excepcional:**
 
 3. a. El jugador seleccionado cumple otro rol (suplente).
-   * El sistema informa sobre el error y le permite al usuario quitarlo de suplente.
+   - El sistema informa sobre el error y le permite al usuario quitarlo de suplente.
 
----
 
 ## Caso de uso #5: Definir suplentes
 
-**Actor primario:** Usuario
+**Actor primario:** Usuario.
 
-**Precondición**: Tener jugadores creados
+**Precondición**: El usuario debe tener jugadores creados.
 
 **Escenario exitoso principal:**
 1. El usuario solicita definir sus suplentes.
@@ -89,11 +85,11 @@
 **Escenario excepcional:**
 
 3. a. El jugador seleccionado cumple otro rol (titular).
-   * El sistema informa sobre el error y le permite al usuario quitarlo de titular.
+   -  El sistema informa sobre el error y le permite al usuario quitarlo de titular.
 
 ## Caso de uso #6: Definir Lineup previo a Liga / Amistoso
 
-**Actor primario:** Usuario
+**Actor primario:** Usuario.
 
 **Precondición**: El usuario debe estar logueado. El usuario se encuentra en el proceso de creación/unión a una liga, o de creación/aceptación de un amistoso.
 
