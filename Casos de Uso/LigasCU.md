@@ -14,7 +14,8 @@
 6.  El usuario selecciona el nivel de privacidad.
     1.  En caso de ser privada, el sistema solicita una password.
     2.  El usuario ingresa una password.
-7.  El sistema persiste toda la información de la liga.
+7. El usuario [Define su lineup y posicionamiento para jugar liga](#)
+8.  El sistema persiste toda la información de la liga y agrega al club del usuario a la liga.
 
 **Escenario excepcional:**
 
@@ -121,14 +122,15 @@ visualizó el detalle de la liga a la que desea unirse (ver CU: [Ver detalle de 
 3. El sistema verifica si la liga es privada.
    3a. Si es privada, el sistema solicita la contraseña.
    3b. El usuario ingresa la contraseña.
-4. El sistema confirma el ingreso y registra la participación del equipo en la liga.
+4. El usuario [Define su lineup y posicionamiento con el que jugará la liga](#)
+5. El sistema verifica el ingreso y registra la participación del equipo en la liga.
 
 **Escenario excepcional:**
 
 2. a) La liga no tiene cupo.
    * El sistema informa y no permite continuar con la unión.
 
-4b. a) 1.La contraseña ingresada es incorrecta.
+5b. a) 1.La contraseña ingresada es incorrecta.
    * El sistema informa sobre lo ocurrido y permite un reintento.
 
 ---

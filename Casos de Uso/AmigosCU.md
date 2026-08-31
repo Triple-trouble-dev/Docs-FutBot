@@ -1,4 +1,4 @@
-# **Clubes**
+# **Amigos**
 
 ## Caso de uso #1: Enviar solicitud de amistad.
 
@@ -69,7 +69,8 @@
 
 **Escenario exitoso principal:**
 1. El usuario solicitante selecciona a un amigo para proponerle un partido amistoso.
-2. El sistema registra la propuesta como pendiente y notifica al amigo destinatario.
+2. El usuario solicitante [Define su lineup y posicionamiento previo al amistoso](#)
+3. El sistema registra la propuesta como pendiente y notifica al amigo destinatario.
 
 **Escenarios excepcionales:**
 
@@ -83,7 +84,8 @@
 
 **Escenario exitoso principal:**
 1. El usuario acepta la invitación del usuario solicitante.
-2. El sistema registra la invitación como "Aceptada", crea el partido amistoso, notifica al solicitante y comienza el partido.
+2. El usuario [Define su lineup y posicionamiento previo al amistoso](#) 
+3. El sistema registra la invitación como "Aceptada", crea el partido amistoso, notifica al solicitante y comienza el partido.
 
 **Escenarios excepcionales:**
 
