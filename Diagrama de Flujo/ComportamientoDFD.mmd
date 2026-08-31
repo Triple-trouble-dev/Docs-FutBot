@@ -1,0 +1,31 @@
+graph TD
+    classDef actor fill:#d4e157,stroke:#9e9d24,stroke-width:2px,color:#000;
+    classDef process fill:#81d4fa,stroke:#0277bd,stroke-width:2px,color:#000;
+    classDef db fill:#ffcc80,stroke:#ef6c00,stroke-width:2px,color:#000;
+
+    U[Usuario]:::actor
+    CompDB[(BBDD Comportamientos)]:::db
+    JugadorDB[(BBDD Jugadores)]:::db
+
+    PCreate((Crear<br>Comportamiento)):::process
+    PList((Buscar/Listar<br>Comportamientos)):::process
+    PDetail((Ver<br>Detalle)):::process
+    PMod((Modificar Nombre<br>o Código)):::process
+    PDel((Eliminar<br>Comportamiento)):::process
+
+    U -->|Nombre, Código| PCreate
+    PCreate -->|Nuevo comportamiento| CompDB
+    U -->|Nombre| PList
+    PList -->|Consulta| CompDB
+    CompDB -->|Lista de comportamientos| PList
+    PList -->|Lista de comportamientos| U
+    U -->|Comportamiento| PDetail
+    PDetail -->|Consulta| CompDB
+    CompDB -->|Detalles| PDetail
+    PDetail -->|Vista detallada| U
+    U -->|Nuevo nombre/código| PMod
+    PMod -->|Actualización| CompDB
+    U -->|Confirmación eliminación| PDel
+    PDel -->|Consulta asignación| JugadorDB
+    JugadorDB -->|Validación| PDel
+    PDel -->|Borrado| CompDB
