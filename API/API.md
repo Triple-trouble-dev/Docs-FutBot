@@ -1,318 +1,375 @@
 # Contrato de API - FutBot
 
 Este documento especifica el contrato de la API. Se divide en tres partes principales:
-1. **API REST (HTTP):** Gestión de usuarios, clubes, jugadores, comportamientos, primitivas, ligas y partidos.
+1. **API REST (HTTP):** Gestión de usuarios, clubes, jugadores, comportamientos, primitivas, ligas, amigos, partidos, etc.
 2. **API de WebSockets:** Para la comunicación en tiempo real durante los partidos (visualización, cambios y cambio de comportamientos).
 3. **API de Scripting (Primitivas Python):** Acciones y sensado disponibles para los bots.
 
 ## API REST (HTTP)
-**Nota:** Las rutas protegidas (básicamente todo excepto iniciar sesión y registrarse) requieren inicio de sesión (Cookie/Token de sesión).
+
+**Notas Generales:**
+- **Autenticación:** Bearer token (`Authorization: Bearer <token>`) en todos los endpoints excepto `POST /auth/register` y `POST /auth/login`.
+- **Formato:** JSON en request y response (`Content-Type: application/json`).
+- **Errores:** Devuelven el formato `{ "error": "CODIGO_ERROR", "message": "Descripción legible" }`. En este archivo, el error aparece antes del message, este ultimo va ser mostrado entre parentesis.
+- **Ownership:** Un usuario solo puede modificar/eliminar entidades de su propio club. Se verifica vía el token, validando el ID de la entidad en la ruta.
 
 ---
 
 ### Autenticación y Usuarios
 
-#### `POST /users/signup`
+#### `POST /auth/register`
 *   **Descripción:** Crea la cuenta del usuario.
+*   **Input:** `{"username" : "str", "email": "str", "password": "str"}`
+*   **Output:** `200` (Creado) | `409` (Email en uso) | `422` (Datos inválidos)
+
+#### `POST /auth/login`
+*   **Descripción:** Inicia sesión devolviendo un token.
 *   **Input:** `{"email": "str", "password": "str"}`
-*   **Output:**
-    *   `200`: Creó el usuario correctamente.
-    *   `400`: El email ya está registrado.
-    *   `401`: Datos inválidos o contraseña muy débil.
+*   **Output:** `200` (OK, retorna token) | `401` (Credenciales inválidas) | `404` (Email de usuario no encontrado) | `422` (Datos inválidos)
 
-#### `POST /users/signin`
-*   **Descripción:** Inicia sesión en un usuario.
-*   **Input:** `{"email": "str", "password": "str"}`
-*   **Output:**
-    *   `200`: Inició sesión correctamente.
-    *   `401`: Datos inválidos.
-    *   `403`: Contraseña incorrecta.
-    *   `404`: Usuario (email) no encontrado.
+#### `POST /auth/logout`
+*   **Descripción:** Cierra la sesión activa del usuario.
+*   **Input:** Ninguno.
+*   **Output:** `200` (OK) | `401` (No autorizado)
 
-#### `POST /users/logout`
-*   **Descripción:** Cierra la sesión del usuario.
-*   **Input:** Ninguno
-*   **Output:**
-    *   `200`: Sesión cerrada correctamente.
-    *   `401`: No autorizado (no había sesión activa).
-
-#### `PUT /users/password`
-*   **Descripción:** Cambia la contraseña del usuario (requiere inicio de sesión).
+#### `PUT /auth/password`
+*   **Descripción:** Cambia la contraseña del usuario.
 *   **Input:** `{"current_password": "str", "new_password": "str"}`
-*   **Output:**
-    *   `200`: Cambió la contraseña correctamente.
-    *   `400`: La contraseña nueva es igual a la anterior o no cumple requisitos.
-    *   `401`: Datos inválidos.
-    *   `403`: La contraseña actual (`current_password`) es incorrecta.
+*   **Output:** `200` (OK) | `401` (No autorizado) | `403` (Contraseña actual incorrecta) | `422` (Datos inválidos / nueva igual a actual)
+
+#### `GET /users/me`
+*   **Descripción:** Obtiene los datos del usuario logueado.
+*   **Input:** Ninguno.
+*   **Output:** `200` (OK: `{"id": "str", "email": "str", ...}`) | `401` (No autorizado)
 
 ---
 
 ### Clubes
 
 #### `POST /clubs`
-*   **Descripción:** Crea el club asociado al usuario. (Suele incluir la información básica).
+*   **Descripción:** Crea el club asociado al usuario.
 *   **Input:** `{"name": "str", "avatar_url": "str"}`
-*   **Output:**
-    *   `200`: Club creado correctamente.
-    *   `400`: El usuario ya tiene un club o el nombre del club está en uso.
-    *   `401`: No autorizado.
+*   **Output:** `200` (OK) | `401` (No autorizado) | `409` (Usuario ya tiene club o nombre en uso) | `422` (Datos inválidos)
 
 #### `GET /clubs`
-*   **Descripción:** Lista/Busca clubes por nombre.
-*   **Input:** Query param opcional: `?search=str`
-*   **Output:**
-    *   `200`: `[{"id": "str", "name": "str", "avatar_url": "str"}, ...]`
-    *   `401`: No autorizado.
+*   **Descripción:** Lista/Busca clubes. Soporta paginación y búsqueda.
+*   **Input:** Query params: `?q=str&page=int&pageSize=int`
+*   **Output:** `200` (OK: `[{"id": "str", "name": "str", "avatar_url": "str"}, ...]`) | `401` (No autorizado)
 
 #### `GET /clubs/{id}`
-*   **Descripción:** Información detallada de un club ajeno.
-*   **Input:** Ninguno (el ID va en la URL)
-*   **Output:**
-    *   `200`: `{"name": "str", "avatar_url": "str", "stats": {...}, "recent_matches": [...]}`
-    *   `401`: No autorizado.
-    *   `404`: Club no encontrado.
+*   **Descripción:** Información detallada de un club.
+*   **Input:** URL Param: `id` (ID del Club)
+*   **Output:** `200` (OK: `{"id": "str", "name": "str", "avatar_url": "str", ...}`) | `401` (No autorizado) | `404` (No encontrado)
 
-#### `GET /users/self/club`
-*   **Descripción:** Devuelve información detallada de mi propio club.
-*   **Input:** Ninguno
-*   **Output:**
-    *   `200`: `{"name": "str", "avatar_url": "str", "stats": {...}, "players": [...], "upcoming_matches": [...]}`
-    *   `401`: No autorizado.
-
-#### `PUT /users/self/club`
-*   **Descripción:** Modifica datos del club (nombre, logotipo).
+#### `PUT /clubs/{id}`
+*   **Descripción:** Modifica datos del club.
 *   **Input:** `{"name": "str", "avatar_url": "str"}`
-*   **Output:**
-    *   `200`: Club modificado correctamente.
-    *   `400`: Nombre en uso o datos inválidos.
-    *   `401`: No autorizado.
+*   **Output:** `200` (OK) | `401` (No autorizado) | `403` (No es el dueño del club) | `404` (No encontrado) | `409` (Nombre en uso) | `422` (Datos inválidos)
 
-#### `PUT /users/self/club/lineup`
-*   **Descripción:** Define la alineación predeterminada del club.
-*   **Input:** `{"titulares": [{"player_id": "str", "position": "str"}...], "suplentes": ["id1", "id2", "id3"]}`
-*   **Output:**
-    *   `200`: Lineup actualizado correctamente.
-    *   `400`: Faltan jugadores, el jugador no pertenece al club, o roles duplicados.
-    *   `401`: No autorizado.
+#### `GET /clubs/{id}/stats`
+*   **Descripción:** Obtiene estadísticas de un club.
+*   **Input:** URL Param: `id` (ID del Club)
+*   **Output:** `200` (OK) | `401` (No autorizado) | `404` (No encontrado)
+
+#### `GET /clubs/{id}/matches`
+*   **Descripción:** Lista de partidos jugados por un club. Soporta paginación.
+*   **Input:** URL Param: `id` (ID del Club), Query params: `?page=int&pageSize=int`
+*   **Output:** `200` (OK) | `401` (No autorizado) | `404` (No encontrado)
 
 ---
 
-### Jugadores 
+### Jugadores
 
-#### `POST /players`
-*   **Descripción:** Crea un jugador. La suma PACSS debe ser 300.
+#### `POST /clubs/{id}/players`
+*   **Descripción:** Crea un jugador dentro del club. La suma PACSS debe ser 300.
 *   **Input:** `{"name": "str", "number": "int", "power": "int", "agility": "int", "control": "int", "speed": "int", "strength": "int"}`
-*   **Output:**
-    *   `200`: Jugador creado.
-    *   `400`: La suma de atributos no es 300, atributos fuera de rango (20-100), o nombre/número ya existe en el club.
-    *   `401`: No autorizado.
+*   **Output:** `200` (OK) | `401` (No autorizado) | `403` (No es dueño del club) | `404` (Club no encontrado) | `409` (Nombre/número en uso) | `422` (Atributos inválidos o suma != 300)
 
-#### `GET /players`
-*   **Descripción:** Lista los jugadores del club propio.
-*   **Input:** Query param opcional: `?search=str`
-*   **Output:**
-    *   `200`: `[{"id": "str", "name": "str", "number": "int"}, ...]`
-    *   `401`: No autorizado.
+#### `GET /clubs/{id}/players`
+*   **Descripción:** Lista/Busca jugadores de un club. Soporta paginación y búsqueda.
+*   **Input:** URL Param: `id` (ID del Club), Query params: `?q=str&page=int&pageSize=int`
+*   **Output:** `200` (OK) | `401` (No autorizado) | `404` (Club no encontrado)
 
 #### `GET /players/{id}`
-*   **Descripción:** Obtiene estadísticas completas de un jugador propio.
-*   **Input:** Ninguno
-*   **Output:**
-    *   `200`: `{"name": "str", "number": "int", "pacss": {...}, "behavior_id": "str"}`
-    *   `401`: No autorizado.
-    *   `404`: Jugador no encontrado o no pertenece al usuario.
+*   **Descripción:** Obtiene detalles de un jugador.
+*   **Input:** URL Param: `id` (ID del Jugador)
+*   **Output:** `200` (OK: `{"id": "str", "name": "str", "number": "int", "pacss": {"power": "int", ...}, "behavior_id": "str"}`) | `401` (No autorizado) | `404` (No encontrado)
 
 #### `DELETE /players/{id}`
 *   **Descripción:** Elimina un jugador.
-*   **Input:** Ninguno
-*   **Output:**
-    *   `200`: Jugador eliminado correctamente.
-    *   `400`: El jugador está en un lineup o en un partido en curso.
-    *   `401`: No autorizado.
-    *   `404`: Jugador no encontrado.
+*   **Input:** URL Param: `id` (ID del Jugador)
+*   **Output:** `200` (OK) | `401` (No autorizado) | `403` (No es el dueño) | `404` (No encontrado) | `409` (Jugador en lineup/partido)
 
+#### `PUT /players/{id}/behavior`
+*   **Descripción:** Asigna un comportamiento por defecto a un jugador.
+*   **Input:** `{"behavior_id": "str"}`
+*   **Output:** `200` (OK) | `401` (No autorizado) | `403` (No es el dueño) | `404` (Jugador o comportamiento no encontrado)
+
+---
 
 ### Comportamientos
 
 #### `POST /behaviors`
 *   **Descripción:** Crea un nuevo comportamiento (script python).
 *   **Input:** `{"name": "str", "code": "str"}`
-*   **Output:**
-    *   `200`: Comportamiento creado.
-    *   `400`: Datos inválidos o nombre repetido.
-    *   `401`: No autorizado.
+*   **Output:** `200` (OK) | `401` (No autorizado) | `409` (Nombre repetido) | `422` (Datos inválidos)
 
 #### `GET /behaviors`
-*   **Descripción:** Lista todos los comportamientos creados por el usuario.
-*   **Input:** Ninguno
-*   **Output:**
-    *   `200`: `[{"id": "str", "name": "str"}, ...]`
-    *   `401`: No autorizado.
+*   **Descripción:** Lista comportamientos creados por el usuario. Soporta paginación y búsqueda.
+*   **Input:** Query params: `?q=str&page=int&pageSize=int`
+*   **Output:** `200` (OK: `[{"id": "str", "name": "str"}, ...]`) | `401` (No autorizado)
+
+#### `GET /behaviors/{id}`
+*   **Descripción:** Obtiene detalles de un comportamiento (código fuente).
+*   **Input:** URL Param: `id` (ID del Comportamiento)
+*   **Output:** `200` (OK: `{"id": "str", "name": "str", "code": "str"}`) | `401` (No autorizado) | `403` (No es el dueño) | `404` (No encontrado)
 
 #### `PUT /behaviors/{id}`
-*   **Descripción:** Edita el código python o el nombre de un comportamiento.
+*   **Descripción:** Edita el código o nombre de un comportamiento.
 *   **Input:** `{"name": "str", "code": "str"}`
-*   **Output:**
-    *   `200`: Comportamiento modificado.
-    *   `400`: Datos inválidos.
-    *   `401`: No autorizado.
-    *   `404`: Comportamiento no encontrado.
+*   **Output:** `200` (OK) | `401` (No autorizado) | `403` (No es el dueño) | `404` (No encontrado) | `422` (Datos inválidos)
 
-#### `PUT /players/{player_id}/behavior`
-*   **Descripción:** Asigna un comportamiento por defecto a un jugador en el club.
-*   **Input:** `{"behavior_id": "str"}`
-*   **Output:**
-    *   `200`: Comportamiento asignado al jugador.
-    *   `401`: No autorizado.
-    *   `404`: Jugador o comportamiento no encontrado.
+#### `DELETE /behaviors/{id}`
+*   **Descripción:** Elimina un comportamiento.
+*   **Input:** URL Param: `id` (ID del Comportamiento)
+*   **Output:** `200` (OK) | `401` (No autorizado) | `403` (No es el dueño) | `404` (No encontrado) | `409` (En uso)
 
 ---
 
-
-### 1.5. Primitivas
-Para obtener las primitivas en la documentacion
+### Primitivas
 
 #### `GET /primitives`
-*   **Descripción:** Lista las primitivas disponibles en el sistema.
-*   **Input:** Query param opcional: `?search=str`
-*   **Output:**
-    *   `200`: `[{"id": "str", "name": "str", "description": "str"}, ...]`
-    *   `401`: No autorizado.
+*   **Descripción:** Lista primitivas disponibles en el sistema para programar. Soporta paginación y búsqueda.
+*   **Input:** Query params: `?q=str&page=int&pageSize=int`
+*   **Output:** `200` (OK: `[{"id": "str", "name": "str", "description": "str"}, ...]`) | `401` (No autorizado)
 
 #### `GET /primitives/{id}`
-*   **Descripción:** Detalle de la primitiva, parámetros, retorno y un ejemplo de uso.
-*   **Input:** Ninguno
-*   **Output:**
-    *   `200`: `{"name": "str", "description": "str", "params": [...], "returns": "str", "example": "str"}`
-    *   `401`: No autorizado.
-    *   `404`: Primitiva no encontrada.
+*   **Descripción:** Detalle de la primitiva, parámetros, retorno y ejemplo de uso.
+*   **Input:** URL Param: `id` (ID de la Primitiva)
+*   **Output:** `200` (OK: `{"id": "str", "name": "str", "description": "str", "params": [...], "returns": "str", "example": "str"}`) | `401` (No autorizado) | `404` (No encontrado)
+
+---
+
+### Lineup
+
+#### `GET /clubs/{id}/lineup`
+*   **Descripción:** Obtiene la alineación actual del club.
+*   **Input:** URL Param: `id` (ID del Club)
+*   **Output:** `200` (OK) | `401` (No autorizado) | `404` (Club no encontrado)
+
+#### `POST /clubs/{id}/lineup`
+*   **Descripción:** Define/Sobrescribe la alineación predeterminada completa del club.
+*   **Input:** `{"formation": "str", "starters": [{"player_id": "str", "position": "str"}...], "substitutes": ["id1", "id2", ...]}`
+*   **Output:** `200` (OK) | `401` (No autorizado) | `403` (No es dueño) | `404` (Club no encontrado) | `409` (Jugadores no pertenecen o reglas de lineup violadas) | `422` (Faltan datos/jugadores)
+
+#### `PATCH /clubs/{id}/lineup/formation`
+*   **Descripción:** Modifica solo el esquema táctico (ej. 4-4-2 a 4-3-3).
+*   **Input:** `{"formation": "str"}`
+*   **Output:** `200` (OK) | `401` (No autorizado) | `403` (No es dueño) | `404` (Club no encontrado) | `422` (Formación inválida)
+
+#### `PUT /clubs/{id}/lineup/starters`
+*   **Descripción:** Modifica los 11 jugadores titulares y sus posiciones.
+*   **Input:** `[{"player_id": "str", "position": "str"}...]`
+*   **Output:** `200` (OK) | `401` (No autorizado) | `403` (No es dueño) | `404` (Club no encontrado) | `409` (Reglas violadas) | `422` (Cantidad/Datos incorrectos)
+
+#### `PUT /clubs/{id}/lineup/substitutes`
+*   **Descripción:** Modifica la lista de suplentes.
+*   **Input:** `["id1", "id2", ...]`
+*   **Output:** `200` (OK) | `401` (No autorizado) | `403` (No es dueño) | `404` (Club no encontrado) | `409` (Reglas violadas) | `422` (Cantidad/Datos incorrectos)
 
 ---
 
 ### Ligas
 
 #### `POST /leagues`
-*   **Descripción:** Crea una liga.
-*   **Input:** `{"name": "str", "max_teams": "int", "min_teams": "int", "match_duration": "int/float", "is_private": "bool", "password": "str (opcional)", "lineup": {...}}`
-*   **Output:**
-    *   `200`: Liga creada correctamente y club unido.
-    *   `400`: Nombre en uso, o `max_teams` es menor a `min_teams`, o faltan datos.
-    *   `401`: No autorizado.
+*   **Descripción:** Crea una liga y une al creador (anfitrión).
+*   **Input:** `{"name": "str", "max_teams": "int", "min_teams": "int", "match_duration": "float", "is_private": "bool", "password": "str (opt)", "lineup": {...}}`
+*   **Output:** `200` (OK) | `401` (No autorizado) | `409` (Nombre en uso) | `422` (Datos inválidos)
 
 #### `GET /leagues`
-*   **Descripción:** Busca/Lista ligas disponibles para unirse.
-*   **Input:** Query param opcional: `?search=str`
-*   **Output:**
-    *   `200`: `[{"id": "str", "name": "str", "status": "str"}, ...]`
-    *   `401`: No autorizado.
+*   **Descripción:** Busca/Lista ligas disponibles para unirse o activas. Soporta paginación y búsqueda.
+*   **Input:** Query params: `?q=str&page=int&pageSize=int`
+*   **Output:** `200` (OK) | `401` (No autorizado)
 
 #### `GET /leagues/{id}`
-*   **Descripción:** Detalle de la liga.
-*   **Input:** Ninguno
-*   **Output:**
-    *   `200`: Información de la liga (cupos, inscriptos, estado, etc.).
-    *   `401`: No autorizado.
-    *   `404`: Liga no encontrada.
-
-#### `POST /leagues/{id}/join`
-*   **Descripción:** Unirse a la liga.
-*   **Input:** `{"password": "str (opt)", "lineup": {...}}`
-*   **Output:**
-    *   `200`: Unido a la liga correctamente.
-    *   `400`: La liga está llena o ya empezó.
-    *   `401`: No autorizado / Contraseña incorrecta (si es privada).
-    *   `404`: Liga no encontrada.
-
-#### `POST /leagues/{id}/start`
-*   **Descripción:** El anfitrión inicia la liga.
-*   **Input:** Ninguno
-*   **Output:**
-    *   `200`: Liga iniciada y partidos programados.
-    *   `400`: No se cumple el mínimo de equipos inscritos o la liga ya comenzó.
-    *   `401`: No autorizado (no sos el anfitrión).
-    *   `404`: Liga no encontrada.
-
-#### `DELETE /leagues/{id}`
-*   **Descripción:** Elimina una liga (sólo anfitrión, si ya finalizó).
-*   **Input:** Ninguno
-*   **Output:**
-    *   `200`: Liga eliminada.
-    *   `400`: La liga no ha finalizado aún.
-    *   `401`: No autorizado (no sos el anfitrión).
-    *   `404`: Liga no encontrada.
+*   **Descripción:** Detalle de una liga (estado, inscriptos, etc).
+*   **Input:** URL Param: `id` (ID de la Liga)
+*   **Output:** `200` (OK) | `401` (No autorizado) | `404` (No encontrado)
 
 #### `GET /leagues/{id}/standings`
 *   **Descripción:** Devuelve la tabla de posiciones de la liga.
-*   **Input:** Ninguno
-*   **Output:**
-    *   `200`: `[{"club_name": "str", "points": "int", ...}, ...]`
-    *   `401`: No autorizado.
-    *   `404`: Liga no encontrada.
+*   **Input:** URL Param: `id` (ID de la Liga)
+*   **Output:** `200` (OK) | `401` (No autorizado) | `404` (No encontrado)
 
 #### `GET /leagues/{id}/fixtures`
-*   **Descripción:** Devuelve los partidos programados/jugados.
-*   **Input:** Ninguno
-*   **Output:**
-    *   `200`: `[{"match_id": "str", "home": "str", "away": "str", "status": "str"}, ...]`
-    *   `400`: El fixture aún no está disponible (liga no empezó).
-    *   `401`: No autorizado.
-    *   `404`: Liga no encontrada.
+*   **Descripción:** Devuelve los partidos programados/jugados (fixture completo).
+*   **Input:** URL Param: `id` (ID de la Liga)
+*   **Output:** `200` (OK) | `401` (No autorizado) | `404` (No encontrado) | `409` (Fixture no generado, liga no empezó)
 
-#### `GET /users/self/leagues`
+#### `GET /leagues/{id}/matches`
+*   **Descripción:** Lista de partidos de una liga (resultados detallados/recientes).
+*   **Input:** URL Param: `id` (ID de la Liga), Query params: `?page=int&pageSize=int`
+*   **Output:** `200` (OK) | `401` (No autorizado) | `404` (No encontrado)
+
+#### `POST /leagues/{id}/join`
+*   **Descripción:** Unirse a una liga.
+*   **Input:** `{"password": "str (opt)", "lineup": {...}}`
+*   **Output:** `200` (OK) | `401` (No autorizado / Contraseña incorrecta) | `404` (No encontrado) | `409` (Liga llena o ya empezó)
+
+#### `POST /leagues/{id}/start`
+*   **Descripción:** El anfitrión inicia la liga. Genera el fixture.
+*   **Input:** Ninguno
+*   **Output:** `200` (OK) | `401` (No autorizado) | `403` (No es el anfitrión) | `404` (No encontrado) | `409` (No hay mínimo de equipos o ya empezó)
+
+#### `DELETE /leagues/{id}`
+*   **Descripción:** Elimina una liga (solo el anfitrión, si ya finalizó o nunca empezó).
+*   **Input:** URL Param: `id` (ID de la Liga)
+*   **Output:** `200` (OK) | `401` (No autorizado) | `403` (No es el anfitrión) | `404` (No encontrado) | `409` (Liga en curso)
+
+#### `GET /users/me/leagues`
 *   **Descripción:** Lista de ligas en las que participa el usuario logueado.
 *   **Input:** Ninguno
-*   **Output:**
-    *   `200`: `[{"league_id": "str", "name": "str", "status": "str"}, ...]`
-    *   `401`: No autorizado.
+*   **Output:** `200` (OK) | `401` (No autorizado)
+
+---
+
+### Amigos
+
+#### `POST /friend-requests`
+*   **Descripción:** Envía una solicitud de amistad a otro usuario.
+*   **Input:** `{"user_id": "str"}`
+*   **Output:** `200` (OK) | `401` (No autorizado) | `404` (Usuario no encontrado) | `409` (Solicitud ya enviada o ya son amigos)
+
+#### `PATCH /friend-requests/{id}`
+*   **Descripción:** Acepta o rechaza una solicitud de amistad entrante.
+*   **Input:** `{"status": "accepted|rejected"}`
+*   **Output:** `200` (OK) | `401` (No autorizado) | `403` (No es el destinatario) | `404` (Solicitud no encontrada) | `422` (Estado inválido)
+
+#### `GET /friends`
+*   **Descripción:** Lista los amigos del usuario. Soporta paginación y búsqueda.
+*   **Input:** Query params: `?q=str&page=int&pageSize=int`
+*   **Output:** `200` (OK) | `401` (No autorizado)
+
+---
+
+### Amistosos
+
+#### `POST /friendlies`
+*   **Descripción:** Envía un desafío de amistoso a un amigo.
+*   **Input:** `{"opponent_id": "str", "lineup": {...}}`
+*   **Output:** `200` (OK) | `401` (No autorizado) | `404` (Usuario no encontrado) | `409` (Ya hay un amistoso pendiente) | `422` (Lineup inválida)
+
+#### `PATCH /friendlies/{id}`
+*   **Descripción:** Acepta o rechaza el amistoso.
+*   **Input:** `{"status": "accepted|rejected", "lineup": "{...} (requerido si accepted)"}`
+*   **Output:** `200` (OK) | `401` (No autorizado) | `403` (No es el oponente) | `404` (Amistoso no encontrado) | `409` (Amistoso ya resuelto) | `422` (Lineup inválida)
+
+#### `GET /users/me/friendlies/history`
+*   **Descripción:** Historial de amistosos jugados por el usuario. Soporta paginación.
+*   **Input:** Query params: `?page=int&pageSize=int`
+*   **Output:** `200` (OK) | `401` (No autorizado)
+
+---
+
+### Partidos
+
+#### `GET /matches/{id}`
+*   **Descripción:** Obtiene un snapshot inicial o final del partido vía REST.
+*   **Input:** URL Param: `id` (ID del Partido)
+*   **Output:** `200` (OK) | `401` (No autorizado) | `404` (No encontrado)
+
+#### `GET /users/me/matches/upcoming`
+*   **Descripción:** Lista de próximos partidos (liga o amistosos aprobados). Soporta paginación.
+*   **Input:** Query params: `?page=int&pageSize=int`
+*   **Output:** `200` (OK) | `401` (No autorizado)
+
+#### `GET /users/me/matches/history`
+*   **Descripción:** Historial de partidos jugados por el usuario. Soporta paginación.
+*   **Input:** Query params: `?page=int&pageSize=int`
+*   **Output:** `200` (OK) | `401` (No autorizado)
+
+---
+
+### Ranking Global
+
+#### `GET /ranking/global`
+*   **Descripción:** Obtiene el ranking global de clubes. Soporta paginación y búsqueda.
+*   **Input:** Query params: `?q=str&page=int&pageSize=int`
+*   **Output:** `200` (OK)
+
+---
+
+### Inbox
+
+#### `GET /inbox`
+*   **Descripción:** Lista de notificaciones del usuario (solicitudes, alertas, amistosos). Soporta paginación.
+*   **Input:** Query params: `?page=int&pageSize=int`
+*   **Output:** `200` (OK) | `401` (No autorizado)
+
+---
 
 ## API de WebSockets
+
 Para evitar *polling*, el partido (visualización e interacción) se desarrolla sobre WebSockets.
 
-**Endpoint de Conexión:** `wss://api.nombrepagina.edu/matches/{match_id}`
+**Endpoint de Conexión:** `wss://api.futbot.com/matches/{id}/live`
+(Nota: Se validan cookies/tokens al realizar el handshake inicial).
 
-Se manda con el formato JSON de esta manera:
+### Estructura de Mensajes (Envelopes)
+Toda la comunicación vía WebSocket se realiza intercambiando mensajes JSON. Para mantener el orden, se utiliza una estructura estándar:
+* **Desde el Servidor (`event` / `data`)**:
+  * `"event"`: String que le indica al Frontend qué suceso acaba de ocurrir (ej. `"tick_update"`).
+  * `"data"`: Objeto JSON con los datos específicos de ese suceso (ej. el tiempo o el marcador).
+* **Desde el Cliente (`action` / `payload`)**:
+  * `"action"`: String que le indica al Backend qué comando quiere ejecutar el usuario (ej. `"substitute_player"`).
+  * `"payload"`: Objeto JSON con los parámetros necesarios para ejecutar esa acción (ej. qué jugador entra y cuál sale).
 
-### 2.1 Flujo Servidor -> Cliente
+### Flujo Servidor -> Cliente
 
-- **`match_start`**: Indica que el partido comenzó.
-- **`tick_update`**: Actualización enviada varias veces por segundo. Incluye:
-  - Tiempo transcurrido del partido.
-  - Marcador parcial (goles).
-  - Posiciones de la pelota y arcos.
-  - Lista de jugadores en cancha (posiciones, PACSS, club).
-- **`match_pause`**: Evento emitido al llegar a un "Primer cooling break", "Medio tiempo" o "Segundo cooling break". Se aplican los cambios pendientes.
-- **`match_resume`**: Termina la pausa, vuelve a rodar la pelota.
-- **`match_end`**: Finaliza el partido, se envían resultados finales.
+El servidor envía mensajes en formato JSON con la estructura `{"event": "nombre_evento", "data": {...}}`:
 
+- **`match_start`**: `{"event": "match_start", "data": {}}`
+  Indica que el partido comenzó.
+- **`tick_update`**: `{"event": "tick_update", "data": {"time": float, "score": {"home": int, "away": int}, "ball": [x, y], "players": [...]}}`
+  Actualización de simulación enviada varias veces por segundo.
+- **`match_pause`**: `{"event": "match_pause", "data": {"reason": "half_time|cooling_break"}}`
+  Evento emitido en pausas. Se aplican los cambios pendientes.
+- **`match_resume`**: `{"event": "match_resume", "data": {}}`
+  Termina la pausa, se reanuda el juego.
+- **`match_end`**: `{"event": "match_end", "data": {"winner": "str", "final_score": {...}}}`
+  Finaliza el partido, se envían resultados finales.
 
-### 2.2 Flujo Cliente -> Servidor
-El usuario interactúa enviando comandos durante el partido en vivo:
-- **`substitute_player`**: `{"out_player_id": "str", "in_player_id": "str"}`. Registra el cambio. *Restricción:* Se efectúa en la siguiente pausa (cooling break/half time) y máximo 1 por evento.
-- **`change_behavior`**: `{"player_id": "str", "behavior_id": "str"}`. Asigna dinámicamente un comportamiento distinto a uno de los jugadores en la cancha. Efectivo de inmediato (o en el siguiente tick).
+### Flujo Cliente -> Servidor
 
-*(La visualización de cualquier partido, propio o ajeno, usa la misma conexión para recibir `tick_update`, pero si es ajeno los mensajes C2S de sustitución serán ignorados).*
+El usuario interactúa enviando comandos durante el partido en vivo. Deben ser mensajes JSON:
+- **`substitute_player`**: `{"action": "substitute_player", "payload": {"out_player_id": "str", "in_player_id": "str"}}`. Registra un cambio. *Restricción:* Se efectúa en la siguiente pausa y máximo 1 por evento.
+- **`change_behavior`**: `{"action": "change_behavior", "payload": {"player_id": "str", "behavior_id": "str"}}`. Asigna dinámicamente un comportamiento distinto a uno de los jugadores en la cancha. Efectivo inmediatamente o en el siguiente tick.
+
+*(Cualquier espectador usa la misma conexión para recibir `tick_update`, pero los comandos de interacción serán rechazados si no es participante).*
+
+---
 
 ## API de Scripting (Primitivas Python para Bots)
 
 La lógica de los jugadores se controla mediante comportamientos programados por el usuario. El servidor ejecuta la lógica en base a **Ticks**. En cada tick, el bot devuelve o encola la próxima acción/primitiva.
 
-### Primitivas
+### Primitivas de Acción
 * **`move(dx: float, dy: float) -> None`**
   Mueve al jugador en la dirección dada. La velocidad final dependerá del atributo `Speed`.
 * **`shoot(dx: float, dy: float) -> None`**
-  *(PRE: `has_ball() == True`)* Patea la pelota en la dirección dada. La fuerza depende de `Power`.
+  *(PRE: `has_ball()`)* Patea la pelota en la dirección dada. La fuerza depende de `Power`.
 * **`leave_ball() -> None`**
-  *(PRE: `has_ball() == True`)* Suelta la pelota.
+  *(PRE: `has_ball()`)* Suelta la pelota.
 * **`idle() -> None`**
-  Acción por defecto si no hace nada. Equivale al tick de espera (*cooling*).
+  Acción por defecto si no hace nada. Equivale a esperar un tick.
 
-### Lectura de Entorno
+### Primitivas de Lectura (Sensores)
 * **`position(p: PlayerId) -> [float, float]`**
   Devuelve la posición actual `[x, y]` del jugador `p`.
 * **`get_players_ids() -> List[PlayerId]`**
   Obtiene los IDs de todos los jugadores en cancha.
 * **`on_team(p: PlayerId) -> bool`**
-  Devuelve `True` si el jugador `p` pertenece a nuestro club.
+  Devuelve `True` si el jugador `p` pertenece a nuestro club, `False` si es rival.
 * **`get_ball_position() -> [float, float]`**
   Devuelve la posición `[x, y]` de la pelota.
 * **`has_ball(p: PlayerId) -> bool`**
