@@ -20,9 +20,9 @@ graph TD
     PAcceptAmistoso((Aceptar/Rechazar<br>amistoso)):::process
 
     %% Caso de uso Amigos #1
-    U2 -->|username| PMakeFriend
-    PMakeFriend -->|username| PFindUser
-    PFindUser -->|username| UserDB2
+    U2 -->|username, username_code| PMakeFriend
+    PMakeFriend -->|username, username_code| PFindUser
+    %%PFindUser -->|username| UserDB2
     UserDB2 -->|user| PFindUser
     PFindUser -->|user| PMakeFriend
     PMakeFriend -->|invite| Inbox
@@ -30,22 +30,23 @@ graph TD
     %% Caso de uso Amigos #2 y 3
     Inbox -->|invite| PAcceptFriend
     PAcceptFriend -->|invite| U
-    U -->|confirmacion| PAcceptFriend
-    PAcceptFriend -->|User| FriendDB
-    PAcceptFriend -->|confirmacion| U2
+    U -->|invitacion_id| PAcceptFriend
+    PAcceptFriend -->|User_id1, User_id2| FriendDB
+    PAcceptFriend -->|invitacion_id| U2
 
     %% Caso de uso Amigos #4
-    U2 -->|"user(optional)"| PSearchFriend
-    PSearchFriend -->|"user(optional)"| FriendDB
+    U2 -->|"username(optional), username_code(optional)"| PSearchFriend
+    %% PSearchFriend -->|"user(optional)"| FriendDB
     FriendDB -->|List of Users| PSearchFriend
+    PSearchFriend -->|List of Users| U2
 
     %% Caso de uso Amigos #5
-    U2 -->|username| PMakeAmistoso
+    U2 -->|user_id| PMakeAmistoso
     PMakeAmistoso -->|amistosoInvite| Inbox
 
     %% Caso de uso Amigos #6 y 7
     Inbox -->|amistosoInvite| PAcceptAmistoso
-    PAcceptAmistoso -->|amistosoInvite| U
-    U -->|confirmacion| PAcceptAmistoso
-    PAcceptAmistoso -->|Amistoso| U
-    PAcceptAmistoso -->|confirmacion| U2
+    %% PAcceptAmistoso -->|amistosoInvite| U
+    U -->|invitacion_id| PAcceptAmistoso
+    %% PAcceptAmistoso -->|Amistoso| U
+    PAcceptAmistoso -->|invitacion_id| U2

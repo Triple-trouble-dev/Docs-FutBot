@@ -10,37 +10,37 @@ graph TD
 
 
     %% Procesos (Sistema)
-    PVerifyPlayer((Verificar<br>Datos)):::process
-    PCreatePlayer((Generar<br>Jugador)):::process
-    PDeletePlayer((Eliminar<br>Jugador)):::process
+    PVerifyJugador((Verificar<br>Datos)):::process
+    PCreateJugador((Generar<br>Jugador)):::process
+    PDeleteJugador((Eliminar<br>Jugador)):::process
     PAssignBehaviour((Asignar<br>Comportamiento)):::process
     PListPacks((Ver<br>PACSS)):::process
-    PListPlayer((Ver<br>Jugador)):::process
+    PListJugador((Ver<br>Jugador)):::process
 
 
     
 
     %% Caso de uso User #1
-    U -->|Nombre, Numero, PACSS| PVerifyPlayer
-    PVerifyPlayer -->|Nombre, Numero, PACSS| PCreatePlayer
-    PVerifyPlayer -->|Nombre, Numero| JugadorDB
-    JugadorDB -->|Count| PVerifyPlayer
-    PCreatePlayer -->|Player| JugadorDB
+    U -->|Nombre, Numero, PACSS| PVerifyJugador
+    PVerifyJugador -->|Nombre, Numero, PACSS| PCreateJugador
+    %% PVerifyJugador -->|Nombre, Numero| JugadorDB
+    JugadorDB -->|Lista de Jugadores| PVerifyJugador
+    PCreateJugador -->|Jugador| JugadorDB
 
     %% Caso de uso User #2
-    U -->|Player| PDeletePlayer
-    PDeletePlayer -->|Player| JugadorDB
+    U -->|Jugador_id| PDeleteJugador
+    PDeleteJugador -->|Eliminar| JugadorDB
 
     %% Caso de uso User #3
-    U -->|Player, Comportamiento| PAssignBehaviour
-    PAssignBehaviour -->|Player| JugadorDB
+    U -->|Jugador_id, Comportamiento_id| PAssignBehaviour
+    PAssignBehaviour -->|Jugador_data| JugadorDB
 
     %% Caso de uso User #4 y 5
-    U -->|Player| PListPacks
-    PListPacks -->|Player| PListPlayer
-    PListPlayer -->|Player| JugadorDB
-    JugadorDB -->|Player| PListPlayer
-    PListPlayer -->|Player_data| U
-    PListPlayer -->|Player_data| PListPacks
+    U -->|Jugador_id| PListPacks
+    PListPacks -->|Jugador_id| PListJugador
+    %% PListJugador -->|Jugador| JugadorDB
+    JugadorDB -->|Jugador| PListJugador
+    PListJugador -->|Jugador_data| U
+    PListJugador -->|Jugador_data| PListPacks
     PListPacks -->|PACCS| U
-    U -->|Player| PListPlayer
+    U -->|Jugador_id| PListJugador

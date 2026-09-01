@@ -17,27 +17,27 @@ graph TD
     PSetSubs((Definir<br>Suplentes)):::process
 
     %% Caso de uso Lineup #1
-    U -->|Solicitud| PViewLineup
-    PViewLineup -->|Consulta| LineupDB
+    U -->|Lineup_id| PViewLineup
+    %%PViewLineup -->|Consulta| LineupDB
     LineupDB -->|Lineup actual| PViewLineup
-    PViewLineup -->|Vista Lineup| U
+    PViewLineup -->|Lineup_data| U
 
     %% Caso de uso Lineup #2
-    U -->|Alineación seleccionada| PCreateLineup
-    PCreateLineup -->|Nuevo Lineup| LineupDB
+    U -->|Lista de Jugadores_id, Rol, Posicionamiento| PCreateLineup
+    PCreateLineup -->|Lineup| LineupDB
 
     %% Caso de uso Lineup #3
-    U -->|Nuevas posiciones| PModifyPos
-    PModifyPos -->|Actualización| LineupDB
+    U -->|Lineup_id, Posicionamiento| PModifyPos
+    PModifyPos -->|Lineup_data| LineupDB
 
     %% Caso de uso Lineup #4
-    U -->|Selección 3 jugadores| PSetStarters
-    PSetStarters -->|Consulta rol| JugadorDB
-    JugadorDB -->|Validación| PSetStarters
-    PSetStarters -->|Titulares asignados| LineupDB
+    U -->|Lista de jugador_id| PSetStarters
+    %%PSetStarters -->|Consulta rol| JugadorDB
+    JugadorDB -->|Lista de Jugadores_id| PSetStarters
+    PSetStarters -->|Lista de Jugador_id, newRol| LineupDB
 
     %% Caso de uso Lineup #5
-    U -->|Selección 3 jugadores| PSetSubs
-    PSetSubs -->|Consulta rol| JugadorDB
-    JugadorDB -->|Validación| PSetSubs
-    PSetSubs -->|Suplentes asignados| LineupDB
+    U -->|Lista de Jugadores_id| PSetSubs
+    %%PSetSubs -->|Consulta rol| JugadorDB
+    JugadorDB -->|Lista de Jugadores_id| PSetSubs
+    PSetSubs -->|Lista de Jugador_id, newRol| LineupDB

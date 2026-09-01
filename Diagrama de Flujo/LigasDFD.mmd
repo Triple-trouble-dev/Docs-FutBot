@@ -12,18 +12,18 @@ graph TD
     PJoin((Unirse a<br>Liga)):::process
     PAdmin((Comenzar/Eliminar<br>Liga)):::process
 
-    U -->|Parámetros de configuración| PCreate
+    U -->|Nombre, Liga_parametros| PCreate
     PCreate -->|Liga| LigasDB
-    U -->|Nombre de Liga| PList
-    PList -->|Consulta| LigasDB
+    U -->|"Nombre de Liga(Opcional)"| PList
+    %% PList -->|Consulta| LigasDB
     LigasDB -->|Ligas disponibles/propias| PList
-    PList -->|Resultados| U
-    U -->|Selección de liga| PDetail
-    PDetail -->|Consulta ranking/fixture| LigasDB
-    LigasDB -->|Datos de la liga| PDetail
-    PDetail -->|Información| U
-    U -->|Solicitud/Password| PJoin
-    PJoin -->|Validación cupos| LigasDB
-    PJoin -->|Inscripción| LigasDB
-    U -->|Acción anfitrión| PAdmin
+    PList -->|Lista de Ligas| U
+    U -->|Liga_id| PDetail
+    %% PDetail -->|Consulta ranking/fixture| LigasDB
+    LigasDB -->|Liga_data| PDetail
+    PDetail -->|Liga_data| U
+    U -->|"Liga_id, password(optional)"| PJoin
+    LigasDB -->|Liga_data| PJoin
+    PJoin -->|Liga_usuarios| LigasDB
+    U -->|Liga_id| PAdmin
     PAdmin -->|Actualización/Borrado| LigasDB
