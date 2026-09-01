@@ -52,7 +52,7 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 *   **Output:** `200` (OK) | `401` (No autorizado) | `409` (Usuario ya tiene club o nombre en uso) | `422` (Datos inválidos)
 
 #### `GET /clubs`
-*   **Descripción:** Lista/Busca clubes. Soporta paginación y búsqueda.
+*   **Descripción:** Lista/Busca clubes.
 *   **Input:** Query params: `?q=str&page=int&pageSize=int`
 *   **Output:** `200` (OK: `[{"id": "str", "name": "str", "avatar_url": "str"}, ...]`) | `401` (No autorizado)
 
@@ -72,7 +72,7 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 *   **Output:** `200` (OK) | `401` (No autorizado) | `404` (No encontrado)
 
 #### `GET /clubs/{id}/matches`
-*   **Descripción:** Lista de partidos jugados por un club. Soporta paginación.
+*   **Descripción:** Lista de partidos jugados por un club.
 *   **Input:** URL Param: `id` (ID del Club), Query params: `?page=int&pageSize=int`
 *   **Output:** `200` (OK) | `401` (No autorizado) | `404` (No encontrado)
 
@@ -86,7 +86,7 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 *   **Output:** `200` (OK) | `401` (No autorizado) | `403` (No es dueño del club) | `404` (Club no encontrado) | `409` (Nombre/número en uso) | `422` (Atributos inválidos o suma != 300)
 
 #### `GET /clubs/{id}/players`
-*   **Descripción:** Lista/Busca jugadores de un club. Soporta paginación y búsqueda.
+*   **Descripción:** Lista/Busca jugadores de un club.
 *   **Input:** URL Param: `id` (ID del Club), Query params: `?q=str&page=int&pageSize=int`
 *   **Output:** `200` (OK) | `401` (No autorizado) | `404` (Club no encontrado)
 
@@ -115,7 +115,7 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 *   **Output:** `200` (OK) | `401` (No autorizado) | `409` (Nombre repetido) | `422` (Datos inválidos)
 
 #### `GET /behaviors`
-*   **Descripción:** Lista comportamientos creados por el usuario. Soporta paginación y búsqueda.
+*   **Descripción:** Lista comportamientos creados por el usuario.
 *   **Input:** Query params: `?q=str&page=int&pageSize=int`
 *   **Output:** `200` (OK: `[{"id": "str", "name": "str"}, ...]`) | `401` (No autorizado)
 
@@ -139,7 +139,7 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 ### Primitivas
 
 #### `GET /primitives`
-*   **Descripción:** Lista primitivas disponibles en el sistema para programar. Soporta paginación y búsqueda.
+*   **Descripción:** Lista primitivas disponibles en el sistema para programar.
 *   **Input:** Query params: `?q=str&page=int&pageSize=int`
 *   **Output:** `200` (OK: `[{"id": "str", "name": "str", "description": "str"}, ...]`) | `401` (No autorizado)
 
@@ -187,7 +187,7 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 *   **Output:** `200` (OK) | `401` (No autorizado) | `409` (Nombre en uso) | `422` (Datos inválidos)
 
 #### `GET /leagues`
-*   **Descripción:** Busca/Lista ligas disponibles para unirse o activas. Soporta paginación y búsqueda.
+*   **Descripción:** Busca/Lista ligas disponibles para unirse o activas.
 *   **Input:** Query params: `?q=str&page=int&pageSize=int`
 *   **Output:** `200` (OK) | `401` (No autorizado)
 
@@ -246,7 +246,7 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 *   **Output:** `200` (OK) | `401` (No autorizado) | `403` (No es el destinatario) | `404` (Solicitud no encontrada) | `422` (Estado inválido)
 
 #### `GET /friends`
-*   **Descripción:** Lista los amigos del usuario. Soporta paginación y búsqueda.
+*   **Descripción:** Lista los amigos del usuario.
 *   **Input:** Query params: `?q=str&page=int&pageSize=int`
 *   **Output:** `200` (OK) | `401` (No autorizado)
 
@@ -265,7 +265,7 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 *   **Output:** `200` (OK) | `401` (No autorizado) | `403` (No es el oponente) | `404` (Amistoso no encontrado) | `409` (Amistoso ya resuelto) | `422` (Lineup inválida)
 
 #### `GET /users/me/friendlies/history`
-*   **Descripción:** Historial de amistosos jugados por el usuario. Soporta paginación.
+*   **Descripción:** Historial de amistosos jugados por el usuario.
 *   **Input:** Query params: `?page=int&pageSize=int`
 *   **Output:** `200` (OK) | `401` (No autorizado)
 
@@ -279,12 +279,12 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 *   **Output:** `200` (OK) | `401` (No autorizado) | `404` (No encontrado)
 
 #### `GET /users/me/matches/upcoming`
-*   **Descripción:** Lista de próximos partidos (liga o amistosos aprobados). Soporta paginación.
+*   **Descripción:** Lista de próximos partidos (liga o amistosos aprobados).
 *   **Input:** Query params: `?page=int&pageSize=int`
 *   **Output:** `200` (OK) | `401` (No autorizado)
 
 #### `GET /users/me/matches/history`
-*   **Descripción:** Historial de partidos jugados por el usuario. Soporta paginación.
+*   **Descripción:** Historial de partidos jugados por el usuario.
 *   **Input:** Query params: `?page=int&pageSize=int`
 *   **Output:** `200` (OK) | `401` (No autorizado)
 
@@ -293,7 +293,7 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 ### Ranking Global
 
 #### `GET /ranking/global`
-*   **Descripción:** Obtiene el ranking global de clubes. Soporta paginación y búsqueda.
+*   **Descripción:** Obtiene el ranking global de clubes.
 *   **Input:** Query params: `?q=str&page=int&pageSize=int`
 *   **Output:** `200` (OK)
 
@@ -302,7 +302,7 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 ### Inbox
 
 #### `GET /inbox`
-*   **Descripción:** Lista de notificaciones del usuario (solicitudes, alertas, amistosos). Soporta paginación.
+*   **Descripción:** Lista de notificaciones del usuario (solicitudes, alertas, amistosos).
 *   **Input:** Query params: `?page=int&pageSize=int`
 *   **Output:** `200` (OK) | `401` (No autorizado)
 
