@@ -19,17 +19,17 @@ graph TD
     PCreateClub -->|Club| ClubDB
 
     %% Caso de uso Club #2
-    U -->|Nombre de Club| PSearchClub
-    PSearchClub -->|Consulta| ClubDB
+    U -->|"Nombre de Club(optional)"| PSearchClub
+    %% PSearchClub -->|Consulta| ClubDB
     ClubDB -->|Lista de clubes| PSearchClub
-    PSearchClub -->|Resultados| U
+    PSearchClub -->|Lista de Clubs| U
 
     %% Caso de uso Club #3
     U -->|Nombre, Logotipo| PModifyClub
     PModifyClub -->|Club_data| ClubDB
 
     %% Caso de uso Club #4
-    U -->|Selección de Club| PInfoClub
-    PInfoClub -->|ID Club| ClubDB
+    U -->|ID Club| PInfoClub
+    %% PInfoClub -->|ID Club| ClubDB
     ClubDB -->|Club| PInfoClub
     PInfoClub -->|Club_data| U
