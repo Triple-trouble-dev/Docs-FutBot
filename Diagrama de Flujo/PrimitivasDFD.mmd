@@ -9,11 +9,11 @@ graph TD
     PList((Buscar/Listar<br>Primitivas)):::process
     PDetail((Ver Detalle<br>Primitiva)):::process
 
-    U -->|Nombre| PList
-    PList -->|Consulta| PrimDB
+    U -->|"Nombre(opcional)"| PList
+    %%PList -->|Consulta| PrimDB
     PrimDB -->|Lista de primitivas| PList
-    PList -->|Resultados| U
-    U -->|Selección| PDetail
-    PDetail -->|Consulta detalle| PrimDB
-    PrimDB -->|Parámetros/Ejemplos| PDetail
-    PDetail -->|Información detallada| U
+    PList -->|Lista de primitivas| U
+    U -->|primitiva_id| PDetail
+    %%PDetail -->|Consulta detalle| PrimDB
+    PrimDB -->|Primitiva_data| PDetail
+    PDetail -->|Primitiva_data| U
