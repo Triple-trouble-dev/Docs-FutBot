@@ -3,7 +3,7 @@
 Este documento especifica el contrato de la API. Se divide en tres partes principales:
 1. **API REST (HTTP):** Gestión de usuarios, clubes, jugadores, comportamientos, primitivas, ligas, amigos, partidos, etc.
 2. **API de WebSockets:** Para la comunicación en tiempo real durante los partidos (visualización, cambios y cambio de comportamientos).
-3. **API de Scripting (Primitivas Python):** Acciones disponibles para los bots.
+3. **API de Scripting (Primitivas Python):** Acciones y Getters disponibles para los bots.
 
 ## API REST (HTTP)
 
@@ -363,7 +363,7 @@ La lógica de los jugadores se controla mediante comportamientos programados por
 * **`idle() -> None`**
   Acción por defecto si no hace nada. Equivale a esperar un tick.
 
-### Primitivas de Lectura (Sensores)
+### Primitivas de Lectura (Getters)
 * **`position(p: PlayerId) -> [float, float]`**
   Devuelve la posición actual `[x, y]` del jugador `p`.
 * **`get_players_ids() -> List[PlayerId]`**
