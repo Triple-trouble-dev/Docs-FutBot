@@ -1,0 +1,150 @@
+classDiagram
+    class NOTIFICATION {
+        state: string
+        accept()
+        decline()
+    }
+
+    class FRIEND_REQUEST {
+    }
+
+    class MATCH_INVITE {
+    }
+
+    class MATCH {
+        time_stamp: int
+        local_goals: int
+        visitor_goals: int
+        substitutions_local: int
+        substitutions_visitor: int
+        start()
+        pause()
+        update_tick()
+        goal()
+        end()
+        substitute_player()
+        assign_behaviour()
+    }
+
+    class FRIENDLY {
+    }
+
+    class OFFICIAL {
+    }
+
+    class USER {
+        user_name: string
+        password: string
+        email: string
+        sign_up()
+        log_in()
+        logout()
+        change_password()
+    }
+
+    class CLUB {
+        name: string
+        avatar_url: string
+        colour: string
+        global_ranking_points: int
+        join_league()
+        play_friendly()
+        update_info()
+    }
+
+    class BEHAVIOUR {
+        name: string
+        code: string
+        execute_behaviour()
+        update_name()
+        update_code()
+    }
+
+    class PLAYER {
+        name: string
+        number: int
+        power: int
+        agility: int
+        control: int
+        speed: int
+        strength: int
+        set_behaviour()
+    }
+
+    class LINEUP {
+        alignment: int
+        change_player()
+        update_positions()
+    }
+
+    class PARTICIPATION {
+        points: int
+        matches_played: int
+        wins: int
+        draw: int
+        losses: int
+        add_results()
+    }
+
+    class LEAGUE {
+        name: string
+        is_private: bool
+        password: string
+        min_teams: int
+        max_teams: int
+        match_duration: int
+        state: string
+        add_team()
+        remove_team()
+        start()
+    }
+
+    class FIXTURE {
+        date: int
+        status: string
+        generate_matches()
+        start_date()
+        end_date()
+        get_results()
+    }
+
+    %% Relaciones de Herencia
+    NOTIFICATION <|-- FRIEND_REQUEST
+    NOTIFICATION <|-- MATCH_INVITE
+    MATCH <|-- FRIENDLY
+    MATCH <|-- OFFICIAL
+
+    %% Relaciones del USER
+    USER "1" -- "*" FRIEND_REQUEST : SEND
+    USER "1" -- "*" FRIEND_REQUEST : RECEIVE
+    USER "*" -- "*" USER : FRIENDS
+    USER "1" -- "*" MATCH_INVITE : RECEIVE
+    USER "1" -- "1" CLUB
+
+    %% Relaciones del CLUB
+    CLUB "1" -- "*" MATCH_INVITE : SEND
+    CLUB "1" -- "*" BEHAVIOUR
+    CLUB "1" -- "*" PLAYER
+    CLUB "1" -- "1" LINEUP
+    CLUB "1" -- "*" MATCH
+    CLUB "1" -- "*" MATCH
+    CLUB "1" -- "*" PARTICIPATION
+
+    %% Relación entre MATCH INVITE y FRIENDLY
+    MATCH_INVITE "0..1" -- "0..1" FRIENDLY
+
+    %% Relaciones del LINEUP
+    LINEUP "1" -- "1" MATCH_INVITE : SENDER
+    LINEUP "1" -- "1" MATCH_INVITE : RECEIVER
+    LINEUP "1" -- "1" FRIENDLY 
+    LINEUP "1" -- "1" FRIENDLY 
+    LINEUP "1" -- "3" PLAYER : STARTER
+    LINEUP "1" -- "3" PLAYER : SUBSTITUTE
+
+    %% Relación del BEHAVIOUR
+    BEHAVIOUR "0..1" -- "*" PLAYER
+
+    %% Relaciones del sistema de Ligas (LEAGUE, PARTICIPATION, FIXTURE, OFFICIAL)
+    PARTICIPATION "*" -- "1" LEAGUE
+    LEAGUE "1" -- "1" FIXTURE
+    FIXTURE "1" -- "*" OFFICIAL
