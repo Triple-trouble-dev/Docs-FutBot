@@ -292,8 +292,6 @@ El usuario interactúa enviando comandos durante el partido en vivo:
 
 *(La visualización de cualquier partido, propio o ajeno, usa la misma conexión para recibir `tick_update`, pero si es ajeno los mensajes C2S de sustitución serán ignorados).*
 
----
-
 ## API de Scripting (Primitivas Python para Bots)
 
 La lógica de los jugadores se controla mediante comportamientos programados por el usuario. El servidor ejecuta la lógica en base a **Ticks**. En cada tick, el bot devuelve o encola la próxima acción/primitiva.
