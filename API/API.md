@@ -274,9 +274,28 @@ Se manda con el formato JSON de esta manera:
 
 ### 2.1 Flujo Servidor -> Cliente
 
+- **`match_start`**: Indica que el partido comenzó.
+- **`tick_update`**: Actualización enviada varias veces por segundo. Incluye:
+  - Tiempo transcurrido del partido.
+  - Marcador parcial (goles).
+  - Posiciones de la pelota y arcos.
+  - Lista de jugadores en cancha (posiciones, PACSS, club).
+- **`match_pause`**: Evento emitido al llegar a un "Primer cooling break", "Medio tiempo" o "Segundo cooling break". Se aplican los cambios pendientes.
+- **`match_resume`**: Termina la pausa, vuelve a rodar la pelota.
+- **`match_end`**: Finaliza el partido, se envían resultados finales.
+
+
 ### 2.2 Flujo Cliente -> Servidor
+El usuario interactúa enviando comandos durante el partido en vivo:
+- **`substitute_player`**: `{"out_player_id": "str", "in_player_id": "str"}`. Registra el cambio. *Restricción:* Se efectúa en la siguiente pausa (cooling break/half time) y máximo 1 por evento.
+- **`change_behavior`**: `{"player_id": "str", "behavior_id": "str"}`. Asigna dinámicamente un comportamiento distinto a uno de los jugadores en la cancha. Efectivo de inmediato (o en el siguiente tick).
+
+*(La visualización de cualquier partido, propio o ajeno, usa la misma conexión para recibir `tick_update`, pero si es ajeno los mensajes C2S de sustitución serán ignorados).*
+
+---
 
 ## API de Scripting (Primitivas Python para Bots)
+
 La lógica de los jugadores se controla mediante comportamientos programados por el usuario. El servidor ejecuta la lógica en base a **Ticks**. En cada tick, el bot devuelve o encola la próxima acción/primitiva.
 
 ### Primitivas
