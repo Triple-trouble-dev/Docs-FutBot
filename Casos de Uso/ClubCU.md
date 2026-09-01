@@ -2,7 +2,7 @@
 
 ## Caso de uso #1: Crear club
 
-**Actor primario:** Usuario
+**Actor primario:** Usuario.
 
 **Precondición**: El usuario está creando su cuenta.
 
@@ -16,12 +16,12 @@
 
 **Escenario excepcional:**
 
-3. a) El usuario intenta continuar con menos de 6 jugadores creados
-   - El sistema informa que debe crear más para continuar.
+3. a. El usuario intenta continuar con menos de 6 jugadores creados
+      - El sistema informa que debe crear más para continuar.
 
 ## Caso de uso #2: Listar/Buscar clubes
 
-**Actor primario:** Usuario
+**Actor primario:** Usuario.
 
 **Precondición**: El usuario debe estar logueado.
 
@@ -32,21 +32,21 @@
 
 **Escenario excepcional:**
 
-3. a. No existen clubes (excepto el de uno mismo)
-   * El sistema le comunica al usuario con un mensaje.
+3. a. No existen clubes (excepto el de uno mismo).
+      - El sistema le comunica al usuario con un mensaje.
   
 
 
 ## Caso de uso #3: Modificar datos del club
 
-**Actor primario:** Usuario
+**Actor primario:** Usuario.
 
-**Precondición**: Debe existir el club, ser el dueño y haber iniciado sesión.
+**Precondición**: Debe existir el club, el usuario debe ser el dueño y haber iniciado sesión.
 
 **Escenario exitoso principal:**
 1. El usuario solicita modificar los datos de su club (nombre y/o logotipo).
 2. El sistema muestra los valores actuales de su club (nombre y logotipo).
-3. El usuario ingresa los nuevos valores de su club (nombre y/o logotipo)
+3. El usuario ingresa los nuevos valores de su club (nombre y/o logotipo).
 4. El sistema actualiza la nueva información asociada al club.
 
 **Escenario excepcional:**
@@ -54,7 +54,7 @@
 
 ## Caso de uso #4: Consultar información del club propio
 
-**Actor primario:** Usuario
+**Actor primario:** Usuario.
 
 **Precondición:** El usuario debe haber iniciado sesión. El usuario debe ser "dueño" del club. 
 
@@ -69,9 +69,9 @@
 
 ## Caso de uso #5: Consultar información de club ajeno. 
 
-**Actor primario:** Usuario
+**Actor primario:** Usuario.
 
-**Precondición:** El usuario debe haber iniciado sesión. El usuario ya seleccionó el club a consultar (Ver CU: [Buscar/Listar clubes](#caso-de-uso-2-listarbuscar-clubes))
+**Precondición:** El usuario debe haber iniciado sesión. El usuario ya seleccionó el club a consultar (Ver CU: [Buscar/Listar clubes](#caso-de-uso-2-listarbuscar-clubes)).
 
 **Escenario exitoso principal:**
 

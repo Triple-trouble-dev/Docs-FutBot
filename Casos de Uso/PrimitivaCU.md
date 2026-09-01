@@ -2,7 +2,7 @@
 
 ## Caso de uso #1: Buscar/Listar primitivas.
 
-**Actor primario:** Usuario
+**Actor primario:** Usuario.
 
 **Precondición**: El usuario debe estar logueado. 
 
@@ -14,12 +14,12 @@
 
 **Escenario excepcional:**
 
-2a) Ninguna primitiva coincide con el texto ingresado.
-  - El sistema muestra un mensaje indicando que no se encontraron primitivas que coincidan con su búsqueda.
+2. a. Ninguna primitiva coincide con el texto ingresado.
+     - El sistema muestra un mensaje indicando que no se encontraron primitivas que coincidan con su búsqueda.
 
 ## Caso de uso #2: Ver detalle primitiva.
 
-**Actor primario:** Usuario
+**Actor primario:** Usuario.
 
 **Precondición**: El usuario debe estar logueado. El usuario ya seleccionó la primitiva a consultar ([Buscar/Listar primitivas](#caso-de-uso-1-buscarlistar-primitivas)).
 
