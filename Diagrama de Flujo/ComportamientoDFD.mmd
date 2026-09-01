@@ -14,18 +14,18 @@ graph TD
     PDel((Eliminar<br>Comportamiento)):::process
 
     U -->|Nombre, Código| PCreate
-    PCreate -->|Nuevo comportamiento| CompDB
-    U -->|Nombre| PList
-    PList -->|Consulta| CompDB
+    PCreate -->|Comportamiento| CompDB
+    U -->|"Nombre(Option)"| PList
+    %%PList -->|Consulta| CompDB
     CompDB -->|Lista de comportamientos| PList
     PList -->|Lista de comportamientos| U
     U -->|Comportamiento| PDetail
-    PDetail -->|Consulta| CompDB
-    CompDB -->|Detalles| PDetail
-    PDetail -->|Vista detallada| U
+    %%PDetail -->|Consulta| CompDB
+    CompDB -->|Comportamiento_data| PDetail
+    PDetail -->|Comportamiento_data| U
     U -->|Nuevo nombre/código| PMod
-    PMod -->|Actualización| CompDB
-    U -->|Confirmación eliminación| PDel
-    PDel -->|Consulta asignación| JugadorDB
+    PMod -->|Comportamiento_data| CompDB
+    U -->|Comportamiento_Id| PDel
+    %%PDel -->|Consulta asignación| JugadorDB
     JugadorDB -->|Validación| PDel
     PDel -->|Borrado| CompDB
