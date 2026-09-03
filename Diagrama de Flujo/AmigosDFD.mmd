@@ -5,14 +5,13 @@ graph TD
     classDef db fill:#ffcc80,stroke:#ef6c00,stroke-width:2px,color:#000;
 
     %% Entidades externas y Almacenes
-    U[Usuario]:::actor
-    U2[Usuario]:::actor
+    U[Usuario Receptor]:::actor
+    U2[Usuario Emisor]:::actor
     UserDB2[(BBDD Usuarios)]:::db
     FriendDB[(BBDD Amigos)]:::db
     Inbox[(Inbox)]:::repo
 
     %% Procesos (Sistema)
-    PFindUser((Buscar<br>Usuario)):::process
     PMakeFriend((Agregar<br>Amigo)):::process
     PAcceptFriend((Aceptar/Rechazar<br>Invitacion)):::process
     PSearchFriend((Buscar/Listar<br>Amigos)):::process
@@ -21,18 +20,16 @@ graph TD
 
     %% Caso de uso Amigos #1
     U2 -->|username, username_code| PMakeFriend
-    PMakeFriend -->|username, username_code| PFindUser
     %%PFindUser -->|username| UserDB2
-    UserDB2 -->|user| PFindUser
-    PFindUser -->|user| PMakeFriend
+    UserDB2 -->|user| PMakeFriend
     PMakeFriend -->|invite| Inbox
 
     %% Caso de uso Amigos #2 y 3
-    Inbox -->|invite| PAcceptFriend
-    PAcceptFriend -->|invite| U
-    U -->|invitacion_id| PAcceptFriend
+    Inbox -->|invite| U
+    U -->|invite, action| PAcceptFriend
     PAcceptFriend -->|User_id1, User_id2| FriendDB
-    PAcceptFriend -->|invitacion_id| U2
+    PAcceptFriend -->|invitacion_id, status| Inbox
+    Inbox -->|invite| U2
 
     %% Caso de uso Amigos #4
     U2 -->|"username(optional), username_code(optional)"| PSearchFriend
