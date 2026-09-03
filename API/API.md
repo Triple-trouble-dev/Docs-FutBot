@@ -157,18 +157,18 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 *   **Input:** URL Param: `id` (ID del Club)
 *   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `404` (Club no encontrado)
 
-#### `POST /clubs/{id}/lineup`
+#### `PUT /clubs/{id}/lineup`
 *   **Descripción:** Define/Sobrescribe la alineación predeterminada completa del club.
 *   **Input:** `{"formation": "str", "starters": [{"player_id": "str", "position": "str"}...], "substitutes": ["id1", "id2", ...]}`
 *   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es dueño) | `404` (Club no encontrado) | `409` (Jugadores no pertenecen o reglas de lineup violadas) | `422` (Faltan datos/jugadores)
 
 #### `PATCH /clubs/{id}/lineup/formation`
-*   **Descripción:** Modifica solo el esquema táctico (ej. 4-4-2 a 4-3-3).
+*   **Descripción:** Modifica solo el esquema táctico.
 *   **Input:** `{"formation": "str"}`
 *   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es dueño) | `404` (Club no encontrado) | `422` (Formación inválida)
 
 #### `PUT /clubs/{id}/lineup/starters`
-*   **Descripción:** Modifica los 11 jugadores titulares y sus posiciones.
+*   **Descripción:** Modifica los 3 jugadores titulares y sus posiciones.
 *   **Input:** `[{"player_id": "str", "position": "str"}...]`
 *   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es dueño) | `404` (Club no encontrado) | `409` (Reglas violadas) | `422` (Cantidad/Datos incorrectos)
 
@@ -196,7 +196,7 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 *   **Input:** URL Param: `id` (ID de la Liga)
 *   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `404` (No encontrado)
 
-#### `GET /leagues/{id}/standings`
+#### `GET /leagues/{id}/ranking`
 *   **Descripción:** Devuelve la tabla de posiciones de la liga.
 *   **Input:** URL Param: `id` (ID de la Liga)
 *   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `404` (No encontrado)
