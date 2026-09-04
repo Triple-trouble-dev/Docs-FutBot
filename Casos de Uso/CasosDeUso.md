@@ -4,12 +4,10 @@
 
 ## Caso de uso #1: Enviar solicitud de amistad.
 
-**Actor primario:** Usuario (emisor).
-
 **Precondición**: El usuario emisor debe estar logueado. El usuario destinatario debe existir, y no debe aparecer en el sistema ya como amigo del usuario emisor.
 
 **Escenario exitoso principal:**
-1. El usuario solicitante [busca](#caso-de-uso-3-listarbuscar-amigos) al usuario destinatario y le envía una solicitud de amistad.
+1. El usuario solicitante [busca](#caso-de-uso-4-listarbuscar-amigos) al usuario destinatario y le envía una solicitud de amistad.
 2. El sistema registra la solicitud como pendiente y notifica al usuario destinatario.
 
 **Escenario excepcional:**
@@ -21,7 +19,7 @@
 
 **Actor primario:** Usuario (receptor).
 
-**Precondición**: El usuario receptor debe estar logueado. Debe existir una solicitud de amistad pendiente dirigida a este usuario, ya visualizada por el receptor (Ver CU: [Ver Inbox]()).
+**Precondición**: El usuario receptor debe estar logueado. Debe existir una solicitud de amistad pendiente dirigida a este usuario, ya visualizada por el receptor (Ver CU: [Ver Inbox](#caso-de-uso-19-ver-inbox-de-usuario)).
 
 **Escenario exitoso principal:**
 1. El usuario acepta la solictud del usuario emisor.
@@ -36,7 +34,7 @@
 
 **Actor primario:** Usuario (receptor).
 
-**Precondición**: El usuario receptor debe estar logueado. Debe existir una solicitud de amistad pendiente dirigida a este usuario, ya visualizada por el receptor (Ver CU: [Ver Inbox]()).
+**Precondición**: El usuario receptor debe estar logueado. Debe existir una solicitud de amistad pendiente dirigida a este usuario, ya visualizada por el receptor (Ver CU: [Ver Inbox](#caso-de-uso-19-ver-inbox-de-usuario)).
 
 **Escenario exitoso principal:**
 1. El usuario rechaza la solictud del usuario emisor.
@@ -71,7 +69,7 @@
 
 **Escenario exitoso principal:**
 1. El usuario solicitante [lista o busca sus amigos](#caso-de-uso-4-listarbuscar-amigos) y selecciona a un amigo para proponerle un partido amistoso.
-2. El usuario solicitante [Define su lineup y posicionamiento previo al amistoso.](#)
+2. El usuario solicitante [define su lineup y posicionamiento previo al amistoso.](#caso-de-uso-39-definir-lineup-previo-a-liga--amistoso)
 3. El sistema registra la propuesta como pendiente y notifica al amigo destinatario.
 
 **Escenarios excepcionales:**
@@ -82,11 +80,11 @@
 
 **Actor primario:** Usuario (receptor/destinatario).
 
-**Precondición**: El usuario debe estar logueado. Debe existir al menos una propuesta de amistoso pendiente dirigida al usuario, ya visualizada por el receptor (Ver CU: [Ver Inbox](#)).
+**Precondición**: El usuario debe estar logueado. Debe existir al menos una propuesta de amistoso pendiente dirigida al usuario, ya visualizada por el receptor (Ver CU: [Ver Inbox](#caso-de-uso-19-ver-inbox-de-usuario)).
 
 **Escenario exitoso principal:**
 1. El usuario acepta la invitación del usuario solicitante.
-2. El usuario [Define su lineup y posicionamiento previo al amistoso.](#) 
+2. El usuario [define su lineup y posicionamiento previo al amistoso.](#caso-de-uso-39-definir-lineup-previo-a-liga--amistoso).
 3. El sistema registra la invitación como "Aceptada", crea el partido amistoso, notifica al solicitante y comienza el partido.
 
 **Escenarios excepcionales:**
@@ -125,9 +123,9 @@
 **Escenario exitoso principal:**
 1. El usuario ingresa nombre y avatar de su club.
 2. El sistema solicita crear al menos 6 jugadores.
-3. El usuario crea al menos 6 jugadores (Ver CU: [crear jugador](#), lo repite hasta llegar a 6).
+3. El usuario crea al menos 6 jugadores (Ver CU: [crear jugador](#caso-de-uso-20-crear-jugador), lo repite hasta llegar a 6).
 4. El sistema solicita generar un lineup predeterminado.
-5. El usuario [crea su lineup](#).
+5. El usuario [crea su lineup](#caso-de-uso-35-crear-lineup).
 6. El sistema solicita al usuario dos colores para su club.
 7. El usuario ingresa los colores de su preferencia.
 8. El sistema procesa los datos ingresados y redirige a página principal.
@@ -152,8 +150,6 @@
 
 3. a. No existen clubes (excepto el de uno mismo).
       - El sistema le comunica al usuario con un mensaje.
-  
-
 
 ## Caso de uso #10: Modificar datos del club
 
@@ -189,7 +185,7 @@
 
 **Actor primario:** Usuario.
 
-**Precondición:** El usuario debe haber iniciado sesión. El usuario ya seleccionó el club a consultar (Ver CU: [Buscar/Listar clubes](#caso-de-uso-2-listarbuscar-clubes)).
+**Precondición:** El usuario debe haber iniciado sesión. El usuario ya seleccionó el club a consultar (Ver CU: [Buscar/Listar clubes](#caso-de-uso-9-listarbuscar-clubes)).
 
 **Escenario exitoso principal:**
 
@@ -249,7 +245,7 @@
 
 **Actor primario:** Usuario.
 
-**Precondición**: El usuario debe estar logueado. El usuario debe tener al menos un comportamiento creado. El club no debe estar en un partido en curso. El usuario ya seleccionó el comportamiento a eliminar ([Buscar / Listar Comportamientos](#caso-de-uso-2-buscarlistar-comportamientos-de-club-propio)).
+**Precondición**: El usuario debe estar logueado. El usuario debe tener al menos un comportamiento creado. El club no debe estar en un partido en curso. El usuario ya seleccionó el comportamiento a eliminar ([Buscar / Listar Comportamientos](#caso-de-uso-14-buscarlistar-comportamientos-de-club-propio)).
 
 **Escenario exitoso principal:**
 1. El usuario confirma que desea eliminar el comportamiento seleccionado.
@@ -266,7 +262,7 @@
 
 **Actor primario:** Usuario.
 
-**Precondición**: El usuario debe estar logueado. El usuario debe tener al menos un comportamiento creado. El club no debe estar en un partido en curso. El usuario ya seleccionó el comportamiento a modificar ([Buscar / Listar Comportamientos](#caso-de-uso-2-buscarlistar-comportamientos-de-club-propio)).
+**Precondición**: El usuario debe estar logueado. El usuario debe tener al menos un comportamiento creado. El club no debe estar en un partido en curso. El usuario ya seleccionó el comportamiento a modificar ([Buscar / Listar Comportamientos](#caso-de-uso-14-buscarlistar-comportamientos-de-club-propio)).
 
 **Escenario exitoso principal:**
 1. El usuario solicita editar el nombre del comportamiento.
@@ -284,7 +280,7 @@
 
 **Actor primario:** Usuario.
 
-**Precondición**: El usuario debe estar logueado. El usuario debe tener al menos un comportamiento creado. El usuario ya seleccionó el comportamiento a visualizar ([Buscar / Listar Comportamientos](#caso-de-uso-2-buscarlistar-comportamientos-de-club-propio)).
+**Precondición**: El usuario debe estar logueado. El usuario debe tener al menos un comportamiento creado. El usuario ya seleccionó el comportamiento a visualizar ([Buscar / Listar Comportamientos](#caso-de-uso-14-buscarlistar-comportamientos-de-club-propio)).
 
 **Escenario exitoso principal:**
 1. El usuario solicita ver el detalle del comportamiento seleccionado.
@@ -298,7 +294,7 @@
 
 **Actor primario:** Usuario.
 
-**Precondición**: El usuario debe estar logueado. El club no debe estar en un partido en curso. El usuario ya visualizó el detalle del comportamiento a modificar ([Ver detalle de comportamient](#caso-de-uso-5-ver-detalle-de-comportamiento)).
+**Precondición**: El usuario debe estar logueado. El club no debe estar en un partido en curso. El usuario ya visualizó el detalle del comportamiento a modificar ([Ver detalle de comportamiento](#caso-de-uso-17-ver-detalle-de-comportamiento)).
 
 **Escenario exitoso principal:**
 1. El usuario solicita editar el código del comportamiento.
@@ -370,15 +366,14 @@
 
 **Actor primario:** Usuario.
 
-**Precondición:** El usuario debe estar logueado. El jugador no debe formar parte del lineup del club. El jugador no debe formar parte de un partido ni del lineup de una liga.
+**Precondición:** El usuario debe estar logueado. El jugador no debe formar parte del lineup del club. El jugador no debe formar parte de un partido ni del lineup de una liga. El usuario ya debe haber visualizado el detalle del jugador que quiere eliminar (Ver CU: [Ver detalle jugador](#caso-de-uso-23-ver-detalle-del-jugador)).
 
 **Escenario exitoso principal:**
 
-1. El usuario elige que jugador quiere eliminar.
+1. El usuario solicita eliminar el jugador seleccionado.
 2. El sistema pide una confirmación de la eliminación, comunicando que la operación es irreversible.
 3. El usuario confirma que quiere eliminarlo.
 4. El sistema verifica la existencia y  borra los datos de ese jugador.
-
 
 **Escenario excepcional:**
 
@@ -392,11 +387,11 @@
 
 **Actor primario:** Usuario.
 
-**Precondición:** El usuario debe estar logueado y debe tener comportamientos creados.
+**Precondición:** El usuario debe estar logueado y debe tener comportamientos creados. El usuario ya debe haber visualizado el detalle del jugador que quiere eliminar (Ver CU: [Ver detalle jugador](#caso-de-uso-23-ver-detalle-del-jugador)).
 
 **Escenario exitoso principal:**
 
-1. El usuario elige el jugador al que quiere asignarle un comportamiento.
+1. El usuario solicita asignarle un comportamiento al jugador seleccionado.
 2. El sistema le muestra los comportamientos creados por el usuario.
 3. El usuario elige uno para asignarle al jugador.
 4. El sistema almacena la asignación del comportamiento a ese jugador.
@@ -411,7 +406,8 @@
 
 **Actor primario:** Usuario.
 
-**Precondición**: El usuario debe estar logueado y debe tener jugadores creados. El jugador debe pertenecer al club del usuario.
+**Precondición**: El usuario debe estar logueado y debe tener jugadores creados. El jugador debe pertenecer al club del usuario. El usuario ya busco y seleccionó el jugador a consultar su detalle (Ver CU: [Buscar/Listar Jugadores](#caso-de-uso-24-buscarlistar-jugadores-de-club-propio)).
+
 
 **Escenario exitoso principal:**
 1. El usuario selecciona el jugador del que viere información.
@@ -459,7 +455,7 @@
 6.  El usuario selecciona el nivel de privacidad.
     1.  En caso de ser privada, el sistema solicita una password.
     2.  El usuario ingresa una password.
-7.  El usuario [Define su lineup y posicionamiento para jugar liga](#)
+7.  El usuario [Define su lineup y posicionamiento para jugar liga](#caso-de-uso-39-definir-lineup-previo-a-liga--amistoso)
 8.  El sistema persiste toda la información de la liga y agrega al club del usuario a la liga.
 
 **Escenario excepcional:**
@@ -491,7 +487,7 @@
 ## Caso de uso #27: Ver detalle de liga
 **Actor primario:** Usuario.
 
-**Precondición:** El usuario debe estar logueado. El usuario ya seleccionó la liga a consultar (Ver CU: [Buscar/Listar Ligar](#caso-de-uso-2-buscarlistar-ligas)).
+**Precondición:** El usuario debe estar logueado. El usuario ya seleccionó la liga a consultar (Ver CU: [Buscar/Listar Ligar](#caso-de-uso-26-buscarlistar-ligas)).
 
 **Escenario exitoso principal:**
 1. El usuario solicita ver el detalle de la liga seleccionada.
@@ -506,7 +502,7 @@
 **Actor primario:** Usuario.
 
 **Precondición:** El usuario debe estar logueado. El usuario ya visualizó el 
-detalle de la liga cuyo ranking desea ver (ver CU: [Ver detalle de liga](#caso-de-uso-3-ver-detalle-de-liga)).
+detalle de la liga cuyo ranking desea ver (ver CU: [Ver detalle de liga](#caso-de-uso-27-ver-detalle-de-liga)).
 
 **Escenario exitoso principal:**
 1. El usuario solicita ver la tabla de posiciones de la liga.
@@ -520,7 +516,7 @@ detalle de la liga cuyo ranking desea ver (ver CU: [Ver detalle de liga](#caso-d
 **Actor primario:** Usuario.
 
 **Precondición:**  El usuario debe estar logueado. El usuario ya visualizó el 
-detalle de la liga que quiere comenzar (ver CU: [Ver detalle de liga](#caso-de-uso-3-ver-detalle-de-liga)) y debe ser anfitrión de la misma.
+detalle de la liga que quiere comenzar (ver CU: [Ver detalle de liga](#caso-de-uso-27-ver-detalle-de-liga)) y debe ser anfitrión de la misma.
 
 **Escenario exitoso principal:**
 1. El usuario solicita iniciar su liga.
@@ -537,7 +533,7 @@ detalle de la liga que quiere comenzar (ver CU: [Ver detalle de liga](#caso-de-u
 **Actor primario:** Usuario.
 
 **Precondición:**  El usuario debe estar logueado. El usuario ya 
-visualizó el detalle de la liga cuyo fixture quiere ver (ver CU: [Ver detalle de liga](#caso-de-uso-3-ver-detalle-de-liga)).
+visualizó el detalle de la liga cuyo fixture quiere ver (ver CU: [Ver detalle de liga](#caso-de-uso-27-ver-detalle-de-liga)).
 
 **Escenario exitoso principal:**
 1. El usuario solicita ver el fixture de la liga.
@@ -554,7 +550,7 @@ visualizó el detalle de la liga cuyo fixture quiere ver (ver CU: [Ver detalle d
 **Actor primario:** Usuario.
 
 **Precondición:**  El usuario debe estar logueado y tener un club. El usuario ya 
-visualizó el detalle de la liga a la que desea unirse (ver CU: [Ver detalle de liga](#caso-de-uso-3-ver-detalle-de-liga)).
+visualizó el detalle de la liga a la que desea unirse (ver CU: [Ver detalle de liga](#caso-de-uso-27-ver-detalle-de-liga)).
 
 **Escenario exitoso principal:**
 1. El usuario solicita unirse a la liga.
@@ -562,7 +558,7 @@ visualizó el detalle de la liga a la que desea unirse (ver CU: [Ver detalle de 
 3. El sistema verifica si la liga es privada.
    3a. Si es privada, el sistema solicita la contraseña.
    3b. El usuario ingresa la contraseña.
-4. El usuario [Define su lineup y posicionamiento con el que jugará la liga](#)
+4. El usuario [Define su lineup y posicionamiento con el que jugará la liga](#caso-de-uso-39-definir-lineup-previo-a-liga--amistoso)
 5. El sistema verifica el ingreso y registra la participación del equipo en la liga.
 
 **Escenario excepcional:**
@@ -577,17 +573,20 @@ visualizó el detalle de la liga a la que desea unirse (ver CU: [Ver detalle de 
 ## Caso de uso #32: Eliminar una liga
 **Actor primario:** Usuario.
 
-**Precondición:**  El usuario debe estar logueado, debe ser dueño de la liga y esta debe haber finalizado.
+**Precondición:**  El usuario debe estar logueado, debe ser dueño de la liga y esta debe haber finalizado. El usuario ya visualizó el detalle de la liga que quiere eliminar (ver CU: [Ver detalle de liga](#caso-de-uso-27-ver-detalle-de-liga))
 
 **Escenario exitoso principal:**
-1. El usuario [busca su liga](#caso-de-uso-2-buscarlistar-ligas).
-2. El sistema expone la liga y su información.
-3. El usuario solicita eliminar la liga.
-4. El sistema borra toda la información asociada a esa liga.
+1. El usuario solicita eliminar la liga.
+2. El sistema pide una confirmación de la eliminación, comunicando que la operación es irreversible.
+3. El usuario confirma que quiere eliminarlo.
+4. El sistema verifica la existencia y  borra los datos de esa liga.
 
 **Escenario excepcional:**
 
-- No hay a priori
+3. a. El usuario se retracta y no confirma la eliminación.
+    - El sistema no elimina la liga.
+4. a. No existe la liga.
+    - El sistema comunica al usuario, indicando con un mensaje que no existe la liga a eliminar. 
 
 
 ## Caso de uso #33: Ver ligas a la que pertenece el usuario.
@@ -638,8 +637,8 @@ visualizó el detalle de la liga a la que desea unirse (ver CU: [Ver detalle de 
 1.  El usuario solicita crear su lineup.
 2.  El sistema presenta las diferentes opciones de posicionamiento de lineup's disponibles. El sistema por defecto, deja activa la primera (posicionamiento 2-1).
 3.  El usuario selecciona una o deja la seleccionada por el sistema.
-4.  El usuario solicita [listar jugadores](#).
-5.  El usuario [define titulares](#) y [define suplentes](#).
+4.  El usuario solicita [listar jugadores](#caso-de-uso-24-buscarlistar-jugadores-de-club-propio).
+5.  El usuario [define titulares](#caso-de-uso-37-definir-titulares) y [define suplentes](#caso-de-uso-38-definir-suplentes).
 6.  El sistema persiste los el lineup y su posicionamiento.
 
 **Escenario excepcional:**
@@ -654,7 +653,7 @@ visualizó el detalle de la liga a la que desea unirse (ver CU: [Ver detalle de 
 **Precondición:**  El usuario debe estar logueado y debe tener un club.
 
 **Escenario exitoso principal:**
-1. El usuario solicita [ver su lineup](#).
+1. El usuario solicita [ver su lineup](#caso-de-uso-34-ver-lineup).
 2. El sistema proporciona las diferentes posiciones que el usuario puede definir.
 3. El usuario define que posición quiere utilizar.
 4. El sistema actualiza el alineamiento asociado a ese club.
@@ -672,7 +671,7 @@ visualizó el detalle de la liga a la que desea unirse (ver CU: [Ver detalle de 
 
 **Escenario exitoso principal:**
 1. El usuario solicita definir sus titulares.
-2. El sistema le [lista los jugadores de su club](#).
+2. El sistema le [lista los jugadores de su club](#caso-de-uso-24-buscarlistar-jugadores-de-club-propio).
 3. El usuario selecciona sus tres titulares.
 4. El sistema persiste los cambios efectuados en el club.
 
@@ -690,7 +689,7 @@ visualizó el detalle de la liga a la que desea unirse (ver CU: [Ver detalle de 
 
 **Escenario exitoso principal:**
 1. El usuario solicita definir sus suplentes.
-2. El sistema le [lista los jugadores de su club](#).
+2. El sistema le [lista los jugadores de su club](#caso-de-uso-24-buscarlistar-jugadores-de-club-propio).
 3. El usuario selecciona sus tres suplentes.
 4. El sistema persiste los cambios efectuados en el club.
 
@@ -708,7 +707,7 @@ visualizó el detalle de la liga a la que desea unirse (ver CU: [Ver detalle de 
 **Escenario exitoso principal:**
 1. El usuario solicita definir/cambiar su lineup.
 2. El sistema le muestra su lineup (jugadores y suplentes) y su posicionamiento configurado en su club.
-3. El usuario realiza cambios sobre su lineup ([definir titulares](#caso-de-uso-4-definir-titulares) y [definir suplentes](#caso-de-uso-5-definir-suplentes)) y su posicionamiento ([modificar posicionamiento de lineup](#caso-de-uso-3-modificar-posicionamientos-de-lineup)) o deja su configuración de club por defecto.
+3. El usuario realiza cambios sobre su lineup ([definir titulares](#caso-de-uso-37-definir-titulares) y [definir suplentes](#caso-de-uso-38-definir-suplentes)) y su posicionamiento ([modificar posicionamiento de lineup](#caso-de-uso-36-modificar-posicionamientos-de-lineup)) o deja su configuración de club por defecto.
 4. El sistema registra ese lineup y posicionamiento para la liga / amistoso.
 
 **Escenario excepcional:**
@@ -834,7 +833,7 @@ visualizó el detalle de la liga a la que desea unirse (ver CU: [Ver detalle de 
 
 **Actor primario:** Usuario.
 
-**Precondición**: El usuario debe estar logueado. El usuario ya seleccionó el club a consultar (Ver CU: [Buscar/Listar clubes](#)).
+**Precondición**: El usuario debe estar logueado. El usuario ya seleccionó el club a consultar (Ver CU: [Buscar/Listar clubes](#caso-de-uso-9-listarbuscar-clubes)).
 
 **Escenario exitoso principal:**
 1. El usuario solicita ver el historial del club seleccionado.
@@ -888,7 +887,7 @@ visualizó el detalle de la liga a la que desea unirse (ver CU: [Ver detalle de 
 
 **Actor primario:** Usuario.
 
-**Precondición**: El usuario debe estar logueado. El usuario ya seleccionó la primitiva a consultar ([Buscar/Listar primitivas](#caso-de-uso-1-buscarlistar-primitivas)).
+**Precondición**: El usuario debe estar logueado. El usuario ya seleccionó la primitiva a consultar ([Buscar/Listar primitivas](#caso-de-uso-49-buscarlistar-primitivas)).
 
 **Escenario exitoso principal:**
 
@@ -904,7 +903,7 @@ visualizó el detalle de la liga a la que desea unirse (ver CU: [Ver detalle de 
 
 ---
 
-# Ranking Global
+# **Ranking Global**
 
 ## Caso de uso #51: Ver Ranking Global
 **Actor primario:** Usuario
@@ -932,7 +931,7 @@ visualizó el detalle de la liga a la que desea unirse (ver CU: [Ver detalle de 
 **Escenario exitoso principal:**
 1.  El usuario ingresa su email, una contraseña y username.
 2.  El sistema verifica los datos y registra el usuario.
-3.  El usuario continúa con la [creación de su club](#).
+3.  El usuario continúa con la [creación de su club](#caso-de-uso-8-crear-club).
 
 **Escenario excepcional:**
 
