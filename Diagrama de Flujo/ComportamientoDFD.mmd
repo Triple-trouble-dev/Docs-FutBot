@@ -1,31 +1,31 @@
 graph TD
     classDef actor fill:#d4e157,stroke:#9e9d24,stroke-width:2px,color:#000;
     classDef process fill:#81d4fa,stroke:#0277bd,stroke-width:2px,color:#000;
-    classDef db fill:#ffcc80,stroke:#ef6c00,stroke-width:2px,color:#000;
+    classDef database fill:#ffcc80,stroke:#ef6c00,stroke-width:2px,color:#000;
 
-    U[Usuario]:::actor
-    CompDB[(BBDD Comportamientos)]:::db
-    JugadorDB[(BBDD Jugadores)]:::db
+    User[User]:::actor
+    BehaviorDB[(Behavior Database)]:::database
+    PlayerDB[(Player Database)]:::database
 
-    PCreate((Crear<br>Comportamiento)):::process
-    PList((Buscar/Listar<br>Comportamientos)):::process
-    PDetail((Ver<br>Detalle)):::process
-    PMod((Modificar Nombre<br>o Código)):::process
-    PDel((Eliminar<br>Comportamiento)):::process
+    PCreateBehavior((Crear<br>Comportamiento)):::process
+    PListBehavior((Buscar/Listar<br>Comportamientos)):::process
+    PBehaviorDetail((Ver<br>Detalle)):::process
+    PModifyBehavior((Modificar Nombre<br>o Código)):::process
+    PDeleteBehavior((Eliminar<br>Comportamiento)):::process
 
-    U -->|Nombre, Código| PCreate
-    PCreate -->|Comportamiento| CompDB
-    U -->|"Nombre(Option)"| PList
-    %%PList -->|Consulta| CompDB
-    CompDB -->|Lista de comportamientos| PList
-    PList -->|Lista de comportamientos| U
-    U -->|Comportamiento| PDetail
-    %%PDetail -->|Consulta| CompDB
-    CompDB -->|Comportamiento_data| PDetail
-    PDetail -->|Comportamiento_data| U
-    U -->|Nuevo nombre/código| PMod
-    PMod -->|Comportamiento_data| CompDB
-    U -->|Comportamiento_Id| PDel
-    %%PDel -->|Consulta asignación| JugadorDB
-    JugadorDB -->|Validación| PDel
-    PDel -->|Borrado| CompDB
+    User -->|behavior_name, code| PCreateBehavior
+    PCreateBehavior -->|behavior| BehaviorDB
+    User -->|"behavior_name (optional)"| PListBehavior
+    %%PListBehavior -->|Consulta| BehaviorDB
+    BehaviorDB -->|list_of_behaviors| PListBehavior
+    PListBehavior -->|list_of_behaviors| User
+    User -->|behavior| PBehaviorDetail
+    %%PBehaviorDetail -->|Consulta| BehaviorDB
+    BehaviorDB -->|behavior_data| PBehaviorDetail
+    PBehaviorDetail -->|behavior_data| User
+    User -->|new_name, new_code| PModifyBehavior
+    PModifyBehavior -->|behavior_data| BehaviorDB
+    User -->|behavior_id| PDeleteBehavior
+    %%PDeleteBehavior -->|Consulta asignación| PlayerDB
+    PlayerDB -->|validation| PDeleteBehavior
+    PDeleteBehavior -->|deletion| BehaviorDB

@@ -2,45 +2,41 @@ graph TD
     %% Definición de estilos
     classDef actor fill:#d4e157,stroke:#9e9d24,stroke-width:2px,color:#000;
     classDef process fill:#81d4fa,stroke:#0277bd,stroke-width:2px,color:#000;
-    classDef db fill:#ffcc80,stroke:#ef6c00,stroke-width:2px,color:#000;
+    classDef database fill:#ffcc80,stroke:#ef6c00,stroke-width:2px,color:#000;
 
     %% Entidades externas y Almacenes
-    U[Usuario]:::actor
-    JugadorDB[(BBDD Jugadores)]:::db
-
+    User[User]:::actor
+    PlayerDB[(Player Database)]:::database
 
     %% Procesos (Sistema)
-    PVerifyJugador((Verificar<br>Datos)):::process
-    PCreateJugador((Generar<br>Jugador)):::process
-    PDeleteJugador((Eliminar<br>Jugador)):::process
-    PAssignBehaviour((Asignar<br>Comportamiento)):::process
-    PListPacks((Ver<br>PACSS)):::process
-    PListJugador((Ver<br>Jugador)):::process
-
-
-    
+    PVerifyPlayer((Verificar<br>Datos)):::process
+    PCreatePlayer((Generar<br>Jugador)):::process
+    PDeletePlayer((Eliminar<br>Jugador)):::process
+    PAssignBehavior((Asignar<br>Comportamiento)):::process
+    PListPACSS((Ver<br>PACSS)):::process
+    PListPlayer((Ver<br>Jugador)):::process
 
     %% Caso de uso User #1
-    U -->|Nombre, Numero, PACSS| PVerifyJugador
-    PVerifyJugador -->|Nombre, Numero, PACSS| PCreateJugador
-    %% PVerifyJugador -->|Nombre, Numero| JugadorDB
-    JugadorDB -->|Lista de Jugadores| PVerifyJugador
-    PCreateJugador -->|Jugador| JugadorDB
+    User -->|player_name, player_number, PACSS| PVerifyPlayer
+    PVerifyPlayer -->|player_name, player_number, PACSS| PCreatePlayer
+    %% PVerifyPlayer -->|player_name, player_number| PlayerDB
+    PlayerDB -->|list_of_players| PVerifyPlayer
+    PCreatePlayer -->|player| PlayerDB
 
     %% Caso de uso User #2
-    U -->|Jugador_id| PDeleteJugador
-    PDeleteJugador -->|Eliminar| JugadorDB
+    User -->|player_id| PDeletePlayer
+    PDeletePlayer -->|deletion| PlayerDB
 
     %% Caso de uso User #3
-    U -->|Jugador_id, Comportamiento_id| PAssignBehaviour
-    PAssignBehaviour -->|Jugador_data| JugadorDB
+    User -->|player_id, behavior_id| PAssignBehavior
+    PAssignBehavior -->|player_data| PlayerDB
 
     %% Caso de uso User #4 y 5
-    U -->|Jugador_id| PListPacks
-    PListPacks -->|Jugador_id| PListJugador
-    %% PListJugador -->|Jugador| JugadorDB
-    JugadorDB -->|Jugador| PListJugador
-    PListJugador -->|Jugador_data| U
-    PListJugador -->|Jugador_data| PListPacks
-    PListPacks -->|PACCS| U
-    U -->|Jugador_id| PListJugador
+    User -->|player_id| PListPACSS
+    PListPACSS -->|player_id| PListPlayer
+    %% PListPlayer -->|Jugador| PlayerDB
+    PlayerDB -->|player| PListPlayer
+    PListPlayer -->|player_data| User
+    PListPlayer -->|player_data| PListPACSS
+    PListPACSS -->|PACCS| User
+    User -->|player_id| PListPlayer

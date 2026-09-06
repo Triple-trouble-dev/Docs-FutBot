@@ -2,11 +2,11 @@ graph TD
     %% Definición de estilos
     classDef actor fill:#d4e157,stroke:#9e9d24,stroke-width:2px,color:#000;
     classDef process fill:#81d4fa,stroke:#0277bd,stroke-width:2px,color:#000;
-    classDef db fill:#ffcc80,stroke:#ef6c00,stroke-width:2px,color:#000;
+    classDef database fill:#ffcc80,stroke:#ef6c00,stroke-width:2px,color:#000;
 
     %% Entidades externas y Almacenes
-    U[Usuario]:::actor
-    ClubDB[(BBDD Clubes)]:::db
+    User[User]:::actor
+    ClubDB[(Club Database)]:::database
 
     %% Procesos (Sistema)
     PCreateClub((Crear<br>Club)):::process
@@ -15,21 +15,21 @@ graph TD
     PInfoClub((Consultar<br>Info Club)):::process
 
     %% Caso de uso Club #1
-    U -->|Nombre, Avatar| PCreateClub
-    PCreateClub -->|Club| ClubDB
+    User -->|club_name, avatar| PCreateClub
+    PCreateClub -->|club| ClubDB
 
     %% Caso de uso Club #2
-    U -->|"Nombre de Club(optional)"| PSearchClub
+    User -->|"club_name (optional)"| PSearchClub
     %% PSearchClub -->|Consulta| ClubDB
-    ClubDB -->|Lista de clubes| PSearchClub
-    PSearchClub -->|Lista de Clubs| U
+    ClubDB -->|list_of_clubs| PSearchClub
+    PSearchClub -->|list_of_clubs| User
 
     %% Caso de uso Club #3
-    U -->|Nombre, Logotipo| PModifyClub
-    PModifyClub -->|Club_data| ClubDB
+    User -->|club_name, logo| PModifyClub
+    PModifyClub -->|club_data| ClubDB
 
     %% Caso de uso Club #4
-    U -->|ID Club| PInfoClub
+    User -->|club_id| PInfoClub
     %% PInfoClub -->|ID Club| ClubDB
-    ClubDB -->|Club| PInfoClub
-    PInfoClub -->|Club_data| U
+    ClubDB -->|club| PInfoClub
+    PInfoClub -->|club_data| User
