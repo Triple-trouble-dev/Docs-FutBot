@@ -1,9 +1,8 @@
 # Contrato de API - FutBot
 
 Este documento especifica el contrato de la API. Se divide en tres partes principales:
-1. **API REST (HTTP):** Gestión de usuarios, clubes, jugadores, comportamientos, primitivas, ligas, amigos, partidos, etc.
+1. **API REST (HTTP):** Gestión de usuarios, clubes, jugadores, comportamientos, alineaciones, ligas, amigos, partidos, etc.
 2. **API de WebSockets:** Para la comunicación en tiempo real durante los partidos (visualización, cambios y cambio de comportamientos).
-3. **API de Scripting (Primitivas Python):** Acciones y Getters disponibles para los bots.
 
 ## API REST (HTTP)
 
@@ -20,7 +19,7 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 #### `POST /auth/register`
 *   **Descripción:** Crea la cuenta del usuario.
 *   **Input:** `{"username" : "str", "email": "str", "password": "str"}`
-*   **Output:** `200` (Creado) | `400` (Bad Request) | `409` (Email en uso) | `422` (Datos inválidos)
+*   **Output:** `200` (Creado, retorna token) | `400` (Bad Request) | `409` (Email en uso) | `422` (Datos inválidos)
 
 #### `POST /auth/login`
 *   **Descripción:** Inicia sesión devolviendo un token.
@@ -32,7 +31,7 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 *   **Input:** Ninguno.
 *   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado)
 
-#### `PUT /auth/password`
+#### `PATCH /auth/password`
 *   **Descripción:** Cambia la contraseña del usuario.
 *   **Input:** `{"current_password": "str", "new_password": "str"}`
 *   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `403` (Contraseña actual incorrecta) | `422` (Datos inválidos / nueva igual a actual)
@@ -48,22 +47,22 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 
 #### `POST /clubs`
 *   **Descripción:** Crea el club asociado al usuario.
-*   **Input:** `{"name": "str", "avatar_url": "str"}`
+*   **Input:** `{"name": "str", "avatar_url": "str", "primary_color": "str", "secondary_color": "str"}`
 *   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `409` (Usuario ya tiene club o nombre en uso) | `422` (Datos inválidos)
 
 #### `GET /clubs`
-*   **Descripción:** Lista/Busca clubes.
+*   **Descripción:** Lista/Busca clubes (excluyendo el club propio del usuario).
 *   **Input:** Query params: `?q=str&page=int&pageSize=int`
-*   **Output:** `200` (OK: `[{"id": "str", "owner_id": "str", "name": "str", "avatar_url": "str"}, ...]`) | `400` (Bad Request) | `401` (No autorizado)
+*   **Output:** `200` (OK: `[{"id": "str", "owner_id": "str", "name": "str", "avatar_url": "str", "primary_color": "str", "secondary_color": "str"}, ...]`) | `400` (Bad Request) | `401` (No autorizado)
 
 #### `GET /clubs/{id}`
 *   **Descripción:** Información detallada de un club.
 *   **Input:** URL Param: `id` (ID del Club)
-*   **Output:** `200` (OK: `{"id": "str", "name": "str", "avatar_url": "str", ...}`) | `400` (Bad Request) | `401` (No autorizado) | `404` (No encontrado)
+*   **Output:** `200` (OK: `{"id": "str", "name": "str", "avatar_url": "str", "primary_color": "str", "secondary_color": "str", ...}`) | `400` (Bad Request) | `401` (No autorizado) | `404` (No encontrado)
 
 #### `PUT /clubs/{id}`
 *   **Descripción:** Modifica datos del club.
-*   **Input:** `{"name": "str", "avatar_url": "str"}`
+*   **Input:** `{"name": "str", "avatar_url": "str", "primary_color": "str", "secondary_color": "str"}`
 *   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es el dueño del club) | `404` (No encontrado) | `409` (Nombre en uso) | `422` (Datos inválidos)
 
 #### `GET /clubs/{id}/stats`
@@ -73,8 +72,8 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 
 #### `GET /clubs/{id}/matches`
 *   **Descripción:** Lista de partidos de un club (jugados o por jugar).
-*   **Input:** URL Param: `id` (ID del Club), Query params: `?status=finished|scheduled&page=int&pageSize=int`
-*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `404` (No encontrado)
+*   **Input:** URL Param: `id` (ID del Club), Query params: `?status=finished|scheduled|in_progress&page=int&pageSize=int`
+*   **Output:** `200` (OK: `[{"id": "str", "league_id": "str (opt)", "league_name": "str (opt)", "type": "league|friendly", "status": "finished|scheduled|in_progress", "opponent_club": {"id": "str", "name": "str", "avatar_url": "str"}, "score": {"club": "int", "opponent": "int"}}, ...]`) | `400` (Bad Request) | `401` (No autorizado) | `404` (No encontrado)
 
 ---
 
@@ -88,12 +87,12 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 #### `GET /clubs/{id}/players`
 *   **Descripción:** Lista/Busca jugadores de un club.
 *   **Input:** URL Param: `id` (ID del Club), Query params: `?q=str&page=int&pageSize=int`
-*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `404` (Club no encontrado)
+*   **Output:** `200` (OK: `[{"id": "str", "name": "str", "number": "int", "pacss": {"power": "int", "agility": "int", "control": "int", "speed": "int", "strength": "int"}, "behavior_id": "str (opt, solo dueño)"}, ...]`) | `400` (Bad Request) | `401` (No autorizado) | `404` (Club no encontrado)
 
 #### `GET /players/{id}`
 *   **Descripción:** Obtiene detalles de un jugador.
 *   **Input:** URL Param: `id` (ID del Jugador)
-*   **Output:** `200` (OK: `{"id": "str", "name": "str", "number": "int", "pacss": {"power": "int", ...}, "behavior_id": "str"}`) | `400` (Bad Request) | `401` (No autorizado) | `404` (No encontrado)
+*   **Output:** `200` (OK: `{"id": "str", "name": "str", "number": "int", "pacss": {"power": "int", "agility": "int", "control": "int", "speed": "int", "strength": "int"}, "behavior_id": "str (solo visible para el dueño)"}`) | `400` (Bad Request) | `401` (No autorizado) | `404` (No encontrado)
 
 #### `DELETE /players/{id}`
 *   **Descripción:** Elimina un jugador.
@@ -101,7 +100,7 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 *   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es el dueño) | `404` (No encontrado) | `409` (Jugador en lineup/partido)
 
 #### `PUT /players/{id}/behavior`
-*   **Descripción:** Asigna un comportamiento por defecto a un jugador.
+*   **Descripción:** Asigna un comportamiento a un jugador.
 *   **Input:** `{"behavior_id": "str"}`
 *   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es el dueño) | `404` (Jugador o comportamiento no encontrado)
 
@@ -126,7 +125,7 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 
 #### `PUT /behaviors/{id}`
 *   **Descripción:** Edita el código o nombre de un comportamiento.
-*   **Input:** `{"name": "str", "code": "str"}`
+*   **Input:** `{"name": "str", "code": "str"}` *(Al menos uno de los dos campos es requerido, pero ambos son opcionales individualmente)*
 *   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es el dueño) | `404` (No encontrado) | `422` (Datos inválidos)
 
 #### `DELETE /behaviors/{id}`
@@ -136,40 +135,26 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 
 ---
 
-### Primitivas
-
-#### `GET /primitives`
-*   **Descripción:** Lista primitivas disponibles en el sistema para programar.
-*   **Input:** Query params: `?q=str&page=int&pageSize=int`
-*   **Output:** `200` (OK: `[{"id": "str", "name": "str", "description": "str"}, ...]`) | `400` (Bad Request) | `401` (No autorizado)
-
-#### `GET /primitives/{id}`
-*   **Descripción:** Detalle de la primitiva, parámetros, retorno y ejemplo de uso.
-*   **Input:** URL Param: `id` (ID de la Primitiva)
-*   **Output:** `200` (OK: `{"id": "str", "name": "str", "description": "str", "params": [...], "returns": "str", "example": "str"}`) | `400` (Bad Request) | `401` (No autorizado) | `404` (No encontrado)
-
----
-
 ### Lineup
 
 #### `GET /clubs/{id}/lineup`
 *   **Descripción:** Obtiene la alineación actual del club.
 *   **Input:** URL Param: `id` (ID del Club)
-*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `404` (Club no encontrado)
+*   **Output:** `200` (OK: `{"formation": "str", "starters": ["id1", "id2", "id3"], "substitutes": ["id1", "id2", "id3"]}`) | `400` (Bad Request) | `401` (No autorizado) | `404` (Club no encontrado)
 
 #### `PUT /clubs/{id}/lineup`
 *   **Descripción:** Define/Sobrescribe la alineación predeterminada completa del club.
-*   **Input:** `{"formation": "str", "starters": [{"player_id": "str", "position": "str"}...], "substitutes": ["id1", "id2", ...]}`
+*   **Input:** `{"formation": "str", "starters": ["id1", "id2", "id3"], "substitutes": ["id4", "id5", "id6"]}`
 *   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es dueño) | `404` (Club no encontrado) | `409` (Jugadores no pertenecen o reglas de lineup violadas) | `422` (Faltan datos/jugadores)
 
 #### `PATCH /clubs/{id}/lineup/formation`
-*   **Descripción:** Modifica solo el esquema táctico.
+*   **Descripción:** Modifica el esquema táctico.
 *   **Input:** `{"formation": "str"}`
 *   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es dueño) | `404` (Club no encontrado) | `422` (Formación inválida)
 
 #### `PUT /clubs/{id}/lineup/starters`
 *   **Descripción:** Modifica los 3 jugadores titulares y sus posiciones.
-*   **Input:** `[{"player_id": "str", "position": "str"}...]`
+*   **Input:** `["id1", "id2", "id3"]`
 *   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es dueño) | `404` (Club no encontrado) | `409` (Reglas violadas) | `422` (Cantidad/Datos incorrectos)
 
 #### `PUT /clubs/{id}/lineup/substitutes`
@@ -189,27 +174,27 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 #### `GET /leagues`
 *   **Descripción:** Busca/Lista ligas disponibles para unirse o activas.
 *   **Input:** Query params: `?q=str&page=int&pageSize=int`
-*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado)
+*   **Output:** `200` (OK: `[{"id": "str", "name": "str", "min_teams": "int", "max_teams": "int", "current_teams": "int", "match_duration": "float", "is_private": "bool", "status": "pending|in_progress|finished"}, ...]`) | `400` (Bad Request) | `401` (No autorizado)
 
 #### `GET /leagues/{id}`
 *   **Descripción:** Detalle de una liga (estado, inscriptos, etc).
 *   **Input:** URL Param: `id` (ID de la Liga)
-*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `404` (No encontrado)
+*   **Output:** `200` (OK: `{"id": "str", "name": "str", "match_duration": "float", "min_teams": "int", "max_teams": "int", "current_teams": "int", "is_private": "bool", "status": "pending|in_progress|finished", "host_club_id": "str", "teams": [{"club_id": "str", "name": "str", "avatar_url": "str"}]}`) | `400` (Bad Request) | `401` (No autorizado) | `404` (No encontrado)
 
 #### `GET /leagues/{id}/ranking`
 *   **Descripción:** Devuelve la tabla de posiciones de la liga.
 *   **Input:** URL Param: `id` (ID de la Liga)
-*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `404` (No encontrado)
+*   **Output:** `200` (OK: `[{"position": "int", "club_id": "str", "club_name": "str", "points": "int", "matches_played": "int", "wins": "int", "draws": "int", "losses": "int", "goals_for": "int", "goals_against": "int"}, ...]`) | `400` (Bad Request) | `401` (No autorizado) | `404` (No encontrado)
 
 #### `GET /leagues/{id}/fixtures`
 *   **Descripción:** Devuelve los partidos programados/jugados (fixture completo).
 *   **Input:** URL Param: `id` (ID de la Liga)
-*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `404` (No encontrado) | `409` (Fixture no generado, liga no empezó)
+*   **Output:** `200` (OK: `[{"round": "int", "matches": [{"match_id": "str", "home_club": {"id": "str", "name": "str"}, "away_club": {"id": "str", "name": "str"}, "status": "scheduled|in_progress|finished", "result": {"home_score": "int", "away_score": "int"}}]}, ...]`) | `400` (Bad Request) | `401` (No autorizado) | `404` (No encontrado) | `409` (Fixture no generado, liga no empezó)
 
 #### `GET /leagues/{id}/matches`
 *   **Descripción:** Lista de partidos de una liga (resultados detallados/recientes).
 *   **Input:** URL Param: `id` (ID de la Liga), Query params: `?page=int&pageSize=int`
-*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `404` (No encontrado)
+*   **Output:** `200` (OK: `[{"id": "str", "round": "int", "home_club": {"id": "str", "name": "str"}, "away_club": {"id": "str", "name": "str"}, "status": "scheduled|in_progress|finished", "result": {"home_score": "int", "away_score": "int"}}, ...]`) | `400` (Bad Request) | `401` (No autorizado) | `404` (No encontrado)
 
 #### `POST /leagues/{id}/join`
 *   **Descripción:** Unirse a una liga.
@@ -229,7 +214,7 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 #### `GET /users/me/leagues`
 *   **Descripción:** Lista de ligas en las que participa el usuario logueado.
 *   **Input:** Ninguno
-*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado)
+*   **Output:** `200` (OK: `[{"id": "str", "name": "str", "current_teams": "int", "max_teams": "int", "status": "pending|in_progress|finished"}, ...]`) | `400` (Bad Request) | `401` (No autorizado)
 
 ---
 
@@ -241,9 +226,9 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 *   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `404` (Usuario no encontrado) | `409` (Solicitud ya enviada o ya son amigos)
 
 #### `GET /friend-requests`
-*   **Descripción:** Lista las solicitudes de amistad pendientes.
-*   **Input:** Query params: `?type=sent|received&page=int&pageSize=int`
-*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado)
+*   **Descripción:** Lista las solicitudes de amistad.
+*   **Input:** Query params: `?type=sent|received&status=pending|accepted|rejected&page=int&pageSize=int`
+*   **Output:** `200` (OK: `[{"id": "str", "sender": {"id": "str", "username": "str"}, "receiver": {"id": "str", "username": "str"}, "status": "pending|accepted|rejected", "created_at": "str"}, ...]`) | `400` (Bad Request) | `401` (No autorizado)
 
 #### `PATCH /friend-requests/{id}`
 *   **Descripción:** Acepta o rechaza una solicitud de amistad entrante.
@@ -253,7 +238,7 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 #### `GET /friends`
 *   **Descripción:** Lista los amigos del usuario.
 *   **Input:** Query params: `?q=str&status=online|offline|in_match&page=int&pageSize=int`
-*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado)
+*   **Output:** `200` (OK: `[{"id": "str", "username": "str", "club": {"id": "str", "name": "str", "avatar_url": "str"}, "status": "online|offline|in_match"}, ...]`) | `400` (Bad Request) | `401` (No autorizado)
 
 ---
 
@@ -267,12 +252,12 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 #### `PATCH /friendlies/{id}`
 *   **Descripción:** Acepta o rechaza el amistoso.
 *   **Input:** `{"status": "accepted|rejected", "lineup": "{...} (requerido si accepted)"}`
-*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es el oponente) | `404` (Amistoso no encontrado) | `409` (Amistoso ya resuelto) | `422` (Lineup inválida)
+*   **Output:** `200` (OK: `{"match_id": "str (opt, solo si accepted)"}`) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es el oponente) | `404` (Amistoso no encontrado) | `409` (Amistoso ya resuelto) | `422` (Lineup inválida)
 
 #### `GET /users/me/friendlies`
 *   **Descripción:** Historial de amistosos del usuario.
 *   **Input:** Query params: `?status=finished|pending&page=int&pageSize=int`
-*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado)
+*   **Output:** `200` (OK: `[{"id": "str", "opponent": {"id": "str", "username": "str", "club_name": "str"}, "status": "finished|pending|accepted|rejected", "result": {"user_score": "int", "opponent_score": "int"}}, ...]`) | `400` (Bad Request) | `401` (No autorizado)
 
 ---
 
@@ -281,12 +266,12 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 #### `GET /matches/{id}`
 *   **Descripción:** Obtiene un snapshot inicial o final del partido vía REST.
 *   **Input:** URL Param: `id` (ID del Partido)
-*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `404` (No encontrado)
+*   **Output:** `200` (OK: `{"id": "str", "league_id": "str (opt)", "type": "league|friendly", "status": "scheduled|in_progress|finished", "duration": "float", "match_time": "float", "home_club": {"id": "str", "name": "str", "avatar_url": "str", "score": "int"}, "away_club": {"id": "str", "name": "str", "avatar_url": "str", "score": "int"}}`) | `400` (Bad Request) | `401` (No autorizado) | `404` (No encontrado)
 
 #### `GET /users/me/matches`
-*   **Descripción:** Lista de partidos del usuario (jugados o por jugar).
-*   **Input:** Query params: `?status=finished|scheduled&page=int&pageSize=int`
-*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado)
+*   **Descripción:** Lista de partidos del usuario (jugados, programados o en curso).
+*   **Input:** Query params: `?status=finished|scheduled|in_progress&page=int&pageSize=int`
+*   **Output:** `200` (OK: `[{"id": "str", "league_id": "str (opt)", "league_name": "str (opt)", "type": "league|friendly", "status": "finished|scheduled|in_progress", "opponent_club": {"id": "str", "name": "str", "avatar_url": "str"}, "result": {"user_score": "int", "opponent_score": "int"}, "match_time": "float (opt)"}, ...]`) | `400` (Bad Request) | `401` (No autorizado)
 
 ---
 
@@ -295,16 +280,16 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 #### `GET /ranking/global`
 *   **Descripción:** Obtiene el ranking global de clubes.
 *   **Input:** Query params: `?q=str&page=int&pageSize=int`
-*   **Output:** `200` (OK) | `400` (Bad Request)
+*   **Output:** `200` (OK: `[{"position": "int", "club_id": "str", "name": "str", "avatar_url": "str", "points": "int", "is_user_club": "bool"}, ...]`) | `400` (Bad Request)
 
 ---
 
 ### Inbox
 
 #### `GET /inbox`
-*   **Descripción:** Lista de notificaciones del usuario (solicitudes, alertas, amistosos).
-*   **Input:** Query params: `?page=int&pageSize=int`
-*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado)
+*   **Descripción:** Lista de notificaciones del usuario (solicitudes de amistad e invitaciones a amistosos).
+*   **Input:** Query params: `?status=pending|accepted|rejected&page=int&pageSize=int`
+*   **Output:** `200` (OK: `[{"id": "str", "type": "friend_request|friendly_invite", "sender": {"id": "str", "username": "str"}, "recipient": {"id": "str", "username": "str"}, "message": "str", "status": "pending|accepted|rejected", "created_at": "str"}, ...]`) | `400` (Bad Request) | `401` (No autorizado)
 
 ---
 
@@ -330,8 +315,8 @@ El servidor envía mensajes en formato JSON con la estructura `{"event": "nombre
 
 - **`match_start`**: `{"event": "match_start", "data": {}}`
   Indica que el partido comenzó.
-- **`tick_update`**: `{"event": "tick_update", "data": {"time": float, "score": {"home": int, "away": int}, "ball": [x, y], "players": [...]}}`
-  Actualización de simulación enviada varias veces por segundo.
+- **`tick_update`**: `{"event": "tick_update", "data": {"time": float, "score": {"home": int, "away": int}, "ball": [x, y], "clubs": {"home": {"id": "str", "name": "str"}, "away": {"id": "str", "name": "str"}}, "players": [{"id": "str", "name": "str", "number": "int", "team": "home|away", "position": [x, y], "pacss": {"power": int, "agility": int, "control": int, "speed": int, "strength": int}, "behavior_id": "str (solo en jugadores propios)"}]}}`
+  Actualización de simulación enviada varias veces por segundo. Incluye posición de jugadores, pelota, marcador, tiempo, y atributos/comportamientos requeridos en los CUs #38 y #39.
 - **`goal`**: `{"event": "goal", "data": {"team": "home|away", "scorer_id": "str", "new_score": {"home": int, "away": int}}}`
   Evento emitido cuando se marca un gol.
 - **`match_pause`**: `{"event": "match_pause", "data": {"reason": "half_time|cooling_break"}}`
@@ -349,30 +334,8 @@ El usuario interactúa enviando comandos durante el partido en vivo. Deben ser m
 
 *(Cualquier espectador usa la misma conexión para recibir `tick_update`, pero los comandos de interacción serán rechazados si no es participante).*
 
+> [!NOTE]
+> **Director Técnico Automático (Bonus):**
+> Los comandos de cliente (`substitute_player` y `change_behavior`) pueden ser emitidos de forma interactiva por el usuario o de manera autónoma por un **Director Técnico Automático**. Un DT automático monitorea los eventos del partido y toma decisiones tácticas en tiempo real (ej. solicitar cambios en las pausas o alternar comportamientos según el resultado o tiempo).
+
 ---
-
-## API de Scripting (Primitivas Python para Bots)
-
-La lógica de los jugadores se controla mediante comportamientos programados por el usuario. El servidor ejecuta la lógica en base a **Ticks**. En cada tick, el bot devuelve o encola la próxima acción/primitiva.
-
-### Primitivas de Acción
-* **`move(dx: float, dy: float) -> None`**
-  Mueve al jugador en la dirección dada. La velocidad final dependerá del atributo `Speed`.
-* **`shoot(dx: float, dy: float) -> None`**
-  *(PRE: `has_ball()`)* Patea la pelota en la dirección dada. La fuerza depende de `Power`.
-
-### Primitivas de Lectura (Getters)
-* **`position(p: PlayerId) -> [float, float]`**
-  Devuelve la posición actual `[x, y]` del jugador `p`.
-* **`get_players_ids() -> List[PlayerId]`**
-  Obtiene los IDs de todos los jugadores en cancha.
-* **`on_team(p: PlayerId) -> bool`**
-  Devuelve `True` si el jugador `p` pertenece a nuestro club, `False` si es rival.
-* **`get_ball_position() -> [float, float]`**
-  Devuelve la posición `[x, y]` de la pelota.
-* **`has_ball(p: PlayerId) -> bool`**
-  Devuelve `True` si el jugador `p` la tiene en su poder.
-* **`get_goal_position(own_goal: bool) -> [float, float]`**
-  Devuelve la posición `[x, y]` del centro del arco. Si `own_goal` es `True`, devuelve el arco propio; si es `False`, el arco rival.
-* **`get_match_time() -> float`**
-  Devuelve el tiempo actual del partido (ej. en minutos).
