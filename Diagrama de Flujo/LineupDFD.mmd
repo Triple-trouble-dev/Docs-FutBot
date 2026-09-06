@@ -2,42 +2,42 @@ graph TD
     %% Definición de estilos
     classDef actor fill:#d4e157,stroke:#9e9d24,stroke-width:2px,color:#000;
     classDef process fill:#81d4fa,stroke:#0277bd,stroke-width:2px,color:#000;
-    classDef db fill:#ffcc80,stroke:#ef6c00,stroke-width:2px,color:#000;
+    classDef database fill:#ffcc80,stroke:#ef6c00,stroke-width:2px,color:#000;
 
     %% Entidades externas y Almacenes
-    U[Usuario]:::actor
-    LineupDB[(BBDD Lineups)]:::db
-    JugadorDB[(BBDD Jugadores)]:::db
+    User[User]:::actor
+    LineupDB[(Lineup Database)]:::database
+    PlayerDB[(Player Database)]:::database
 
     %% Procesos (Sistema)
     PViewLineup((Ver<br>Lineup)):::process
     PCreateLineup((Crear<br>Lineup)):::process
-    PModifyPos((Modificar<br>Posiciones)):::process
+    PModifyPosition((Modificar<br>Posiciones)):::process
     PSetStarters((Definir<br>Titulares)):::process
     PSetSubs((Definir<br>Suplentes)):::process
 
     %% Caso de uso Lineup #1
-    U -->|Lineup_id| PViewLineup
+    User -->|lineup_id| PViewLineup
     %%PViewLineup -->|Consulta| LineupDB
-    LineupDB -->|Lineup actual| PViewLineup
-    PViewLineup -->|Lineup_data| U
+    LineupDB -->|current_lineup| PViewLineup
+    PViewLineup -->|lineup_data| User
 
     %% Caso de uso Lineup #2
-    U -->|Lista de Jugadores_id, Rol, Posicionamiento| PCreateLineup
-    PCreateLineup -->|Lineup| LineupDB
+    User -->|list_of_player_ids, role, positioning| PCreateLineup
+    PCreateLineup -->|lineup| LineupDB
 
     %% Caso de uso Lineup #3
-    U -->|Lineup_id, Posicionamiento| PModifyPos
-    PModifyPos -->|Lineup_data| LineupDB
+    User -->|lineup_id, positioning| PModifyPosition
+    PModifyPosition -->|lineup_data| LineupDB
 
     %% Caso de uso Lineup #4
-    U -->|Lista de jugador_id| PSetStarters
-    %%PSetStarters -->|Consulta rol| JugadorDB
-    JugadorDB -->|Lista de Jugadores_id| PSetStarters
-    PSetStarters -->|Lista de Jugador_id, newRol| LineupDB
+    User -->|list_of_player_ids| PSetStarters
+    %%PSetStarters -->|Consulta role| PlayerDB
+    PlayerDB -->|list_of_player_ids| PSetStarters
+    PSetStarters -->|list_of_player_ids, newRol| LineupDB
 
     %% Caso de uso Lineup #5
-    U -->|Lista de Jugadores_id| PSetSubs
-    %%PSetSubs -->|Consulta rol| JugadorDB
-    JugadorDB -->|Lista de Jugadores_id| PSetSubs
-    PSetSubs -->|Lista de Jugador_id, newRol| LineupDB
+    User -->|list_of_player_ids| PSetSubs
+    %%PSetSubs -->|Consulta role| PlayerDB
+    PlayerDB -->|list_of_player_ids| PSetSubs
+    PSetSubs -->|list_of_player_ids, newRol| LineupDB

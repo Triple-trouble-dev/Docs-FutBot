@@ -1,29 +1,29 @@
 graph TD
     classDef actor fill:#d4e157,stroke:#9e9d24,stroke-width:2px,color:#000;
     classDef process fill:#81d4fa,stroke:#0277bd,stroke-width:2px,color:#000;
-    classDef db fill:#ffcc80,stroke:#ef6c00,stroke-width:2px,color:#000;
+    classDef database fill:#ffcc80,stroke:#ef6c00,stroke-width:2px,color:#000;
 
-    U[Usuario]:::actor
-    LigasDB[(BBDD Ligas)]:::db
+    User[User]:::actor
+    LeagueDB[(League Database)]:::database
 
-    PCreate((Crear<br>Liga)):::process
-    PList((Buscar/Listar<br>Ligas)):::process
-    PDetail((Detalle, Fixture<br>y Ranking)):::process
-    PJoin((Unirse a<br>Liga)):::process
-    PAdmin((Comenzar/Eliminar<br>Liga)):::process
+    PCreateLeague((Crear<br>Liga)):::process
+    PListLeague((Buscar/Listar<br>Ligas)):::process
+    PLeagueDetail((Detalle, Fixture<br>y Ranking)):::process
+    PJoinLeague((Unirse a<br>Liga)):::process
+    PAdminLeague((Comenzar/Eliminar<br>Liga)):::process
 
-    U -->|Nombre, Liga_parametros| PCreate
-    PCreate -->|Liga| LigasDB
-    U -->|"Nombre de Liga(Opcional)"| PList
-    %% PList -->|Consulta| LigasDB
-    LigasDB -->|Ligas disponibles/propias| PList
-    PList -->|Lista de Ligas| U
-    U -->|Liga_id| PDetail
-    %% PDetail -->|Consulta ranking/fixture| LigasDB
-    LigasDB -->|Liga_data| PDetail
-    PDetail -->|Liga_data| U
-    U -->|"Liga_id, password(optional)"| PJoin
-    LigasDB -->|Liga_data| PJoin
-    PJoin -->|Liga_usuarios| LigasDB
-    U -->|Liga_id| PAdmin
-    PAdmin -->|Actualización/Borrado| LigasDB
+    User -->|league_name, league_parameters| PCreateLeague
+    PCreateLeague -->|league| LeagueDB
+    User -->|"league_name (optional)"| PListLeague
+    %% PListLeague -->|Consulta| LeagueDB
+    LeagueDB -->|available_and_owned_leagues| PListLeague
+    PListLeague -->|list_of_leagues| User
+    User -->|league_id| PLeagueDetail
+    %% PLeagueDetail -->|Consulta ranking/fixture| LeagueDB
+    LeagueDB -->|league_data| PLeagueDetail
+    PLeagueDetail -->|league_data| User
+    User -->|"league_id, password (optional)"| PJoinLeague
+    LeagueDB -->|league_data| PJoinLeague
+    PJoinLeague -->|league_users| LeagueDB
+    User -->|league_id| PAdminLeague
+    PAdminLeague -->|update_or_deletion| LeagueDB

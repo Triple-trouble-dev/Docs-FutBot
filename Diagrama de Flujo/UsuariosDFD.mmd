@@ -2,36 +2,32 @@ graph TD
     %% Definición de estilos
     classDef actor fill:#d4e157,stroke:#9e9d24,stroke-width:2px,color:#000;
     classDef process fill:#81d4fa,stroke:#0277bd,stroke-width:2px,color:#000;
-    classDef db fill:#ffcc80,stroke:#ef6c00,stroke-width:2px,color:#000;
+    classDef database fill:#ffcc80,stroke:#ef6c00,stroke-width:2px,color:#000;
 
     %% Entidades externas y Almacenes
-    U[Usuario]:::actor
-    UserDB[(BBDD Usuarios)]:::db
-
+    User[User]:::actor
+    UserDB[(User Database)]:::database
 
     %% Procesos (Sistema)
-    PVerifyUsers((Verificar<br>Datos)):::process
+    PVerifyUser((Verificar<br>Datos)):::process
     PCreateUser((Generar<br>Usuario)):::process
     PLogIn((Inicio de<br>Sesión)):::process
-    PChangePass((Cambiar<br>Contraseña)):::process
-
-
-    
+    PChangePassword((Cambiar<br>Contraseña)):::process    
 
     %% Caso de uso User #1
-    U -->|email, contraseña, username| PVerifyUsers
-    PVerifyUsers -->|email, contraseña, username| PCreateUser
-    UserDB -->|Lista_email| PVerifyUsers
-    PCreateUser -->|User| UserDB
+    User -->|email, password, username| PVerifyUser
+    PVerifyUser -->|email, password, username| PCreateUser
+    UserDB -->|email_list| PVerifyUser
+    PCreateUser -->|user| UserDB
 
     %% Caso de uso User #2
-    U -->|email, contraseña| PLogIn
-    UserDB -->| email, password | PLogIn
-    PLogIn -->| user_token | U
+    User -->|email, password| PLogIn
+    UserDB -->|email, password| PLogIn
+    PLogIn -->|user_token| User
 
     %% Caso de uso User #3
-    U -->|email, contraseña, nuevacontraseña| PChangePass
-    PChangePass -->|email, contraseña| PLogIn
-    %% PLogIn -->|Confirmacion | PChangePass
-    PChangePass -->|nueva contraseña| UserDB
-    %% UserDB -->|Confirmacion | PChangePass
+    User -->|email, password, new_password| PChangePassword
+    PChangePassword -->|email, password| PLogIn
+    %% PLogIn -->|Confirmacion | PChangePassword
+    PChangePassword -->|new_password| UserDB
+    %% UserDB -->|Confirmacion | PChangePassword

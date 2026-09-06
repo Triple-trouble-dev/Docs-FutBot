@@ -1,19 +1,19 @@
 graph TD
     classDef actor fill:#d4e157,stroke:#9e9d24,stroke-width:2px,color:#000;
     classDef process fill:#81d4fa,stroke:#0277bd,stroke-width:2px,color:#000;
-    classDef db fill:#ffcc80,stroke:#ef6c00,stroke-width:2px,color:#000;
+    classDef database fill:#ffcc80,stroke:#ef6c00,stroke-width:2px,color:#000;
 
-    U[Usuario]:::actor
-    PrimDB[(BBDD Primitivas)]:::db
+    User[User]:::actor
+    PrimitiveDB[(Primitive Database)]:::database
 
-    PList((Buscar/Listar<br>Primitivas)):::process
-    PDetail((Ver Detalle<br>Primitiva)):::process
+    PListPrimitive((Buscar/Listar<br>Primitivas)):::process
+    PPrimitiveDetail((Ver Detalle<br>Primitiva)):::process
 
-    U -->|"Nombre(opcional)"| PList
-    %%PList -->|Consulta| PrimDB
-    PrimDB -->|Lista de primitivas| PList
-    PList -->|Lista de primitivas| U
-    U -->|primitiva_id| PDetail
-    %%PDetail -->|Consulta detalle| PrimDB
-    PrimDB -->|Primitiva_data| PDetail
-    PDetail -->|Primitiva_data| U
+    User -->|"primitive_name (optional)"| PListPrimitive
+    %%PListPrimitive -->|Consulta| PrimitiveDB
+    PrimitiveDB -->|list_of_primitives| PListPrimitive
+    PListPrimitive -->|list_of_primitives| User
+    User -->|primitive_id| PPrimitiveDetail
+    %%PPrimitiveDetail -->|Consulta detalle| PrimitiveDB
+    PrimitiveDB -->|primitive_data| PPrimitiveDetail
+    PPrimitiveDetail -->|primitive_data| User
