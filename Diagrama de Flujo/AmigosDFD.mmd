@@ -2,48 +2,48 @@ graph TD
     %% Definición de estilos
     classDef actor fill:#d4e157,stroke:#9e9d24,stroke-width:2px,color:#000;
     classDef process fill:#81d4fa,stroke:#0277bd,stroke-width:2px,color:#000;
-    classDef db fill:#ffcc80,stroke:#ef6c00,stroke-width:2px,color:#000;
+    classDef database fill:#ffcc80,stroke:#ef6c00,stroke-width:2px,color:#000;
 
     %% Entidades externas y Almacenes
-    U[Usuario Receptor]:::actor
-    U2[Usuario Emisor]:::actor
-    UserDB2[(BBDD Usuarios)]:::db
-    FriendDB[(BBDD Amigos)]:::db
-    Inbox[(Inbox)]:::repo
+    Recipient[Usuario Receptor]:::actor
+    Sender[Usuario Emisor]:::actor
+    UserDB[(User Database)]:::database
+    FriendDB[(Friend Database)]:::database
+    Inbox[(Inbox)]:::repository
 
     %% Procesos (Sistema)
     PMakeFriend((Agregar<br>Amigo)):::process
     PAcceptFriend((Aceptar/Rechazar<br>Invitacion)):::process
     PSearchFriend((Buscar/Listar<br>Amigos)):::process
-    PMakeAmistoso((Crear<br>amistoso)):::process
-    PAcceptAmistoso((Aceptar/Rechazar<br>amistoso)):::process
+    PMakeFriendlyMatch((Crear<br>amistoso)):::process
+    PAcceptFriendlyMatch((Aceptar/Rechazar<br>amistoso)):::process
 
     %% Caso de uso Amigos #1
-    U2 -->|username, username_code| PMakeFriend
-    %%PFindUser -->|username| UserDB2
-    UserDB2 -->|user| PMakeFriend
+    Sender -->|username, username_code| PMakeFriend
+    %%PFindUser -->|username| UserDB
+    UserDB -->|user| PMakeFriend
     PMakeFriend -->|invite| Inbox
 
     %% Caso de uso Amigos #2 y 3
-    Inbox -->|invite| U
-    U -->|invite, action| PAcceptFriend
-    PAcceptFriend -->|User_id1, User_id2| FriendDB
-    PAcceptFriend -->|invitacion_id, status| Inbox
-    Inbox -->|invite| U2
+    Inbox -->|invite| Recipient
+    Recipient -->|invite, action| PAcceptFriend
+    PAcceptFriend -->|user_id1, user_id2| FriendDB
+    PAcceptFriend -->|invitation_id, status| Inbox
+    Inbox -->|invite| Sender
 
     %% Caso de uso Amigos #4
-    U2 -->|"username(optional), username_code(optional)"| PSearchFriend
+    Sender -->|"username (optional), username_code (optional)"| PSearchFriend
     %% PSearchFriend -->|"user(optional)"| FriendDB
-    FriendDB -->|List of Users| PSearchFriend
-    PSearchFriend -->|List of Users| U2
+    FriendDB -->|List_of_users| PSearchFriend
+    PSearchFriend -->|List_of_users| Sender
 
     %% Caso de uso Amigos #5
-    U2 -->|user_id| PMakeAmistoso
-    PMakeAmistoso -->|amistosoInvite| Inbox
+    Sender -->|user_id| PMakeFriendlyMatch
+    PMakeFriendlyMatch -->|friendly_match_invite| Inbox
 
     %% Caso de uso Amigos #6 y 7
-    Inbox -->|amistosoInvite| PAcceptAmistoso
-    %% PAcceptAmistoso -->|amistosoInvite| U
-    U -->|invitacion_id| PAcceptAmistoso
-    %% PAcceptAmistoso -->|Amistoso| U
-    PAcceptAmistoso -->|invitacion_id| U2
+    Inbox -->|friendly_match_invite| PAcceptFriendlyMatch
+    %% PAcceptFriendlyMatch -->|friendly_match_invite| Recipient
+    Recipient -->|invitation_id| PAcceptFriendlyMatch
+    %% PAcceptFriendlyMatch -->|Amistoso| Recipient
+    PAcceptFriendlyMatch -->|invitation_id| Sender
