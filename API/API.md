@@ -60,9 +60,9 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 *   **Input:** URL Param: `id` (ID del Club)
 *   **Output:** `200` (OK: `{"id": "str", "name": "str", "avatar_url": "str", "primary_color": "str", "secondary_color": "str", ...}`) | `400` (Bad Request) | `401` (No autorizado) | `404` (No encontrado)
 
-#### `PUT /clubs/{id}`
-*   **Descripción:** Modifica datos del club.
-*   **Input:** `{"name": "str", "avatar_url": "str", "primary_color": "str", "secondary_color": "str"}`
+#### `PATCH /clubs/{id}`
+*   **Descripción:** Modifica datos del club de forma parcial.
+*   **Input:** `{"name": "str (opt)", "avatar_url": "str (opt)", "primary_color": "str (opt)", "secondary_color": "str (opt)"}`
 *   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es el dueño del club) | `404` (No encontrado) | `409` (Nombre en uso) | `422` (Datos inválidos)
 
 #### `GET /clubs/{id}/stats`
@@ -73,7 +73,7 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 #### `GET /clubs/{id}/matches`
 *   **Descripción:** Lista de partidos de un club (jugados o por jugar).
 *   **Input:** URL Param: `id` (ID del Club), Query params: `?status=finished|scheduled|in_progress&page=int&pageSize=int`
-*   **Output:** `200` (OK: `[{"id": "str", "league_id": "str (opt)", "league_name": "str (opt)", "type": "league|friendly", "status": "finished|scheduled|in_progress", "opponent_club": {"id": "str", "name": "str", "avatar_url": "str"}, "score": {"club": "int", "opponent": "int"}}, ...]`) | `400` (Bad Request) | `401` (No autorizado) | `404` (No encontrado)
+*   **Output:** `200` (OK: `[{"id": "str", "league_id": "str (opt)", "league_name": "str (opt)", "type": "league|friendly", "status": "finished|scheduled|in_progress", "opponent_club": {"id": "str", "name": "str", "avatar_url": "str"}, "result": {"club_score": "int", "opponent_score": "int"}}, ...]`) | `400` (Bad Request) | `401` (No autorizado) | `404` (No encontrado)
 
 ---
 
@@ -123,8 +123,8 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 *   **Input:** URL Param: `id` (ID del Comportamiento)
 *   **Output:** `200` (OK: `{"id": "str", "name": "str", "code": "str"}`) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es el dueño) | `404` (No encontrado)
 
-#### `PUT /behaviors/{id}`
-*   **Descripción:** Edita el código o nombre de un comportamiento.
+#### `PATCH /behaviors/{id}`
+*   **Descripción:** Edita el código o nombre de un comportamiento (actualización parcial).
 *   **Input:** `{"name": "str", "code": "str"}` *(Al menos uno de los dos campos es requerido, pero ambos son opcionales individualmente)*
 *   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es el dueño) | `404` (No encontrado) | `422` (Datos inválidos)
 
@@ -329,7 +329,7 @@ El servidor envía mensajes en formato JSON con la estructura `{"event": "nombre
 ### Flujo Cliente -> Servidor
 
 El usuario interactúa enviando comandos durante el partido en vivo. Deben ser mensajes JSON:
-- **`substitute_player`**: `{"action": "substitute_player", "payload": {"out_player_id": "str", "in_player_id": "str"}}`. Registra un cambio. *Restricción:* Se efectúa en la siguiente pausa y máximo 1 por evento.
+- **`substitute_player`**: `{"action": "substitute_player", "payload": {"out_player_id": "str", "in_player_id": "str"}}`. Registra un cambio. *Restricciones:* Se efectúa en la siguiente pausa, máximo 1 por evento y máximo 3 por partido en total.
 - **`change_behavior`**: `{"action": "change_behavior", "payload": {"player_id": "str", "behavior_id": "str"}}`. Asigna dinámicamente un comportamiento distinto a uno de los jugadores en la cancha. Efectivo inmediatamente o en el siguiente tick.
 
 *(Cualquier espectador usa la misma conexión para recibir `tick_update`, pero los comandos de interacción serán rechazados si no es participante).*
