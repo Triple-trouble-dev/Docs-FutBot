@@ -1,16 +1,20 @@
 # API de Scripting (Primitivas Python para Bots)
 
-La lógica de los jugadores se controla mediante comportamientos programados por el usuario en Python. Estas funciones constituyen la **API de Scripting** provista directamente dentro del entorno de ejecución de los bots. No requieren endpoints REST, ya que no son recursos gestionados sino funciones nativas que interactúan directamente con el motor del simulador. 
+La lógica de los jugadores se controla mediante comportamientos programados por el usuario en Python. Estas funciones constituyen la **API de Scripting** provista directamente dentro del entorno de ejecución de los bots. 
 
-El servidor ejecuta la lógica en base a **Ticks**. En cada tick, el bot procesa el entorno utilizando las funciones de lectura, y devuelve o encola la próxima acción/primitiva a ejecutar.
+El servidor ejecuta la lógica en base a **Ticks**. Un tick representa una unidad de tiempo en la simulación. 
+
+Durante cada tick, el motor evalúa **un único comportamiento** (script) por jugador. Sin embargo, dentro de ese mismo tick, el comportamiento puede estar compuesto por la invocación de **múltiples primitivas** (tanto de lectura como de acción). Dado que las primitivas se procesan de forma instantánea, el script puede encadenar varias acciones secuencialmente antes de que finalice el tick actual.
 
 ## Primitivas de Acción
+
+> **Nota sobre concurrencia:** Dado que las primitivas son instantáneas dentro del tick, puedes encadenar lógicamente múltiples acciones (por ejemplo, calcular una coordenada, invocar `move()` hacia ella, y si se cumple la condición, invocar `shoot()` inmediatamente después). El motor procesará la lista de primitivas invocadas en el orden en que el script las ejecutó durante ese tick.
 
 * **`move(dx: float, dy: float) -> None`**
   Mueve al jugador en la dirección dada mediante un vector de desplazamiento `(dx, dy)`. La velocidad final a la que se mueve el jugador dependerá internamente de su atributo físico `Speed`.
   
 * **`shoot(dx: float, dy: float) -> None`**
-  *(Precondición: `has_ball() == True`)* 
+  *(Precondición: `has_ball()`)* 
   Patea la pelota en la dirección dada por el vector `(dx, dy)`. La fuerza y velocidad de la pelota dependerá del atributo `Power` del jugador.
 
 ## Primitivas de Lectura (Getters)

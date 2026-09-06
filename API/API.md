@@ -126,7 +126,7 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 #### `PATCH /behaviors/{id}`
 *   **Descripción:** Edita el código o nombre de un comportamiento (actualización parcial).
 *   **Input:** `{"name": "str", "code": "str"}` *(Al menos uno de los dos campos es requerido, pero ambos son opcionales individualmente)*
-*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es el dueño) | `404` (No encontrado) | `422` (Datos inválidos)
+*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es el dueño) | `404` (No encontrado) | `409` (Nombre repetido) | `422` (Datos inválidos)
 
 #### `DELETE /behaviors/{id}`
 *   **Descripción:** Elimina un comportamiento.
@@ -257,7 +257,7 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 #### `GET /users/me/friendlies`
 *   **Descripción:** Historial de amistosos del usuario.
 *   **Input:** Query params: `?status=finished|pending&page=int&pageSize=int`
-*   **Output:** `200` (OK: `[{"id": "str", "opponent": {"id": "str", "username": "str", "club_name": "str"}, "status": "finished|pending|accepted|rejected", "result": {"user_score": "int", "opponent_score": "int"}}, ...]`) | `400` (Bad Request) | `401` (No autorizado)
+*   **Output:** `200` (OK: `[{"id": "str", "opponent_club": {"id": "str", "name": "str", "avatar_url": "str"}, "status": "finished|pending|accepted|rejected", "result": {"user_score": "int", "opponent_score": "int"}}, ...]`) | `400` (Bad Request) | `401` (No autorizado)
 
 ---
 
