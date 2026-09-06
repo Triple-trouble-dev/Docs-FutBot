@@ -1,111 +1,119 @@
 classDiagram
     class NOTIFICATION {
-        state: string
-        accept()
-        decline()
+        +state : enum
+        +message : string
+        +seen : bool
+        +accept() void
+        +decline() void
     }
-
-    class FRIEND_REQUEST {
-    }
-
-    class MATCH_INVITE {
-    }
-
+    
+    class FRIEND_REQUEST["FRIEND REQUEST"]
+    
+    class MATCH_INVITE["MATCH INVITE"]
+    
     class MATCH {
-        time_stamp: int
-        local_goals: int
-        visitor_goals: int
-        substitutions_local: int
-        substitutions_visitor: int
-        start()
-        pause()
-        update_tick()
-        goal()
-        end()
-        substitute_player()
-        assign_behaviour()
+        +timeStamp : int
+        +localGoals : int
+        +visitorGoals : int
+        +substitutionsLocal : int
+        +substitutionsVisitor : int
+        +start() void
+        +pause() void
+        +updateTick() void
+        +goal(clubId: string) void
+        +end() void
+        +substitutePlayer(playerOutId: string, playerInId: string) void
+        +assignBehaviour(playerId: string, behaviourId: string) void
     }
-
-    class FRIENDLY {
-    }
-
-    class OFFICIAL {
-    }
-
+    
+    class FRIENDLY
+    class OFFICIAL
+    
     class USER {
-        user_name: string
-        password: string
-        email: string
-        sign_up()
-        log_in()
-        logout()
-        change_password()
+        +userName : string
+        +password : string
+        +email : string
+        +signUp(userName: string, password: string, email: string) user
+        +login(email: string, password: string) string
+        +logOut() void
+        +changePassword(pass: string, newPass: string) bool
+        +searchUser(name: string) list of user
+        +getInbox() list of notification
     }
-
+    
     class CLUB {
-        name: string
-        avatar_url: string
-        colour: string
-        global_ranking_points: int
-        join_league()
-        play_friendly()
-        update_info()
+        +name : string
+        +avatarUrl : string
+        +mainColour : string
+        +alternativeColour : string
+        +globalRankingPoints : int
+        +joinLeague(leagueId: string) participation
+        +playFriendly(matchId: string) friendly
+        +updateInfo(name: string, avatarUrl: string, mainColour: string) void
+        +searchClub(name: string) list of club
+        +searchPlayer(name: string) list of player
+        +searchBehaviour(name: string) list of behaviour
+        +getMatchHistory() list of match
+        +getUpcomingMatches() list of match
+        +getGlobalRanking() list of club
+        +updateRanking(points: int) void
     }
-
-    class BEHAVIOUR {
-        name: string
-        code: string
-        execute_behaviour()
-        update_name()
-        update_code()
-    }
-
-    class PLAYER {
-        name: string
-        number: int
-        power: int
-        agility: int
-        control: int
-        speed: int
-        strength: int
-        set_behaviour()
-    }
-
-    class LINEUP {
-        alignment: int
-        change_player()
-        update_positions()
-    }
-
+    
     class PARTICIPATION {
-        points: int
-        matches_played: int
-        wins: int
-        draw: int
-        losses: int
-        add_results()
+        +points : int
+        +matchesPlayed : int
+        +wins : int
+        +draws : int
+        +losses : int
+        +addResult(matchId: string) void
     }
-
+    
     class LEAGUE {
-        name: string
-        is_private: bool
-        password: string
-        min_teams: int
-        max_teams: int
-        match_duration: int
-        state: string
-        add_team()
-        remove_team()
-        start()
+        +name : string
+        +isPrivate : bool
+        +password : string
+        +minTeams : int
+        +maxTeams : int
+        +matchDuration : int
+        +state : string
+        +addClub(clubId: string) bool
+        +removeClub(clubId: string) bool
+        +start() void
+        +getParticipation(clubId: string) participation
+        +searchLeague(name: string) list of league
+        +getStandings() list of participation
     }
-
+    
     class FIXTURE {
-        date: int
-        status: string
-        generate_matches()
-        start_date()
-        end_date()
-        get_results()
+        +date : int
+        +status : string
+        +generateMatches() list of official
+        +getResults() list of official
+    }
+    
+    class BEHAVIOUR {
+        +name : string
+        +code : string
+        +executeBehaviour(player: Player, match: Match) void
+        +updateName(newName: string) void
+        +updateCode(newCode: string) void
+    }
+    
+    class LINEUP {
+        +alignment : int
+        +changePlayer(playerId: string, playerOutId: string) void
+        +updatePosition(alignment: int) void
+    }
+    
+    class PLAYER {
+        +name : string
+        +number : int
+        +power : int
+        +agility : int
+        +control : int
+        +speed : int
+        +strength : int
+        +setBehaviour(behaviourId: string) void
     }
 
     %% Relaciones de Herencia
@@ -114,37 +122,32 @@ classDiagram
     MATCH <|-- FRIENDLY
     MATCH <|-- OFFICIAL
 
-    %% Relaciones del USER
-    USER "1" -- "*" FRIEND_REQUEST : SEND
-    USER "1" -- "*" FRIEND_REQUEST : RECEIVE
-    USER "*" -- "*" USER : FRIENDS
-    USER "1" -- "*" MATCH_INVITE : RECEIVE
+    %% Relaciones de Asociación
+    USER "1" -- "*" FRIEND_REQUEST : sender
+    USER "1" -- "*" FRIEND_REQUEST : receiver
     USER "1" -- "1" CLUB
-
-    %% Relaciones del CLUB
-    CLUB "1" -- "*" MATCH_INVITE : SEND
+    USER "*" -- "*" USER : FRIENDS
+    
+    CLUB "1" -- "*" MATCH_INVITE : sender
+    CLUB "1" -- "*" MATCH_INVITE : receiver
+    
+    MATCH_INVITE "1" -- "0..1" FRIENDLY : match
+    
+    CLUB "1" -- "*" MATCH : local
+    CLUB "1" -- "*" MATCH : visitor
+    
+    CLUB "1" -- "1" LINEUP
     CLUB "1" -- "*" BEHAVIOUR
     CLUB "1" -- "*" PLAYER
-    CLUB "1" -- "1" LINEUP
-    CLUB "1" -- "*" MATCH
-    CLUB "1" -- "*" MATCH
     CLUB "1" -- "*" PARTICIPATION
-
-    %% Relación entre MATCH INVITE y FRIENDLY
-    MATCH_INVITE "0..1" -- "0..1" FRIENDLY
-
-    %% Relaciones del LINEUP
-    LINEUP "1" -- "1" MATCH_INVITE : SENDER
-    LINEUP "1" -- "1" MATCH_INVITE : RECEIVER
-    LINEUP "1" -- "1" FRIENDLY 
-    LINEUP "1" -- "1" FRIENDLY 
-    LINEUP "1" -- "3" PLAYER : STARTER
-    LINEUP "1" -- "3" PLAYER : SUBSTITUTE
-
-    %% Relación del BEHAVIOUR
-    BEHAVIOUR "0..1" -- "*" PLAYER
-
-    %% Relaciones del sistema de Ligas (LEAGUE, PARTICIPATION, FIXTURE, OFFICIAL)
+    
     PARTICIPATION "*" -- "1" LEAGUE
-    LEAGUE "1" -- "1" FIXTURE
+    
+    LEAGUE "1" -- "*" FIXTURE
+    
     FIXTURE "1" -- "*" OFFICIAL
+    
+    LINEUP "1" -- "*" PLAYER : starter
+    LINEUP "0..1" -- "6" PLAYER : reserve
+    
+    BEHAVIOUR "0..1" -- "*" PLAYER
