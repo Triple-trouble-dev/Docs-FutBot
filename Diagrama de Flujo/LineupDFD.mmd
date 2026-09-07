@@ -3,6 +3,7 @@ graph TD
     classDef actor fill:#d4e157,stroke:#9e9d24,stroke-width:2px,color:#000;
     classDef process fill:#81d4fa,stroke:#0277bd,stroke-width:2px,color:#000;
     classDef database fill:#ffcc80,stroke:#ef6c00,stroke-width:2px,color:#000;
+    classDef dictionary fill:#f5f5f5,stroke:#616161,stroke-width:2px,color:#000;
 
     %% Entidades externas y Almacenes
     User[User]:::actor
@@ -16,28 +17,54 @@ graph TD
     PSetStarters((Definir<br>Titulares)):::process
     PSetSubs((Definir<br>Suplentes)):::process
 
-    %% Caso de uso Lineup #1
-    User -->|lineup_id| PViewLineup
-    %%PViewLineup -->|Consulta| LineupDB
+    %% Caso de uso Lineup #15: Ver alineación
+    User -->|lineup.id| PViewLineup
     LineupDB -->|current_lineup| PViewLineup
     PViewLineup -->|lineup_data| User
 
-    %% Caso de uso Lineup #2
-    User -->|list_of_player_ids, role, positioning| PCreateLineup
+    %% Caso de uso Lineup #16: Crear alineación
+    User -->|list_of_player_ids, lineup.alignment| PCreateLineup
     PCreateLineup -->|lineup| LineupDB
 
-    %% Caso de uso Lineup #3
-    User -->|lineup_id, positioning| PModifyPosition
+    %% Caso de uso Lineup #17: Modificar posicionamientos de alineación
+    User -->|lineup.id, lineup.alignment| PModifyPosition
     PModifyPosition -->|lineup_data| LineupDB
 
-    %% Caso de uso Lineup #4
+    %% Caso de uso Lineup #18: Definir titulares
     User -->|list_of_player_ids| PSetStarters
-    %%PSetStarters -->|Consulta role| PlayerDB
     PlayerDB -->|list_of_player_ids| PSetStarters
     PSetStarters -->|list_of_player_ids, newRol| LineupDB
 
-    %% Caso de uso Lineup #5
+    %% Caso de uso Lineup #19: Definir suplentes
     User -->|list_of_player_ids| PSetSubs
-    %%PSetSubs -->|Consulta role| PlayerDB
     PlayerDB -->|list_of_player_ids| PSetSubs
     PSetSubs -->|list_of_player_ids, newRol| LineupDB
+
+    %% Diccionario de datos
+    Dictionary["<div style='text-align: left'>
+    DICCIONARIO DE DATOS
+    
+    lineup = object {
+        id: int
+        alignment: int
+    }
+
+    current_lineup =
+    lineup.alignment +
+    lineup.starter_player_ids +
+    lineup.reserve_player_ids
+
+    lineup_data =
+    lineup.alignment +
+    starter_player_ids +
+    reserve_player_ids
+
+    list_of_player_ids =
+    list of player_id
+
+    newRol =
+    starter || reserve
+
+    </div>"]:::dictionary
+
+    LineupDB ~~~ Dictionary

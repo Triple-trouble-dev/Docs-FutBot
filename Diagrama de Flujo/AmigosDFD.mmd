@@ -3,47 +3,71 @@ graph TD
     classDef actor fill:#d4e157,stroke:#9e9d24,stroke-width:2px,color:#000;
     classDef process fill:#81d4fa,stroke:#0277bd,stroke-width:2px,color:#000;
     classDef database fill:#ffcc80,stroke:#ef6c00,stroke-width:2px,color:#000;
+    classDef dictionary fill:#f5f5f5,stroke:#616161,stroke-width:2px,color:#000;
 
     %% Entidades externas y Almacenes
     Recipient[Usuario Receptor]:::actor
     Sender[Usuario Emisor]:::actor
     UserDB[(User Database)]:::database
     FriendDB[(Friend Database)]:::database
-    Inbox[(Inbox)]:::repository
+    Inbox[(Inbox)]:::database
 
     %% Procesos (Sistema)
     PMakeFriend((Agregar<br>Amigo)):::process
-    PAcceptFriend((Aceptar/Rechazar<br>Invitacion)):::process
+    PAcceptFriend((Aceptar/Rechazar<br>Invitación)):::process
     PSearchFriend((Buscar/Listar<br>Amigos)):::process
-    PMakeFriendlyMatch((Crear<br>amistoso)):::process
-    PAcceptFriendlyMatch((Aceptar/Rechazar<br>amistoso)):::process
+    PMakeFriendlyMatch((Crear<br>Amistoso)):::process
+    PAcceptFriendlyMatch((Aceptar/Rechazar<br>Amistoso)):::process
 
-    %% Caso de uso Amigos #1
+    %% Caso de uso Amigos #48: Enviar solicitud de amistad
     Sender -->|username, username_code| PMakeFriend
-    %%PFindUser -->|username| UserDB
     UserDB -->|user| PMakeFriend
-    PMakeFriend -->|invite| Inbox
+    PMakeFriend -->|friend_request| Inbox
 
-    %% Caso de uso Amigos #2 y 3
-    Inbox -->|invite| Recipient
-    Recipient -->|invite, action| PAcceptFriend
+    %% Casos de uso Amigos #49 y #50: Aceptar/Rechazar solicitud
+    Inbox -->|friend_request| Recipient
+    Recipient -->|friend_request, action| PAcceptFriend
     PAcceptFriend -->|user_id1, user_id2| FriendDB
-    PAcceptFriend -->|invitation_id, status| Inbox
-    Inbox -->|invite| Sender
+    PAcceptFriend -->|request_id, status| Inbox
+    Inbox -->|friend_request| Sender
 
-    %% Caso de uso Amigos #4
+    %% Caso de uso Amigos #51: Listar/Buscar amigos
     Sender -->|"username (optional), username_code (optional)"| PSearchFriend
-    %% PSearchFriend -->|"user(optional)"| FriendDB
-    FriendDB -->|List_of_users| PSearchFriend
-    PSearchFriend -->|List_of_users| Sender
+    FriendDB -->|list_of_users| PSearchFriend
+    PSearchFriend -->|list_of_users| Sender
 
-    %% Caso de uso Amigos #5
+    %% Caso de uso Amigos #52: Crear amistoso
     Sender -->|user_id| PMakeFriendlyMatch
-    PMakeFriendlyMatch -->|friendly_match_invite| Inbox
+    PMakeFriendlyMatch -->|friendly_match_invitation| Inbox
 
-    %% Caso de uso Amigos #6 y 7
-    Inbox -->|friendly_match_invite| PAcceptFriendlyMatch
-    %% PAcceptFriendlyMatch -->|friendly_match_invite| Recipient
+    %% Casos de uso Amigos #53 y #54: Aceptar/Rechazar amistoso
+    Inbox -->|friendly_match_invitation| PAcceptFriendlyMatch
     Recipient -->|invitation_id| PAcceptFriendlyMatch
-    %% PAcceptFriendlyMatch -->|Amistoso| Recipient
     PAcceptFriendlyMatch -->|invitation_id| Sender
+
+    %% Diccionario de datos
+    Dictionary["<div style='text-align: left'>
+    DICCIONARIO DE DATOS<br>
+
+    user = object {
+        user_id: int
+        userName: string
+        password: string
+        email: string
+
+    }
+
+    friend_request = object {
+        request_id: int
+    }
+
+    action = accepted | rejected
+
+    friendly_match_invitation = object {
+        invitation_id: int
+    }
+
+    status = pending | accepted | rejected
+    </div>"]:::dictionary
+
+    FriendDB ~~~ Dictionary

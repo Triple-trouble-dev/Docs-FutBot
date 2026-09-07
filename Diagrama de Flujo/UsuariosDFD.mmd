@@ -28,6 +28,4 @@ graph TD
     %% Caso de uso User #3
     User -->|email, password, new_password| PChangePassword
     PChangePassword -->|email, password| PLogIn
-    %% PLogIn -->|Confirmacion | PChangePassword
     PChangePassword -->|new_password| UserDB
-    %% UserDB -->|Confirmacion | PChangePassword

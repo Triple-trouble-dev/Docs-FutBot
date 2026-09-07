@@ -3,6 +3,7 @@ graph TD
     classDef actor fill:#d4e157,stroke:#9e9d24,stroke-width:2px,color:#000;
     classDef process fill:#81d4fa,stroke:#0277bd,stroke-width:2px,color:#000;
     classDef database fill:#ffcc80,stroke:#ef6c00,stroke-width:2px,color:#000;
+    classDef dictionary fill:#f5f5f5,stroke:#616161,stroke-width:2px,color:#000;
 
     %% Entidades externas y Almacenes
     User[User]:::actor
@@ -16,27 +17,55 @@ graph TD
     PListPACSS((Ver<br>PACSS)):::process
     PListPlayer((Ver<br>Jugador)):::process
 
-    %% Caso de uso User #1
-    User -->|player_name, player_number, PACSS| PVerifyPlayer
-    PVerifyPlayer -->|player_name, player_number, PACSS| PCreatePlayer
-    %% PVerifyPlayer -->|player_name, player_number| PlayerDB
+    %% Caso de uso Jugador #10: Crear jugador
+    User -->|player.name, player.number, PACSS| PVerifyPlayer
+    PVerifyPlayer -->|player.name, player.number, PACSS| PCreatePlayer
     PlayerDB -->|list_of_players| PVerifyPlayer
     PCreatePlayer -->|player| PlayerDB
 
-    %% Caso de uso User #2
-    User -->|player_id| PDeletePlayer
+    %% Caso de uso Jugador #11: Eliminar jugador
+    User -->|player.id| PDeletePlayer
     PDeletePlayer -->|deletion| PlayerDB
 
-    %% Caso de uso User #3
-    User -->|player_id, behavior_id| PAssignBehavior
+    %% Caso de uso Jugador #12: Asignar comportamiento
+    User -->|player.id, behavior_id| PAssignBehavior
     PAssignBehavior -->|player_data| PlayerDB
 
-    %% Caso de uso User #4 y 5
-    User -->|player_id| PListPACSS
-    PListPACSS -->|player_id| PListPlayer
-    %% PListPlayer -->|Jugador| PlayerDB
+    %% Caso de uso Jugador #13 y #14: Consultar jugador
+    User -->|player.id| PListPACSS
+    PListPACSS -->|player.id| PListPlayer
     PlayerDB -->|player| PListPlayer
     PListPlayer -->|player_data| User
     PListPlayer -->|player_data| PListPACSS
     PListPACSS -->|PACCS| User
-    User -->|player_id| PListPlayer
+    User -->|player.id| PListPlayer
+
+     %% Diccionario de datos
+    Dictionary["<div style='text-align: left'>
+    DICCIONARIO DE DATOS<br>
+    player = object {
+        id: int
+        name: string
+        number: int
+        power: int
+        agility: int
+        control: int
+        speed: int
+        strength: int
+    }
+
+    PACSS =
+    player.power +
+    player.agility +
+    player.control +
+    player.speed +
+    player.strength
+
+    player_data =
+    player.name +
+    player.number +
+    PACSS +
+    behaviour
+    </div>"]:::dictionary
+
+    PlayerDB ~~~ Dictionary

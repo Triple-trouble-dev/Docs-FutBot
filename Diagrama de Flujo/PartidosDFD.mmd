@@ -1,27 +1,95 @@
 graph TD
+    %% Definición de estilos
     classDef actor fill:#d4e157,stroke:#9e9d24,stroke-width:2px,color:#000;
     classDef process fill:#81d4fa,stroke:#0277bd,stroke-width:2px,color:#000;
     classDef database fill:#ffcc80,stroke:#ef6c00,stroke-width:2px,color:#000;
+    classDef dictionary fill:#f5f5f5,stroke:#616161,stroke-width:2px,color:#000;
 
+    %% Entidades externas y Almacenes
     User[User]:::actor
     MatchDB[(Match Database)]:::database
     PlayerDB[(Player Database)]:::database
 
+    %% Procesos (Sistema)
     PViewMatch((Ver/Ocultar<br>Partido)):::process
     PChangePlayer((Cambiar<br>Jugador)):::process
     PChangeBehavior((Cambiar<br>Comportamiento)):::process
     PMatchHistory((Historial y<br>Próximos)):::process
 
-    User -->|match_selection| PViewMatch
-    PViewMatch -->|status_query| MatchDB
-    MatchDB -->|real_time_status| PViewMatch
-    PViewMatch -->|visualization| User
-    User -->|change_request| PChangePlayer
-    PChangePlayer -->|break_and_limit_validation| MatchDB
-    PChangePlayer -->|pending_change| MatchDB
-    User -->|behavior_selection| PChangeBehavior
-    PChangeBehavior -->|player_assignment| PlayerDB
-    User -->|history_and_upcoming_request| PMatchHistory
-    PMatchHistory -->|query| MatchDB
-    MatchDB -->|list_of_matches| PMatchHistory
-    PMatchHistory -->|results| User
+    %% Caso de uso #38, #39 y #42: Visualizar/Ocultar partido
+    User -->|match.id| PViewMatch
+    PViewMatch -->|match.id| MatchDB
+    MatchDB -->|match_state| PViewMatch
+    PViewMatch -->|match_state| User
+
+    %% Caso de uso #40: Cambiar jugador en partido
+    User -->|player_out_id, player_in_id| PChangePlayer
+    PChangePlayer -->|match.id, player_out_id, player_in_id| MatchDB
+    PChangePlayer -->|pending_substitution| MatchDB
+
+    %% Caso de uso #41: Cambiar comportamiento en partido
+    User -->|player_id, behaviour_id| PChangeBehavior
+    PChangeBehavior -->|player_id, behaviour_id| PlayerDB
+
+    %% Caso de uso #43 y #44: Próximos e historial de partidos
+    User -->|match_history_and_upcoming_request| PMatchHistory
+    PMatchHistory -->|club_matches| MatchDB
+    MatchDB -->|match_list| PMatchHistory
+    PMatchHistory -->|match_list| User
+
+    %% Diccionario de datos
+    Dictionary["<div style='text-align: left'>
+    DICCIONARIO DE DATOS<br>
+
+    match = object {
+        id : int 
+        timeStamp : int
+        localGoals : int
+        visitorGoals : int
+        substitutionsLocal : int
+        substitutionsVisitor : int
+    }
+
+    %% Visualizacion del partido
+    match_state = 
+    match.timestamp +
+    match.localGoals +
+    match.visitorGoals +
+    player_positions +
+    ball_position +
+    goal_positions +
+    club_names +
+    player_information 
+
+    player_out_id = 
+    identificador del jugador titular a reemplazar
+
+    player_in_id = 
+    identificador del jugador suplente a ingresar
+
+    pending_substitution = 
+    player_out_id +
+    player_in_id
+
+    player_id = 
+    identificador del jugador
+
+    behaviour_id = 
+    identificador del comportamiento
+
+    match_history_and_upcoming_request = 
+    solicitud de historial y próximos partidos
+
+    club_matches = 
+    match.id +
+    match_state
+
+    match_list = 
+    match.id +
+    rival_club +
+    league +
+    result
+    </div>"]:::dictionary
+
+    MatchDB ~~~ Dictionary
+    PlayerDB ~~~ Dictionary
