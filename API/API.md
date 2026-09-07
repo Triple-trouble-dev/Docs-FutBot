@@ -3,6 +3,7 @@
 Este documento especifica el contrato de la API. Se divide en tres partes principales:
 1. **API REST (HTTP):** Gestión de usuarios, clubes, jugadores, comportamientos, alineaciones, ligas, amigos, partidos, etc.
 2. **API de WebSockets:** Para la comunicación en tiempo real durante los partidos (visualización, cambios y cambio de comportamientos).
+2. **API de Primitivas:** Primitivas basicas para el funcionamiento del juego en tiempo real. (Archivo Separado)
 
 ## API REST (HTTP)
 
@@ -315,7 +316,7 @@ El servidor envía mensajes en formato JSON con la estructura `{"event": "nombre
 
 - **`match_start`**: `{"event": "match_start", "data": {}}`
   Indica que el partido comenzó.
-- **`tick_update`**: `{"event": "tick_update", "data": {"time": float, "score": {"home": int, "away": int}, "ball": [x, y], "clubs": {"home": {"id": "str", "name": "str"}, "away": {"id": "str", "name": "str"}}, "players": [{"id": "str", "name": "str", "number": "int", "team": "home|away", "position": [x, y], "pacss": {"power": int, "agility": int, "control": int, "speed": int, "strength": int}, "behavior_id": "str (solo en jugadores propios)"}]}}`
+- **`tick_update`**: `{"event": "tick_update", "data": {"time": float, "score": {"home": int, "away": int}, "ball": [x, y], "clubs": {"home": {"id": "str", "name": "str"}, "away": {"id": "str", "name": "str"}}, "players": [{"id": "str", "name": "str", "number": "int", "team": "home|away", "position": [x, y]}]}}`
   Actualización de simulación enviada varias veces por segundo. Incluye posición de jugadores, pelota, marcador, tiempo, y atributos/comportamientos requeridos en los CUs #38 y #39.
 - **`goal`**: `{"event": "goal", "data": {"team": "home|away", "scorer_id": "str", "new_score": {"home": int, "away": int}}}`
   Evento emitido cuando se marca un gol.
@@ -333,9 +334,3 @@ El usuario interactúa enviando comandos durante el partido en vivo. Deben ser m
 - **`change_behavior`**: `{"action": "change_behavior", "payload": {"player_id": "str", "behavior_id": "str"}}`. Asigna dinámicamente un comportamiento distinto a uno de los jugadores en la cancha. Efectivo inmediatamente o en el siguiente tick.
 
 *(Cualquier espectador usa la misma conexión para recibir `tick_update`, pero los comandos de interacción serán rechazados si no es participante).*
-
-> [!NOTE]
-> **Director Técnico Automático (Bonus):**
-> Los comandos de cliente (`substitute_player` y `change_behavior`) pueden ser emitidos de forma interactiva por el usuario o de manera autónoma por un **Director Técnico Automático**. Un DT automático monitorea los eventos del partido y toma decisiones tácticas en tiempo real (ej. solicitar cambios en las pausas o alternar comportamientos según el resultado o tiempo).
-
----
