@@ -233,7 +233,7 @@
 1. El usuario solicita eliminar el jugador seleccionado.
 2. El sistema pide una confirmación de la eliminación, comunicando que la operación es irreversible.
 3. El usuario confirma que quiere eliminarlo.
-4. El sistema borra los datos de ese jugador asociado al club.
+4. El sistema inhabilita el acceso del jugador.
 
 **Escenario excepcional:**
 
@@ -659,7 +659,7 @@ visualizó el detalle de la liga a la que desea unirse (ver CU: [Ver detalle de 
    - El sistema informa sobre lo ocurrido y permite un reintento.
 
 
-## Caso de uso #36: Eliminar una liga.
+## Caso de uso #36: Cancelar una liga.
 **Actor primario:** Usuario.
 
 **Precondición:**  El usuario debe estar logueado, debe ser dueño de la liga y esta debe haber finalizado. El usuario ya visualizó el detalle de la liga que quiere eliminar (ver CU: [Ver detalle de liga](#caso-de-uso-31-ver-detalle-de-liga))
