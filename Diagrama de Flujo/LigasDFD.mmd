@@ -1,29 +1,98 @@
 graph TD
+    %% Definicion de estilos
     classDef actor fill:#d4e157,stroke:#9e9d24,stroke-width:2px,color:#000;
     classDef process fill:#81d4fa,stroke:#0277bd,stroke-width:2px,color:#000;
     classDef database fill:#ffcc80,stroke:#ef6c00,stroke-width:2px,color:#000;
+    classDef dictionary fill:#f5f5f5,stroke:#616161,stroke-width:2px,color:#000;
 
+    %% Entidades externas y Almacenes
     User[User]:::actor
     LeagueDB[(League Database)]:::database
 
+    %% Procesos (Sistema)
     PCreateLeague((Crear<br>Liga)):::process
     PListLeague((Buscar/Listar<br>Ligas)):::process
     PLeagueDetail((Detalle, Fixture<br>y Ranking)):::process
     PJoinLeague((Unirse a<br>Liga)):::process
     PAdminLeague((Comenzar/Eliminar<br>Liga)):::process
 
-    User -->|league_name, league_parameters| PCreateLeague
+    %% Caso de uso Liga #29: Crear liga
+    User -->|league.name, league_parameters| PCreateLeague
     PCreateLeague -->|league| LeagueDB
-    User -->|"league_name (optional)"| PListLeague
-    %% PListLeague -->|Consulta| LeagueDB
-    LeagueDB -->|available_and_owned_leagues| PListLeague
+
+    %% Caso de uso Liga #30: Listar/Buscar ligas
+    User -->|"league.name (optional)"| PListLeague
+    LeagueDB -->|available_leagues| PListLeague
     PListLeague -->|list_of_leagues| User
+
+    %% Caso de uso Liga #31: Ver detalle de liga
+    %% Caso de uso Liga #32: Mostrar ranking de equipos en una liga
+    %% Caso de uso Liga #34: Ver fixture de una liga
     User -->|league_id| PLeagueDetail
-    %% PLeagueDetail -->|Consulta ranking/fixture| LeagueDB
-    LeagueDB -->|league_data| PLeagueDetail
-    PLeagueDetail -->|league_data| User
+    LeagueDB -->|league| PLeagueDetail
+    PLeagueDetail -->|show_league| User
+
+    %% Caso de uso Liga #35: Unirse a una liga
     User -->|"league_id, password (optional)"| PJoinLeague
-    LeagueDB -->|league_data| PJoinLeague
-    PJoinLeague -->|league_users| LeagueDB
+    LeagueDB -->|league| PJoinLeague
+    PJoinLeague -->|league_clubs| LeagueDB
+
+    %% Caso de uso Liga #33: Comenzar liga
+    %% Caso de uso Liga #36: Eliminar una liga
     User -->|league_id| PAdminLeague
     PAdminLeague -->|update_or_deletion| LeagueDB
+
+    %% Diccionario de datos
+    Dictionary["<div style='text-align: left'>
+    DICCIONARIO DE DATOS<br>
+league = object {
+    league_id : int
+    name : string
+    isPrivate : bool
+    password : string
+    minTeams : int
+    maxTeams : int
+    matchDuration : int
+    state : string
+}
+
+league_parameters =
+    league.name +
+    league.minTeams +
+    league.maxTeams +
+    league.matchDuration +
+    [league.isPrivate + league.password]
+
+available_leagues = list of league
+
+show_league =
+    league_detail |
+    league_ranking |
+    league_fixture
+
+league_detail =
+    league.name +
+    league.matchDuration +
+    league.minTeams +
+    league.maxTeams +
+    cupos +
+    league_clubs +
+    league.isPrivate +
+    league.state
+
+league_ranking =
+    list of participation ordered by participation.points
+
+league_fixture =
+    fixture
+
+league_clubs =
+    list of participation
+
+update_or_deletion =
+    update_state : string |
+    delete : bool
+
+</div>"]:::dictionary
+
+    LeagueDB ~~~ Dictionary

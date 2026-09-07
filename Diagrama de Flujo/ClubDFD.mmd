@@ -3,6 +3,7 @@ graph TD
     classDef actor fill:#d4e157,stroke:#9e9d24,stroke-width:2px,color:#000;
     classDef process fill:#81d4fa,stroke:#0277bd,stroke-width:2px,color:#000;
     classDef database fill:#ffcc80,stroke:#ef6c00,stroke-width:2px,color:#000;
+    classDef dictionary fill:#f5f5f5,stroke:#616161,stroke-width:2px,color:#000;
 
     %% Entidades externas y Almacenes
     User[User]:::actor
@@ -15,16 +16,16 @@ graph TD
     PInfoClub((Consultar<br>Info Club)):::process
 
     %% Caso de uso Club #5: Crear club
-    User -->|club_name, avatar| PCreateClub
+    User -->|club.name, club.avatarUrl| PCreateClub
     PCreateClub -->|club| ClubDB
 
     %% Caso de uso Club #6: Listar/Buscar clubes
-    User -->|"club_name (optional)"| PSearchClub
+    User -->|"club.name (optional)"| PSearchClub
     ClubDB -->|list_of_clubs| PSearchClub
     PSearchClub -->|list_of_clubs| User
 
     %% Caso de uso Club #7: Modificar datos del club
-    User -->|club_name, avatar| PModifyClub
+    User -->|club.name, club.avatarUrl| PModifyClub
     PModifyClub -->|club_data2| ClubDB
 
     %% Caso de uso Club #8 y #9: Consultar informacion del club propio/ajeno
@@ -36,6 +37,7 @@ graph TD
     Dictionary["<div style='text-align: left'>
     DICCIONARIO DE DATOS<br>
     club = object {
+        club_id: int
         name: string
         avatarUrl: string
         mainColor: string
@@ -43,21 +45,17 @@ graph TD
         globalRankingPoints: int
     }
     
-    club_name = name: string
-    avatar = avatarUrl: string
-    club_id = int
-
     club_data1 = 
-    name: string +
-    avatarUrl: string +
-    mainColor: string +
-    alternativeColour: string
+    club.name +
+    club.avatarUrl +
+    club.mainColor +
+    club.alternativeColour
 
     club_data2 = 
-    name: string |
-    avatarUrl: string |
-    mainColor: string |
-    alternativeColour: string
+    club.name ||
+    club.avatarUrl ||
+    club.mainColor ||
+    club.alternativeColour
     </div>"]:::dictionary
 
     ClubDB ~~~ Dictionary

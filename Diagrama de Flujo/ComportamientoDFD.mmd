@@ -1,31 +1,61 @@
 graph TD
+    %% Definición de estilos
     classDef actor fill:#d4e157,stroke:#9e9d24,stroke-width:2px,color:#000;
     classDef process fill:#81d4fa,stroke:#0277bd,stroke-width:2px,color:#000;
     classDef database fill:#ffcc80,stroke:#ef6c00,stroke-width:2px,color:#000;
+    classDef dictionary fill:#f5f5f5,stroke:#616161,stroke-width:2px,color:#000;
 
+    %% Entidades externas y Almacenes
     User[User]:::actor
     BehaviorDB[(Behavior Database)]:::database
     PlayerDB[(Player Database)]:::database
 
+    %% Procesos (Sistema)
     PCreateBehavior((Crear<br>Comportamiento)):::process
-    PListBehavior((Buscar/Listar<br>Comportamientos)):::process
-    PBehaviorDetail((Ver<br>Detalle)):::process
-    PModifyBehavior((Modificar Nombre<br>o Código)):::process
+    PSearchBehavior((Listar/Buscar<br>Comportamientos)):::process
+    PInfoBehavior((Consultar<br>Comportamiento)):::process
+    PModifyBehavior((Modificar<br>Comportamiento)):::process
     PDeleteBehavior((Eliminar<br>Comportamiento)):::process
 
-    User -->|behavior_name, code| PCreateBehavior
+    %% Caso de uso #21: Crear comportamiento
+    User -->|behavior.name, behavior.code| PCreateBehavior
     PCreateBehavior -->|behavior| BehaviorDB
-    User -->|"behavior_name (optional)"| PListBehavior
-    %%PListBehavior -->|Consulta| BehaviorDB
-    BehaviorDB -->|list_of_behaviors| PListBehavior
-    PListBehavior -->|list_of_behaviors| User
-    User -->|behavior| PBehaviorDetail
-    %%PBehaviorDetail -->|Consulta| BehaviorDB
-    BehaviorDB -->|behavior_data| PBehaviorDetail
-    PBehaviorDetail -->|behavior_data| User
-    User -->|new_name, new_code| PModifyBehavior
+
+    %% Caso de uso #22: Listar/Buscar comportamientos
+    User -->|"behavior.name (optional)"| PSearchBehavior
+    BehaviorDB -->|list_of_behaviors| PSearchBehavior
+    PSearchBehavior -->|list_of_behaviors| User
+
+    %% Caso de uso #25: Ver detalle de comportamiento
+    User -->|behavior_id| PInfoBehavior
+    BehaviorDB -->|behavior| PInfoBehavior
+    PInfoBehavior -->|behavior_data| User
+
+    %% Casos de uso #24 y #26: Modificar comportamiento
+    User -->|behavior.name, behavior.code| PModifyBehavior
     PModifyBehavior -->|behavior_data| BehaviorDB
+
+    %% Caso de uso #23: Eliminar comportamiento
     User -->|behavior_id| PDeleteBehavior
-    %%PDeleteBehavior -->|Consulta asignación| PlayerDB
-    PlayerDB -->|validation| PDeleteBehavior
+    PlayerDB -->|is_assigned| PDeleteBehavior
     PDeleteBehavior -->|deletion| BehaviorDB
+
+    %% Diccionario de datos
+    Dictionary["<div style='text-align: left'>
+    DICCIONARIO DE DATOS<br>
+    behavior = object {
+        behavior_id: int
+        name: string
+        code: string
+    }
+
+    behavior_data =
+    behavior.name ||
+    behavior.code
+
+    is_assigned = bool
+    deletion = query
+
+    </div>"]:::dictionary
+
+    BehaviorDB ~~~ Dictionary
