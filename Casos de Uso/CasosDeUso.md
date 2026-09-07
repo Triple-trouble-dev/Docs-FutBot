@@ -26,6 +26,11 @@
    c. La contraseña no cumple los criterios de seguridad (mínimo 8 carácteres, una mayúscula y un número).
    - El sistema informa de dicho evento al usuario mediante un mensaje.
    - El sistema solicita al usuario ingresar otra contraseña.
+  
+   d. El nombre de usuario ingresado ya existe.
+   - El sistema informa de dicho evento al usuario mediante un mensaje.
+   - El sistema solicita al usuario ingresar otra nombre de usuario.
+
 
 
 ## Caso de uso #2: Inicio de sesión.
@@ -662,7 +667,7 @@ visualizó el detalle de la liga a la que desea unirse (ver CU: [Ver detalle de 
 ## Caso de uso #36: Cancelar una liga.
 **Actor primario:** Usuario.
 
-**Precondición:**  El usuario debe estar logueado, debe ser dueño de la liga y esta debe haber finalizado. El usuario ya visualizó el detalle de la liga que quiere eliminar (ver CU: [Ver detalle de liga](#caso-de-uso-31-ver-detalle-de-liga))
+**Precondición:**  El usuario debe estar logueado, debe ser dueño de la liga y esta no debe haber iniciado. El usuario ya visualizó el detalle de la liga que quiere eliminar (ver CU: [Ver detalle de liga](#caso-de-uso-31-ver-detalle-de-liga))
 
 **Escenario exitoso principal:**
 1. El usuario solicita eliminar la liga.
