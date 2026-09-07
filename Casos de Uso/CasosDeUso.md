@@ -61,7 +61,7 @@
 **Escenario excepcional:**
 
 4. a. La contraseña no coincide con la asociada al usuario.
-   - El sistema informa al usuario mediante un mensaje y permite un reintento.
+   - El sistema informa al usuario mediante un mensaje y permite reintentar.
 5. a. La contraseña no cumple los criterios de seguridad (mínimo 8 carácteres, una mayúscula y un número).
    - El sistema informa de dicho evento al usuario mediante un mensaje.
    - El sistema solicita al usuario ingresar otra contraseña.
