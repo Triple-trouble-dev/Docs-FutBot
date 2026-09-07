@@ -32,7 +32,7 @@ graph TD
     PInfoBehavior -->|behavior_data| User
 
     %% Casos de uso #24 y #26: Modificar comportamiento
-    User -->|behavior.name, behavior.code| PModifyBehavior
+    User -->|behavior.id, behavior.code| PModifyBehavior
     PModifyBehavior -->|behavior_data| BehaviorDB
 
     %% Caso de uso #23: Eliminar comportamiento

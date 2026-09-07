@@ -10,34 +10,27 @@ graph TD
     PlayerDB[(Player Database)]:::database
 
     %% Procesos (Sistema)
-    PVerifyPlayer((Verificar<br>Datos)):::process
     PCreatePlayer((Generar<br>Jugador)):::process
     PDeletePlayer((Eliminar<br>Jugador)):::process
     PAssignBehavior((Asignar<br>Comportamiento)):::process
-    PListPACSS((Ver<br>PACSS)):::process
     PListPlayer((Ver<br>Jugador)):::process
 
     %% Caso de uso Jugador #10: Crear jugador
-    User -->|player.name, player.number, PACSS| PVerifyPlayer
-    PVerifyPlayer -->|player.name, player.number, PACSS| PCreatePlayer
-    PlayerDB -->|list_of_players| PVerifyPlayer
+    User -->|player.name, player.number, PACSS| PCreatePlayer
+    PlayerDB -->|list_of_players| PCreatePlayer
     PCreatePlayer -->|player| PlayerDB
 
     %% Caso de uso Jugador #11: Eliminar jugador
     User -->|player.id| PDeletePlayer
-    PDeletePlayer -->|deletion| PlayerDB
+    PDeletePlayer -->|PLAYER_DELETION| PlayerDB
 
     %% Caso de uso Jugador #12: Asignar comportamiento
     User -->|player.id, behavior_id| PAssignBehavior
     PAssignBehavior -->|player_data| PlayerDB
 
     %% Caso de uso Jugador #13 y #14: Consultar jugador
-    User -->|player.id| PListPACSS
-    PListPACSS -->|player.id| PListPlayer
-    PlayerDB -->|player| PListPlayer
     PListPlayer -->|player_data| User
-    PListPlayer -->|player_data| PListPACSS
-    PListPACSS -->|PACCS| User
+    PlayerDB -->|player| PListPlayer
     User -->|player.id| PListPlayer
 
      %% Diccionario de datos
@@ -53,13 +46,6 @@ graph TD
         speed: int
         strength: int
     }
-
-    PACSS =
-    player.power +
-    player.agility +
-    player.control +
-    player.speed +
-    player.strength
 
     player_data =
     player.name +

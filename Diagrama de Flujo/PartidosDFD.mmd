@@ -18,22 +18,19 @@ graph TD
 
     %% Caso de uso #38, #39 y #42: Visualizar/Ocultar partido
     User -->|match.id| PViewMatch
-    PViewMatch -->|match.id| MatchDB
     MatchDB -->|match_state| PViewMatch
     PViewMatch -->|match_state| User
 
     %% Caso de uso #40: Cambiar jugador en partido
-    User -->|player_out_id, player_in_id| PChangePlayer
-    PChangePlayer -->|match.id, player_out_id, player_in_id| MatchDB
+    User -->|player_out_id, player_in_id, match.id| PChangePlayer
     PChangePlayer -->|pending_substitution| MatchDB
 
     %% Caso de uso #41: Cambiar comportamiento en partido
     User -->|player_id, behaviour_id| PChangeBehavior
-    PChangeBehavior -->|player_id, behaviour_id| PlayerDB
+    PChangeBehavior -->|player| PlayerDB
 
     %% Caso de uso #43 y #44: Próximos e historial de partidos
     User -->|match_history_and_upcoming_request| PMatchHistory
-    PMatchHistory -->|club_matches| MatchDB
     MatchDB -->|match_list| PMatchHistory
     PMatchHistory -->|match_list| User
 
@@ -68,9 +65,9 @@ graph TD
     identificador del jugador suplente a ingresar
 
     pending_substitution = 
-    player_out_id +
-    player_in_id
-
+    lineup +
+    moment_to_change
+    
     player_id = 
     identificador del jugador
 
@@ -79,10 +76,6 @@ graph TD
 
     match_history_and_upcoming_request = 
     solicitud de historial y próximos partidos
-
-    club_matches = 
-    match.id +
-    match_state
 
     match_list = 
     match.id +

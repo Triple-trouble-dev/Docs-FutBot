@@ -14,7 +14,9 @@ graph TD
     PListLeague((Buscar/Listar<br>Ligas)):::process
     PLeagueDetail((Detalle, Fixture<br>y Ranking)):::process
     PJoinLeague((Unirse a<br>Liga)):::process
-    PAdminLeague((Comenzar/Eliminar<br>Liga)):::process
+    PAdminLeague((Comenzar<br>Liga)):::process
+    PDAdminLeague((Eliminar<br>Liga)):::process
+    createFixture((Create<br>Fixture)):::process
 
     %% Caso de uso Liga #29: Crear liga
     User -->|league.name, league_parameters| PCreateLeague
@@ -38,9 +40,12 @@ graph TD
     PJoinLeague -->|league_clubs| LeagueDB
 
     %% Caso de uso Liga #33: Comenzar liga
-    %% Caso de uso Liga #36: Eliminar una liga
     User -->|league_id| PAdminLeague
-    PAdminLeague -->|update_or_deletion| LeagueDB
+    PAdminLeague -->|league_data| createFixture
+    createFixture -->| league | LeagueDB
+    %% Caso de uso Liga #36: Eliminar una liga
+    User -->|league_id| PDAdminLeague
+    PDAdminLeague -->|deletion| LeagueDB
 
     %% Diccionario de datos
     Dictionary["<div style='text-align: left'>

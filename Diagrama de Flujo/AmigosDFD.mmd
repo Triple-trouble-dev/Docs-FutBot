@@ -9,6 +9,7 @@ graph TD
     Recipient[Usuario Receptor]:::actor
     Sender[Usuario Emisor]:::actor
     UserDB[(User Database)]:::database
+    MatchDB[(Match Database)]:::database
     FriendDB[(Friend Database)]:::database
     Inbox[(Inbox)]:::database
 
@@ -20,7 +21,7 @@ graph TD
     PAcceptFriendlyMatch((Aceptar/Rechazar<br>Amistoso)):::process
 
     %% Caso de uso Amigos #48: Enviar solicitud de amistad
-    Sender -->|username, username_code| PMakeFriend
+    Sender -->|username| PMakeFriend
     UserDB -->|user| PMakeFriend
     PMakeFriend -->|friend_request| Inbox
 
@@ -32,18 +33,19 @@ graph TD
     Inbox -->|friend_request| Sender
 
     %% Caso de uso Amigos #51: Listar/Buscar amigos
-    Sender -->|"username (optional), username_code (optional)"| PSearchFriend
+    Sender -->|"username (optional)"| PSearchFriend
     FriendDB -->|list_of_users| PSearchFriend
     PSearchFriend -->|list_of_users| Sender
 
     %% Caso de uso Amigos #52: Crear amistoso
-    Sender -->|user_id| PMakeFriendlyMatch
+    Sender -->|user_id, match_settings| PMakeFriendlyMatch
     PMakeFriendlyMatch -->|friendly_match_invitation| Inbox
 
     %% Casos de uso Amigos #53 y #54: Aceptar/Rechazar amistoso
     Inbox -->|friendly_match_invitation| PAcceptFriendlyMatch
     Recipient -->|invitation_id| PAcceptFriendlyMatch
     PAcceptFriendlyMatch -->|invitation_id| Sender
+    PAcceptFriendlyMatch -->|new_match| MatchDB
 
     %% Diccionario de datos
     Dictionary["<div style='text-align: left'>
@@ -65,6 +67,17 @@ graph TD
 
     friendly_match_invitation = object {
         invitation_id: int
+    }
+
+    match_settings {
+        datos del partido
+        lineup
+    }
+
+    new_match = object {
+        invitation_id: int
+        match_settings
+        users: tuple of users_id
     }
 
     status = pending | accepted | rejected

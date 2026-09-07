@@ -9,15 +9,13 @@ graph TD
     UserDB[(User Database)]:::database
 
     %% Procesos (Sistema)
-    PVerifyUser((Verificar<br>Datos)):::process
-    PCreateUser((Generar<br>Usuario)):::process
-    PLogIn((Inicio de<br>Sesión)):::process
-    PChangePassword((Cambiar<br>Contraseña)):::process    
+    PCreateUser((Create<br>User)):::process
+    PLogIn((Log In)):::process
+    PChangePassword((Change<br>Password)):::process    
 
     %% Caso de uso User #1
-    User -->|email, password, username| PVerifyUser
-    PVerifyUser -->|email, password, username| PCreateUser
-    UserDB -->|email_list| PVerifyUser
+    User -->|email, password, username| PCreateUser
+    UserDB -->|email_list| PCreateUser
     PCreateUser -->|user| UserDB
 
     %% Caso de uso User #2
@@ -28,4 +26,4 @@ graph TD
     %% Caso de uso User #3
     User -->|email, password, new_password| PChangePassword
     PChangePassword -->|email, password| PLogIn
-    PChangePassword -->|new_password| UserDB
+    PChangePassword -->|user| UserDB

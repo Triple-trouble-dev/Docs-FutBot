@@ -32,12 +32,12 @@ graph TD
 
     %% Caso de uso Lineup #18: Definir titulares
     User -->|list_of_player_ids| PSetStarters
-    PlayerDB -->|list_of_player_ids| PSetStarters
+    PlayerDB -->|list_player_ids| PSetStarters
     PSetStarters -->|list_of_player_ids, newRol| LineupDB
 
     %% Caso de uso Lineup #19: Definir suplentes
     User -->|list_of_player_ids| PSetSubs
-    PlayerDB -->|list_of_player_ids| PSetSubs
+    PlayerDB -->|list_player_ids| PSetSubs
     PSetSubs -->|list_of_player_ids, newRol| LineupDB
 
     %% Diccionario de datos
