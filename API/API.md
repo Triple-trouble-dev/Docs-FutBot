@@ -19,7 +19,7 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 #### `POST /auth/register`
 *   **Descripción:** Crea la cuenta del usuario.
 *   **Input:** `{"username" : "str", "email": "str", "password": "str"}`
-*   **Output:** `200` (Creado, retorna token) | `400` (Bad Request) | `409` (Email en uso) | `422` (Datos inválidos)
+*   **Output:** `201` (Creado, retorna token) | `400` (Bad Request) | `409` (Email en uso) | `422` (Datos inválidos)
 
 #### `POST /auth/login`
 *   **Descripción:** Inicia sesión devolviendo un token.
@@ -48,7 +48,7 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 #### `POST /clubs`
 *   **Descripción:** Crea el club asociado al usuario.
 *   **Input:** `{"name": "str", "avatar_url": "str", "primary_color": "str", "secondary_color": "str"}`
-*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `409` (Usuario ya tiene club o nombre en uso) | `422` (Datos inválidos)
+*   **Output:** `201` (Creado) | `400` (Bad Request) | `401` (No autorizado) | `409` (Usuario ya tiene club o nombre en uso) | `422` (Datos inválidos)
 
 #### `GET /clubs`
 *   **Descripción:** Lista/Busca clubes (excluyendo el club propio del usuario).
@@ -80,9 +80,9 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 ### Jugadores
 
 #### `POST /clubs/{id}/players`
-*   **Descripción:** Crea un jugador dentro del club. La suma PACSS debe ser 300.
+*   **Descripción:** Crea un jugador dentro del club. Cada atributo PACSS debe ser un entero entre 20 y 100, y su suma exacta debe ser 300.
 *   **Input:** `{"name": "str", "number": "int", "power": "int", "agility": "int", "control": "int", "speed": "int", "strength": "int"}`
-*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es dueño del club) | `404` (Club no encontrado) | `409` (Nombre/número en uso) | `422` (Atributos inválidos o suma != 300)
+*   **Output:** `201` (Creado) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es dueño del club) | `404` (Club no encontrado) | `409` (Nombre/número en uso) | `422` (Atributos inválidos, fuera de rango 20-100 o suma != 300)
 
 #### `GET /clubs/{id}/players`
 *   **Descripción:** Lista/Busca jugadores de un club.
@@ -95,9 +95,9 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 *   **Output:** `200` (OK: `{"id": "str", "name": "str", "number": "int", "pacss": {"power": "int", "agility": "int", "control": "int", "speed": "int", "strength": "int"}, "behavior_id": "str (solo visible para el dueño)"}`) | `400` (Bad Request) | `401` (No autorizado) | `404` (No encontrado)
 
 #### `DELETE /players/{id}`
-*   **Descripción:** Elimina un jugador.
+*   **Descripción:** Da de baja lógica al jugador volviéndolo inaccesible.
 *   **Input:** URL Param: `id` (ID del Jugador)
-*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es el dueño) | `404` (No encontrado) | `409` (Jugador en lineup/partido)
+*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es el dueño) | `404` (No encontrado o ya inaccesible) | `409` (Jugador en lineup o partido activo)
 
 #### `PUT /players/{id}/behavior`
 *   **Descripción:** Asigna un comportamiento a un jugador.
@@ -111,7 +111,7 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 #### `POST /behaviors`
 *   **Descripción:** Crea un nuevo comportamiento (script python).
 *   **Input:** `{"name": "str", "code": "str"}`
-*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `409` (Nombre repetido) | `422` (Datos inválidos)
+*   **Output:** `201` (Creado) | `400` (Bad Request) | `401` (No autorizado) | `409` (Nombre repetido o usuario en partido activo) | `422` (Datos inválidos)
 
 #### `GET /behaviors`
 *   **Descripción:** Lista comportamientos creados por el usuario.
@@ -126,12 +126,12 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 #### `PATCH /behaviors/{id}`
 *   **Descripción:** Edita el código o nombre de un comportamiento (actualización parcial).
 *   **Input:** `{"name": "str", "code": "str"}` *(Al menos uno de los dos campos es requerido, pero ambos son opcionales individualmente)*
-*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es el dueño) | `404` (No encontrado) | `409` (Nombre repetido) | `422` (Datos inválidos)
+*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es el dueño) | `404` (No encontrado) | `409` (Nombre repetido o usuario en partido activo) | `422` (Datos inválidos)
 
 #### `DELETE /behaviors/{id}`
 *   **Descripción:** Elimina un comportamiento.
 *   **Input:** URL Param: `id` (ID del Comportamiento)
-*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es el dueño) | `404` (No encontrado) | `409` (En uso)
+*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es el dueño) | `404` (No encontrado) | `409` (En uso o usuario en partido activo)
 
 ---
 
@@ -140,11 +140,11 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 #### `GET /clubs/{id}/lineup`
 *   **Descripción:** Obtiene la alineación actual del club.
 *   **Input:** URL Param: `id` (ID del Club)
-*   **Output:** `200` (OK: `{"formation": "str", "starters": ["id1", "id2", "id3"], "substitutes": ["id1", "id2", "id3"]}`) | `400` (Bad Request) | `401` (No autorizado) | `404` (Club no encontrado)
+*   **Output:** `200` (OK: `{"formation": "str", "starters": [{"id": "str", "position": "str"}, ...], "substitutes": ["id1", "id2", "id3"]}`) | `400` (Bad Request) | `401` (No autorizado) | `404` (Club no encontrado)
 
 #### `PUT /clubs/{id}/lineup`
 *   **Descripción:** Define/Sobrescribe la alineación predeterminada completa del club.
-*   **Input:** `{"formation": "str", "starters": ["id1", "id2", "id3"], "substitutes": ["id4", "id5", "id6"]}`
+*   **Input:** `{"formation": "str", "starters": [{"id": "str", "position": "str"}, ...], "substitutes": ["id4", "id5", "id6"]}`
 *   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es dueño) | `404` (Club no encontrado) | `409` (Jugadores no pertenecen o reglas de lineup violadas) | `422` (Faltan datos/jugadores)
 
 #### `PATCH /clubs/{id}/lineup/formation`
@@ -154,12 +154,12 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 
 #### `PUT /clubs/{id}/lineup/starters`
 *   **Descripción:** Modifica los 3 jugadores titulares y sus posiciones.
-*   **Input:** `["id1", "id2", "id3"]`
+*   **Input:** `[{"id": "str", "position": "str"}, ...]`
 *   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es dueño) | `404` (Club no encontrado) | `409` (Reglas violadas) | `422` (Cantidad/Datos incorrectos)
 
 #### `PUT /clubs/{id}/lineup/substitutes`
-*   **Descripción:** Modifica la lista de suplentes.
-*   **Input:** `["id1", "id2", ...]`
+*   **Descripción:** Modifica los 3 jugadores suplentes.
+*   **Input:** `["id1", "id2", "id3"]`
 *   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es dueño) | `404` (Club no encontrado) | `409` (Reglas violadas) | `422` (Cantidad/Datos incorrectos)
 
 ---
@@ -168,18 +168,18 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 
 #### `POST /leagues`
 *   **Descripción:** Crea una liga y une al creador (anfitrión).
-*   **Input:** `{"name": "str", "max_teams": "int", "min_teams": "int", "match_duration": "float", "is_private": "bool", "password": "str (opt)", "lineup": {...}}`
-*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `409` (Nombre en uso) | `422` (Datos inválidos)
+*   **Input:** `{"name": "str", "max_teams": "int", "min_teams": "int", "match_duration": "int", "is_private": "bool", "password": "str (opt)", "lineup": {...}}`
+*   **Output:** `201` (Creado) | `400` (Bad Request) | `401` (No autorizado) | `409` (Nombre en uso) | `422` (Datos inválidos)
 
 #### `GET /leagues`
 *   **Descripción:** Busca/Lista ligas disponibles para unirse o activas.
 *   **Input:** Query params: `?q=str&page=int&pageSize=int`
-*   **Output:** `200` (OK: `[{"id": "str", "name": "str", "min_teams": "int", "max_teams": "int", "current_teams": "int", "match_duration": "float", "is_private": "bool", "status": "pending|in_progress|finished"}, ...]`) | `400` (Bad Request) | `401` (No autorizado)
+*   **Output:** `200` (OK: `[{"id": "str", "name": "str", "min_teams": "int", "max_teams": "int", "current_teams": "int", "match_duration": "int", "is_private": "bool", "status": "pending|in_progress|finished"}, ...]`) | `400` (Bad Request) | `401` (No autorizado)
 
 #### `GET /leagues/{id}`
 *   **Descripción:** Detalle de una liga (estado, inscriptos, etc).
 *   **Input:** URL Param: `id` (ID de la Liga)
-*   **Output:** `200` (OK: `{"id": "str", "name": "str", "match_duration": "float", "min_teams": "int", "max_teams": "int", "current_teams": "int", "is_private": "bool", "status": "pending|in_progress|finished", "host_club_id": "str", "teams": [{"club_id": "str", "name": "str", "avatar_url": "str"}]}`) | `400` (Bad Request) | `401` (No autorizado) | `404` (No encontrado)
+*   **Output:** `200` (OK: `{"id": "str", "name": "str", "match_duration": "int", "min_teams": "int", "max_teams": "int", "current_teams": "int", "is_private": "bool", "status": "pending|in_progress|finished", "host_club_id": "str", "teams": [{"club_id": "str", "name": "str", "avatar_url": "str"}]}`) | `400` (Bad Request) | `401` (No autorizado) | `404` (No encontrado)
 
 #### `GET /leagues/{id}/ranking`
 *   **Descripción:** Devuelve la tabla de posiciones de la liga.
@@ -197,9 +197,9 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 *   **Output:** `200` (OK: `[{"id": "str", "round": "int", "home_club": {"id": "str", "name": "str"}, "away_club": {"id": "str", "name": "str"}, "status": "scheduled|in_progress|finished", "result": {"home_score": "int", "away_score": "int"}}, ...]`) | `400` (Bad Request) | `401` (No autorizado) | `404` (No encontrado)
 
 #### `POST /leagues/{id}/join`
-*   **Descripción:** Unirse a una liga.
+*   **Descripción:** Unirse a una liga. Los jugadores deben tener un comportamiento asignado para poder competir.
 *   **Input:** `{"password": "str (opt)", "lineup": {...}}`
-*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado / Contraseña incorrecta) | `404` (No encontrado) | `409` (Liga llena o ya empezó)
+*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado / Contraseña incorrecta) | `404` (No encontrado) | `409` (Liga llena o ya empezó) | `422` (Lineup inválida o jugadores sin comportamiento asignado)
 
 #### `POST /leagues/{id}/start`
 *   **Descripción:** El anfitrión inicia la liga. Genera el fixture.
@@ -207,9 +207,9 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 *   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es el anfitrión) | `404` (No encontrado) | `409` (No hay mínimo de equipos o ya empezó)
 
 #### `DELETE /leagues/{id}`
-*   **Descripción:** Elimina una liga (solo el anfitrión, si ya finalizó o nunca empezó).
+*   **Descripción:** Cancela una liga que no haya comenzado (solo el anfitrión, en estado `pending`).
 *   **Input:** URL Param: `id` (ID de la Liga)
-*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es el anfitrión) | `404` (No encontrado) | `409` (Liga en curso)
+*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es el anfitrión) | `404` (No encontrado) | `409` (La liga ya comenzó o finalizó, no se puede cancelar)
 
 #### `GET /users/me/leagues`
 *   **Descripción:** Lista de ligas en las que participa el usuario logueado.
@@ -223,7 +223,7 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 #### `POST /friend-requests`
 *   **Descripción:** Envía una solicitud de amistad a otro usuario.
 *   **Input:** `{"user_id": "str"}`
-*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `404` (Usuario no encontrado) | `409` (Solicitud ya enviada o ya son amigos)
+*   **Output:** `201` (Creado) | `400` (Bad Request) | `401` (No autorizado) | `404` (Usuario no encontrado) | `409` (Solicitud ya enviada o ya son amigos)
 
 #### `GET /friend-requests`
 *   **Descripción:** Lista las solicitudes de amistad.
@@ -245,14 +245,14 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 ### Amistosos
 
 #### `POST /friendlies`
-*   **Descripción:** Envía un desafío de amistoso a un amigo.
+*   **Descripción:** Envía un desafío de amistoso a un amigo. Los jugadores deben tener un comportamiento asignado para jugar.
 *   **Input:** `{"opponent_id": "str", "lineup": {...}}`
-*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `404` (Usuario no encontrado) | `409` (Ya hay un amistoso pendiente) | `422` (Lineup inválida)
+*   **Output:** `201` (Creado) | `400` (Bad Request) | `401` (No autorizado) | `404` (Usuario no encontrado) | `409` (Ya hay un amistoso pendiente) | `422` (Lineup inválida o jugadores sin comportamiento asignado)
 
 #### `PATCH /friendlies/{id}`
-*   **Descripción:** Acepta o rechaza el amistoso.
+*   **Descripción:** Acepta o rechaza el amistoso. Si se acepta, los jugadores deben tener un comportamiento asignado.
 *   **Input:** `{"status": "accepted|rejected", "lineup": "{...} (requerido si accepted)"}`
-*   **Output:** `200` (OK: `{"match_id": "str (opt, solo si accepted)"}`) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es el oponente) | `404` (Amistoso no encontrado) | `409` (Amistoso ya resuelto) | `422` (Lineup inválida)
+*   **Output:** `200` (OK: `{"match_id": "str (opt, solo si accepted)"}`) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es el oponente) | `404` (Amistoso no encontrado) | `409` (Amistoso ya resuelto) | `422` (Lineup inválida o jugadores sin comportamiento asignado)
 
 #### `GET /users/me/friendlies`
 *   **Descripción:** Historial de amistosos del usuario.
@@ -266,7 +266,7 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 #### `GET /matches/{id}`
 *   **Descripción:** Obtiene un snapshot inicial o final del partido vía REST.
 *   **Input:** URL Param: `id` (ID del Partido)
-*   **Output:** `200` (OK: `{"id": "str", "league_id": "str (opt)", "type": "league|friendly", "status": "scheduled|in_progress|finished", "duration": "float", "match_time": "float", "home_club": {"id": "str", "name": "str", "avatar_url": "str", "score": "int"}, "away_club": {"id": "str", "name": "str", "avatar_url": "str", "score": "int"}}`) | `400` (Bad Request) | `401` (No autorizado) | `404` (No encontrado)
+*   **Output:** `200` (OK: `{"id": "str", "league_id": "str (opt)", "type": "league|friendly", "status": "scheduled|in_progress|finished", "duration": "int", "match_time": "float", "home_club": {"id": "str", "name": "str", "avatar_url": "str", "score": "int"}, "away_club": {"id": "str", "name": "str", "avatar_url": "str", "score": "int"}}`) | `400` (Bad Request) | `401` (No autorizado) | `404` (No encontrado)
 
 #### `GET /users/me/matches`
 *   **Descripción:** Lista de partidos del usuario (jugados, programados o en curso).
@@ -289,7 +289,7 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 #### `GET /inbox`
 *   **Descripción:** Lista de notificaciones del usuario (solicitudes de amistad e invitaciones a amistosos).
 *   **Input:** Query params: `?status=pending|accepted|rejected&page=int&pageSize=int`
-*   **Output:** `200` (OK: `[{"id": "str", "type": "friend_request|friendly_invite", "sender": {"id": "str", "username": "str"}, "recipient": {"id": "str", "username": "str"}, "message": "str", "status": "pending|accepted|rejected", "created_at": "str"}, ...]`) | `400` (Bad Request) | `401` (No autorizado)
+*   **Output:** `200` (OK: `[{"id": "str", "type": "friend_request|friendly_invite", "sender": {"id": "str", "username": "str"}, "recipient": {"id": "str", "username": "str"}, "status": "pending|accepted|rejected", "created_at": "str"}, ...]`) | `400` (Bad Request) | `401` (No autorizado)
 
 ---
 
