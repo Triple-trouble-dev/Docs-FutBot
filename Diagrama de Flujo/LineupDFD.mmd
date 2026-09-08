@@ -18,7 +18,7 @@ graph TD
     PSetSubs((Set<br>Substitutes)):::process
 
     %% Caso de uso Lineup #15: Ver alineación
-    User -->|lineup.id| PViewLineup
+    User -->|lineup_id| PViewLineup
     LineupDB -->|current_lineup| PViewLineup
     PViewLineup -->|lineup_data| User
 
@@ -27,23 +27,23 @@ graph TD
     PCreateLineup -->|lineup| LineupDB
 
     %% Caso de uso Lineup #17: Modificar posicionamientos de alineación
-    User -->|lineup.id, lineup.alignment| PModifyPosition
+    User -->|lineup_id, lineup.alignment| PModifyPosition
     PModifyPosition -->|lineup_data| LineupDB
 
     %% Caso de uso Lineup #18: Definir titulares
     User -->|list_of_player_ids| PSetStarters
     PlayerDB -->|list_player_ids| PSetStarters
-    PSetStarters -->|list_of_player_ids, newRol| LineupDB
+    PSetStarters -->|list_of_player_ids, new_role| LineupDB
 
     %% Caso de uso Lineup #19: Definir suplentes
     User -->|list_of_player_ids| PSetSubs
     PlayerDB -->|list_player_ids| PSetSubs
-    PSetSubs -->|list_of_player_ids, newRol| LineupDB
+    PSetSubs -->|list_of_player_ids, new_role| LineupDB
 
     %% Diccionario de datos
     Dictionary["<div style='text-align: left'>
     DATA DICTIONARY
-    
+
     lineup = object {
         id: int
         alignment: int
@@ -62,7 +62,10 @@ graph TD
     list_of_player_ids =
     list of player_id
 
-    newRol =
+    list_player_ids =
+    list of player_id
+
+    new_role =
     starter || reserve
 
     </div>"]:::dictionary

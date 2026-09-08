@@ -19,11 +19,11 @@ graph TD
     createFixture((Create<br>Fixture)):::process
 
     %% Caso de uso Liga #29: Crear liga
-    User -->|league.name, league_parameters| PCreateLeague
+    User -->|name, league_parameters| PCreateLeague
     PCreateLeague -->|league| LeagueDB
 
     %% Caso de uso Liga #30: Listar/Buscar ligas
-    User -->|"league.name (optional)"| PListLeague
+    User -->|"name (optional)"| PListLeague
     LeagueDB -->|available_leagues| PListLeague
     PListLeague -->|list_of_leagues| User
 
@@ -42,62 +42,64 @@ graph TD
     %% Caso de uso Liga #33: Comenzar liga
     User -->|league_id| PAdminLeague
     PAdminLeague -->|league_data| createFixture
-    createFixture -->| league | LeagueDB
+    createFixture -->|league| LeagueDB
+
     %% Caso de uso Liga #36: Eliminar una liga
     User -->|league_id| PDAdminLeague
     PDAdminLeague -->|deletion| LeagueDB
 
     %% Diccionario de datos
     Dictionary["<div style='text-align: left'>
-    DATA DICTIONARY<br>
-league = object {
-    league_id : int
-    name : string
-    isPrivate : bool
-    password : string
-    minTeams : int
-    maxTeams : int
-    matchDuration : int
-    state : string
-}
+    DATA DICTIONARY
 
-league_parameters =
-    league.name +
-    league.minTeams +
-    league.maxTeams +
-    league.matchDuration +
-    [league.isPrivate + league.password]
+    league = object {
+        league_id : int
+        name : string
+        isPrivate : bool
+        password : string
+        minTeams : int
+        maxTeams : int
+        matchDuration : int
+        state : string
+    }
 
-available_leagues = list of league
+    league_parameters =
+        name +
+        minTeams +
+        maxTeams +
+        matchDuration +
+        [isPrivate + password]
 
-show_league =
-    league_detail |
-    league_ranking |
-    league_fixture
+    available_leagues = list of league
 
-league_detail =
-    league.name +
-    league.matchDuration +
-    league.minTeams +
-    league.maxTeams +
-    cupos +
-    league_clubs +
-    league.isPrivate +
-    league.state
+    show_league =
+        league_detail |
+        league_ranking |
+        league_fixture
 
-league_ranking =
-    list of participation ordered by participation.points
+    league_detail =
+        name +
+        matchDuration +
+        minTeams +
+        maxTeams +
+        cupos +
+        league_clubs +
+        isPrivate +
+        state
 
-league_fixture =
-    fixture
+    league_ranking =
+        list of participation ordered by participation.points
 
-league_clubs =
-    list of participation
+    league_fixture =
+        list of fixture
 
-update_or_deletion =
-    update_state : string |
-    delete : bool
+    league_clubs =
+        list of participation
 
-</div>"]:::dictionary
+    update_or_deletion =
+        update_state : string |
+        delete : bool
+
+    </div>"]:::dictionary
 
     LeagueDB ~~~ Dictionary

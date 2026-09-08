@@ -18,11 +18,11 @@ graph TD
     PDeleteBehavior((Delete<br>Behavior)):::process
 
     %% Caso de uso #21: Crear comportamiento
-    User -->|behavior.name, behavior.code| PCreateBehavior
+    User -->|name, code| PCreateBehavior
     PCreateBehavior -->|behavior| BehaviorDB
 
     %% Caso de uso #22: Listar/Buscar comportamientos
-    User -->|"behavior.name (optional)"| PSearchBehavior
+    User -->|"name (optional)"| PSearchBehavior
     BehaviorDB -->|list_of_behaviors| PSearchBehavior
     PSearchBehavior -->|list_of_behaviors| User
 
@@ -32,8 +32,8 @@ graph TD
     PInfoBehavior -->|behavior_data| User
 
     %% Casos de uso #24 y #26: Modificar comportamiento
-    User -->|behavior.id, behavior.code| PModifyBehavior
-    PModifyBehavior -->|behavior_data| BehaviorDB
+    User -->|behavior_update| PModifyBehavior
+    PModifyBehavior -->|behavior_update| BehaviorDB
 
     %% Caso de uso #23: Eliminar comportamiento
     User -->|behavior_id| PDeleteBehavior
@@ -42,7 +42,8 @@ graph TD
 
     %% Diccionario de datos
     Dictionary["<div style='text-align: left'>
-    DATA DICTIONARY<br>
+    DATA DICTIONARY
+
     behavior = object {
         behavior_id: int
         name: string
@@ -50,12 +51,18 @@ graph TD
     }
 
     behavior_data =
-    behavior.name ||
-    behavior.code
+    name +
+    code
+
+    behavior_update =
+    behavior_id +
+    (name || code)
+
+    list_of_behaviors = list of behavior
 
     is_assigned = bool
-    deletion = query
 
+    deletion = behavior_id
     </div>"]:::dictionary
 
     BehaviorDB ~~~ Dictionary

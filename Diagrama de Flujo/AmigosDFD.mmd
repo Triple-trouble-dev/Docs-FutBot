@@ -49,36 +49,37 @@ graph TD
 
     %% Diccionario de datos
     Dictionary["<div style='text-align: left'>
-    DATA DICTIONARY<br>
+    DATA DICTIONARY
 
     user = object {
         user_id: int
         userName: string
         password: string
         email: string
-
     }
 
     friend_request = object {
         request_id: int
+        state: pending | accepted | rejected
     }
 
     action = accepted | rejected
 
     friendly_match_invitation = object {
         invitation_id: int
+        state: pending | accepted | rejected
     }
 
-    match_settings {
-        match data
-        lineup
-    }
+    match_settings = 
+        lineup +
+        positioning
 
     new_match = object {
-        invitation_id: int
         match_settings
-        users: tuple of users_id
+        users: tuple of user_id
     }
+
+    list_of_users = list of user
 
     status = pending | accepted | rejected
     </div>"]:::dictionary

@@ -17,16 +17,16 @@ graph TD
     PMatchHistory((History and<br>Upcoming)):::process
 
     %% Caso de uso #38, #39 y #42: Visualizar/Ocultar partido
-    User -->|match.id| PViewMatch
+    User -->|match_id| PViewMatch
     MatchDB -->|match_state| PViewMatch
     PViewMatch -->|match_state| User
 
     %% Caso de uso #40: Cambiar jugador en partido
-    User -->|player_out_id, player_in_id, match.id| PChangePlayer
+    User -->|player_out_id, player_in_id, match_id| PChangePlayer
     PChangePlayer -->|pending_substitution| MatchDB
 
     %% Caso de uso #41: Cambiar comportamiento en partido
-    User -->|player_id, behaviour_id| PChangeBehavior
+    User -->|player_id, behavior_id| PChangeBehavior
     PChangeBehavior -->|player| PlayerDB
 
     %% Caso de uso #43 y #44: Próximos e historial de partidos
@@ -36,10 +36,10 @@ graph TD
 
     %% Diccionario de datos
     Dictionary["<div style='text-align: left'>
-    DATA DICTIONARY<br>
+    DATA DICTIONARY
 
     match = object {
-        id : int 
+        id : int
         timeStamp : int
         localGoals : int
         visitorGoals : int
@@ -56,7 +56,7 @@ graph TD
     ball_position +
     goal_positions +
     club_names +
-    player_information 
+    player_information
 
     player_out_id = 
     identifier of the starting player to be replaced
@@ -67,21 +67,24 @@ graph TD
     pending_substitution = 
     lineup +
     moment_to_change
-    
+
     player_id = 
     player identifier
 
-    behaviour_id = 
+    behavior_id = 
     behavior identifier
 
     match_history_and_upcoming_request = 
     request for match history and upcoming matches
 
     match_list = 
-    match.id +
+    match_id +
     rival_club +
     league +
     result
+
+    club_names =
+    list of club_name
     </div>"]:::dictionary
 
     MatchDB ~~~ Dictionary

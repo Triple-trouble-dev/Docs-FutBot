@@ -16,16 +16,16 @@ graph TD
     PInfoClub((View Club<br>Info)):::process
 
     %% Caso de uso Club #5: Crear club
-    User -->|club.name, club.avatarUrl| PCreateClub
+    User -->|name, avatarUrl, mainColour, alternativeColour| PCreateClub
     PCreateClub -->|club| ClubDB
 
     %% Caso de uso Club #6: Listar/Buscar clubes
-    User -->|"club.name (optional)"| PSearchClub
+    User -->|"name (optional)"| PSearchClub
     ClubDB -->|list_of_clubs| PSearchClub
     PSearchClub -->|list_of_clubs| User
 
     %% Caso de uso Club #7: Modificar datos del club
-    User -->|club.name, club.avatarUrl| PModifyClub
+    User -->|name, avatarUrl, mainColour, alternativeColour| PModifyClub
     PModifyClub -->|club_data2| ClubDB
 
     %% Caso de uso Club #8 y #9: Consultar informacion del club propio/ajeno
@@ -35,27 +35,30 @@ graph TD
 
     %% Diccionario de datos
     Dictionary["<div style='text-align: left'>
-    DATA DICTIONARY<br>
+    DATA DICTIONARY
+
     club = object {
         club_id: int
         name: string
         avatarUrl: string
-        mainColor: string
+        mainColour: string
         alternativeColour: string
         globalRankingPoints: int
     }
-    
-    club_data1 = 
+
+    club_data1 =
     club.name +
     club.avatarUrl +
-    club.mainColor +
+    club.mainColour +
     club.alternativeColour
 
-    club_data2 = 
+    club_data2 =
     club.name ||
     club.avatarUrl ||
-    club.mainColor ||
+    club.mainColour ||
     club.alternativeColour
+
+    list_of_clubs = list of club
     </div>"]:::dictionary
 
     ClubDB ~~~ Dictionary

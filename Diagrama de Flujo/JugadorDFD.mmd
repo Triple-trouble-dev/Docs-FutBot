@@ -16,28 +16,29 @@ graph TD
     PListPlayer((View<br>Player)):::process
 
     %% Caso de uso Jugador #10: Crear jugador
-    User -->|player.name, player.number, PACSS| PCreatePlayer
+    User -->|name, number, PACSS| PCreatePlayer
     PlayerDB -->|list_of_players| PCreatePlayer
     PCreatePlayer -->|player| PlayerDB
 
     %% Caso de uso Jugador #11: Eliminar jugador
-    User -->|player.id| PDeletePlayer
+    User -->|player_id| PDeletePlayer
     PDeletePlayer -->|PLAYER_DELETION| PlayerDB
 
     %% Caso de uso Jugador #12: Asignar comportamiento
-    User -->|player.id, behavior_id| PAssignBehavior
+    User -->|player_id, behavior_id| PAssignBehavior
     PAssignBehavior -->|player_data| PlayerDB
 
     %% Caso de uso Jugador #13 y #14: Consultar jugador
     PListPlayer -->|player_data| User
     PlayerDB -->|player| PListPlayer
-    User -->|player.id| PListPlayer
+    User -->|player_id| PListPlayer
 
-     %% Diccionario de datos
+    %% Diccionario de datos
     Dictionary["<div style='text-align: left'>
-    DATA DICTIONARY<br>
+    DATA DICTIONARY
+
     player = object {
-        id: int
+        player_id: int
         name: string
         number: int
         power: int
@@ -47,11 +48,23 @@ graph TD
         strength: int
     }
 
+    PACSS =
+    power: int +
+    agility: int +
+    control: int +
+    speed: int +
+    strength: int
+
     player_data =
-    player.name +
-    player.number +
+    name +
+    number +
     PACSS +
-    behaviour
+    behavior_id (optional)
+
+    list_of_players = list of player
+
+    behavior_id = int
+
     </div>"]:::dictionary
 
     PlayerDB ~~~ Dictionary
