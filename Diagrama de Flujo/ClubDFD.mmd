@@ -10,10 +10,10 @@ graph TD
     ClubDB[(Club Database)]:::database
 
     %% Procesos (Sistema)
-    PCreateClub((Crear<br>Club)):::process
-    PSearchClub((Listar/Buscar<br>Clubes)):::process
-    PModifyClub((Modificar<br>Club)):::process
-    PInfoClub((Consultar<br>Info Club)):::process
+    PCreateClub((Create<br>Club)):::process
+    PSearchClub((List/Search<br>Clubs)):::process
+    PModifyClub((Modify<br>Club)):::process
+    PInfoClub((View Club<br>Info)):::process
 
     %% Caso de uso Club #5: Crear club
     User -->|club.name, club.avatarUrl| PCreateClub
@@ -35,7 +35,7 @@ graph TD
 
     %% Diccionario de datos
     Dictionary["<div style='text-align: left'>
-    DICCIONARIO DE DATOS<br>
+    DATA DICTIONARY<br>
     club = object {
         club_id: int
         name: string

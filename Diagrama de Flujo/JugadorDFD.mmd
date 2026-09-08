@@ -10,10 +10,10 @@ graph TD
     PlayerDB[(Player Database)]:::database
 
     %% Procesos (Sistema)
-    PCreatePlayer((Generar<br>Jugador)):::process
-    PDeletePlayer((Eliminar<br>Jugador)):::process
-    PAssignBehavior((Asignar<br>Comportamiento)):::process
-    PListPlayer((Ver<br>Jugador)):::process
+    PCreatePlayer((Generate<br>Player)):::process
+    PDeletePlayer((Delete<br>Player)):::process
+    PAssignBehavior((Assign<br>Behavior)):::process
+    PListPlayer((View<br>Player)):::process
 
     %% Caso de uso Jugador #10: Crear jugador
     User -->|player.name, player.number, PACSS| PCreatePlayer
@@ -35,7 +35,7 @@ graph TD
 
      %% Diccionario de datos
     Dictionary["<div style='text-align: left'>
-    DICCIONARIO DE DATOS<br>
+    DATA DICTIONARY<br>
     player = object {
         id: int
         name: string

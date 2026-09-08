@@ -11,10 +11,10 @@ graph TD
     PlayerDB[(Player Database)]:::database
 
     %% Procesos (Sistema)
-    PViewMatch((Ver/Ocultar<br>Partido)):::process
-    PChangePlayer((Cambiar<br>Jugador)):::process
-    PChangeBehavior((Cambiar<br>Comportamiento)):::process
-    PMatchHistory((Historial y<br>Próximos)):::process
+    PViewMatch((View/Hide<br>Match)):::process
+    PChangePlayer((Change<br>Player)):::process
+    PChangeBehavior((Change<br>Behavior)):::process
+    PMatchHistory((History and<br>Upcoming)):::process
 
     %% Caso de uso #38, #39 y #42: Visualizar/Ocultar partido
     User -->|match.id| PViewMatch
@@ -36,7 +36,7 @@ graph TD
 
     %% Diccionario de datos
     Dictionary["<div style='text-align: left'>
-    DICCIONARIO DE DATOS<br>
+    DATA DICTIONARY<br>
 
     match = object {
         id : int 
@@ -59,23 +59,23 @@ graph TD
     player_information 
 
     player_out_id = 
-    identificador del jugador titular a reemplazar
+    identifier of the starting player to be replaced
 
     player_in_id = 
-    identificador del jugador suplente a ingresar
+    identifier of the substitute player to enter
 
     pending_substitution = 
     lineup +
     moment_to_change
     
     player_id = 
-    identificador del jugador
+    player identifier
 
     behaviour_id = 
-    identificador del comportamiento
+    behavior identifier
 
     match_history_and_upcoming_request = 
-    solicitud de historial y próximos partidos
+    request for match history and upcoming matches
 
     match_list = 
     match.id +

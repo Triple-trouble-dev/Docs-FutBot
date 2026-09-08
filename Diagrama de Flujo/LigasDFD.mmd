@@ -10,12 +10,12 @@ graph TD
     LeagueDB[(League Database)]:::database
 
     %% Procesos (Sistema)
-    PCreateLeague((Crear<br>Liga)):::process
-    PListLeague((Buscar/Listar<br>Ligas)):::process
-    PLeagueDetail((Detalle, Fixture<br>y Ranking)):::process
-    PJoinLeague((Unirse a<br>Liga)):::process
-    PAdminLeague((Comenzar<br>Liga)):::process
-    PDAdminLeague((Eliminar<br>Liga)):::process
+    PCreateLeague((Create<br>League)):::process
+    PListLeague((Search/List<br>Leagues)):::process
+    PLeagueDetail((Detail, Fixture<br>and Ranking)):::process
+    PJoinLeague((Join<br>League)):::process
+    PAdminLeague((Start<br>League)):::process
+    PDAdminLeague((Delete<br>League)):::process
     createFixture((Create<br>Fixture)):::process
 
     %% Caso de uso Liga #29: Crear liga
@@ -49,7 +49,7 @@ graph TD
 
     %% Diccionario de datos
     Dictionary["<div style='text-align: left'>
-    DICCIONARIO DE DATOS<br>
+    DATA DICTIONARY<br>
 league = object {
     league_id : int
     name : string

@@ -11,11 +11,11 @@ graph TD
     PlayerDB[(Player Database)]:::database
 
     %% Procesos (Sistema)
-    PCreateBehavior((Crear<br>Comportamiento)):::process
-    PSearchBehavior((Listar/Buscar<br>Comportamientos)):::process
-    PInfoBehavior((Consultar<br>Comportamiento)):::process
-    PModifyBehavior((Modificar<br>Comportamiento)):::process
-    PDeleteBehavior((Eliminar<br>Comportamiento)):::process
+    PCreateBehavior((Create<br>Behavior)):::process
+    PSearchBehavior((List/Search<br>Behaviors)):::process
+    PInfoBehavior((View<br>Behavior)):::process
+    PModifyBehavior((Modify<br>Behavior)):::process
+    PDeleteBehavior((Delete<br>Behavior)):::process
 
     %% Caso de uso #21: Crear comportamiento
     User -->|behavior.name, behavior.code| PCreateBehavior
@@ -42,7 +42,7 @@ graph TD
 
     %% Diccionario de datos
     Dictionary["<div style='text-align: left'>
-    DICCIONARIO DE DATOS<br>
+    DATA DICTIONARY<br>
     behavior = object {
         behavior_id: int
         name: string

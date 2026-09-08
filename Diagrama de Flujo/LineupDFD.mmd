@@ -11,11 +11,11 @@ graph TD
     PlayerDB[(Player Database)]:::database
 
     %% Procesos (Sistema)
-    PViewLineup((Ver<br>Lineup)):::process
-    PCreateLineup((Crear<br>Lineup)):::process
-    PModifyPosition((Modificar<br>Posiciones)):::process
-    PSetStarters((Definir<br>Titulares)):::process
-    PSetSubs((Definir<br>Suplentes)):::process
+    PViewLineup((View<br>Lineup)):::process
+    PCreateLineup((Create<br>Lineup)):::process
+    PModifyPosition((Modify<br>Positions)):::process
+    PSetStarters((Set<br>Starters)):::process
+    PSetSubs((Set<br>Substitutes)):::process
 
     %% Caso de uso Lineup #15: Ver alineación
     User -->|lineup.id| PViewLineup
@@ -42,7 +42,7 @@ graph TD
 
     %% Diccionario de datos
     Dictionary["<div style='text-align: left'>
-    DICCIONARIO DE DATOS
+    DATA DICTIONARY
     
     lineup = object {
         id: int
