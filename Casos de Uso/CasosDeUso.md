@@ -604,7 +604,7 @@ detalle de la liga cuyo ranking desea ver (ver CU: [Ver detalle de liga](#caso-d
 
 **Escenario exitoso principal:**
 1. El usuario solicita ver la tabla de posiciones de la liga.
-2. El sistema muestra los equipos de la liga ordenados de mayor a menor puntaje.
+2. El sistema muestra los equipos de la liga ordenados de mayor a menor puntaje, mostrando nombre, avatar, puntos, goles a favor, goles en contra, diferencia de goles, partidos ganados, perdidos y empatados.
 
 
 ## Caso de uso #33: Comenzar liga.
@@ -973,7 +973,9 @@ visualizó el detalle de la liga a la que desea unirse (ver CU: [Ver detalle de 
 2. El sistema muestra el ranking global de los clubes, mostrando de cada uno: 
    - el nombre, 
    - logo, 
-   - cantidad de puntos obtenidos con todos sus partido y 
+   - cantidad de puntos obtenidos con todos sus partido,
+   - partidos ganados, perdidos y empatados,
+   - goles favor, en contra y diferencia de goles, y
    - su posición el ranking. 
 3. Además el sistema resalta el club del usuario.
 

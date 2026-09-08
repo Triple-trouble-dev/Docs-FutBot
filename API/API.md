@@ -141,11 +141,11 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 #### `GET /clubs/{id}/lineup`
 *   **Descripción:** Obtiene la alineación actual del club.
 *   **Input:** URL Param: `id` (ID del Club)
-*   **Output:** `200` (OK: `{"formation": "str", "starters": [{"id": "str", "position": "str"}, ...], "substitutes": ["id1", "id2", "id3"]}`) | `400` (Bad Request) | `401` (No autorizado) | `404` (Club no encontrado)
+*   **Output:** `200` (OK: `{"formation": "str", "starters": [{"id": "str", "order": "int"}, ...], "substitutes": ["id1", "id2", "id3"]}`) | `400` (Bad Request) | `401` (No autorizado) | `404` (Club no encontrado)
 
 #### `PUT /clubs/{id}/lineup`
 *   **Descripción:** Define/Sobrescribe la alineación predeterminada completa del club.
-*   **Input:** `{"formation": "str", "starters": [{"id": "str", "position": "str"}, ...], "substitutes": ["id4", "id5", "id6"]}`
+*   **Input:** `{"formation": "str", "starters": [{"id": "str", "order": "int"}, ...], "substitutes": ["id4", "id5", "id6"]}`
 *   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es dueño) | `404` (Club no encontrado) | `409` (Jugadores no pertenecen o reglas de lineup violadas) | `422` (Faltan datos/jugadores)
 
 #### `PATCH /clubs/{id}/lineup/formation`
@@ -155,7 +155,7 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 
 #### `PUT /clubs/{id}/lineup/starters`
 *   **Descripción:** Modifica los 3 jugadores titulares y sus posiciones.
-*   **Input:** `[{"id": "str", "position": "str"}, ...]`
+*   **Input:** `[{"id": "str", "order": "int"}, ...]`
 *   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es dueño) | `404` (Club no encontrado) | `409` (Reglas violadas) | `422` (Cantidad/Datos incorrectos)
 
 #### `PUT /clubs/{id}/lineup/substitutes`
@@ -317,7 +317,7 @@ El servidor envía mensajes en formato JSON con la estructura `{"event": "nombre
 - **`match_start`**: `{"event": "match_start", "data": {}}`
   Indica que el partido comenzó.
 - **`tick_update`**: `{"event": "tick_update", "data": {"time": float, "score": {"home": int, "away": int}, "ball": [x, y], "clubs": {"home": {"id": "str", "name": "str"}, "away": {"id": "str", "name": "str"}}, "players": [{"id": "str", "name": "str", "number": "int", "team": "home|away", "position": [x, y]}]}}`
-  Actualización de simulación enviada varias veces por segundo. Incluye posición de jugadores, pelota, marcador, tiempo, y atributos/comportamientos requeridos en los CUs #38 y #39.
+  Actualización de simulación enviada varias veces por segundo. Incluye posición de jugadores, pelota, marcador y tiempo.
 - **`goal`**: `{"event": "goal", "data": {"team": "home|away", "scorer_id": "str", "new_score": {"home": int, "away": int}}}`
   Evento emitido cuando se marca un gol.
 - **`match_pause`**: `{"event": "match_pause", "data": {"reason": "half_time|cooling_break"}}`

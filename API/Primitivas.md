@@ -13,9 +13,9 @@ Durante cada tick, el motor evalúa **un único comportamiento** (script) por ju
 * **`move(dx: float, dy: float) -> None`**
   Mueve al jugador en la dirección dada mediante un vector de desplazamiento `(dx, dy)`. La velocidad final a la que se mueve el jugador dependerá internamente de su atributo físico `Speed`.
   
-* **`shoot(dx: float, dy: float) -> None`**
+* **`shoot(dx: float, dy: float, power: int, auto: bool) -> None`**
   *(Precondición: `has_ball()`)* 
-  Patea la pelota en la dirección dada por el vector `(dx, dy)`. La fuerza y velocidad de la pelota dependerá del atributo `Power` del jugador.
+  Patea la pelota en la dirección dada por el vector `(dx, dy)`. El parámetro power es un valor entre 0 y 1 que representa la proporción de la fuerza máxima del jugador (atributo `Power`) que se aplica al disparo. Si auto es `True`, el motor ignora el valor de power recibido y calcula automáticamente la fuerza necesaria en función de la distancia que se busca alcanzar con el vector `(dx, dy)`.
 
 ## Primitivas de Lectura (Getters)
 
@@ -24,6 +24,9 @@ Durante cada tick, el motor evalúa **un único comportamiento** (script) por ju
 
 * **`get_players_ids() -> List[PlayerId]`**
   Obtiene los IDs de todos los jugadores que se encuentran actualmente en la cancha (tanto propios como rivales).
+
+* **`get_own_id() -> PlayerId`**
+  Devuelve el `PlayerId` del jugador que está ejecutando el script actual. Es el ID para consultarse a sí mismo en las demás primitivas (por ejemplo, `has_ball(get_own_id())` o `position(get_own_id())`).
 
 * **`on_team(p: PlayerId) -> bool`**
   Devuelve `True` si el jugador `p` pertenece a nuestro club (es nuestro compañero), o `False` si pertenece al club rival.
@@ -41,3 +44,9 @@ Durante cada tick, el motor evalúa **un único comportamiento** (script) por ju
 
 * **`get_match_time() -> float`**
   Devuelve el tiempo actual del partido (ej. en minutos o segundos de simulación) para toma de decisiones temporales.
+
+* **`get_attributes(p: PlayerId) -> dict`**
+  Devuelve los atributos PACSS (Power, Agility, Control, Speed, Strength) del jugador con el ID p.
+  
+* **`get_score() -> dict`**
+  Devuelve el marcador actual del partido en la forma {"home": int, "away": int}.
