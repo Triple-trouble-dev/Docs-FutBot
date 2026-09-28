@@ -38,9 +38,9 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 *   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `403` (Contraseña actual incorrecta) | `422` (Datos inválidos / nueva igual a actual)
 
 #### `GET /users/me`
-*   **Descripción:** Obtiene los datos del usuario logueado.
+*   **Descripción:** Obtiene los datos del usuario logueado, incluyendo la información necesaria para determinar su estado de onboarding.
 *   **Input:** Ninguno.
-*   **Output:** `200` (OK: `{"id": "str", "email": "str", ...}`) | `400` (Bad Request) | `401` (No autorizado)
+*   **Output:** `200` (OK: `{"id": "str", "username": "str", "email": "str", "club_id": "str (opt)", "onboarding_status": "account|club|players|lineup|completed"}`) | `400` (Bad Request) | `401` (No autorizado)
 
 ---
 
