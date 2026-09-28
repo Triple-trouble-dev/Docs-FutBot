@@ -221,25 +221,21 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 
 ### Amigos
 
-#### `POST /friend-requests`
+#### `POST /friend/requests`
 *   **Descripción:** Envía una solicitud de amistad a otro usuario.
 *   **Input:** `{"user_id": "str"}`
 *   **Output:** `201` (Creado) | `400` (Bad Request) | `401` (No autorizado) | `404` (Usuario no encontrado) | `409` (Solicitud ya enviada o ya son amigos)
 
-#### `GET /friend-requests`
-*   **Descripción:** Lista las solicitudes de amistad.
-*   **Input:** Query params: `?type=sent|received&status=pending|accepted|rejected&page=int&pageSize=int`
-*   **Output:** `200` (OK: `[{"id": "str", "sender": {"id": "str", "username": "str"}, "receiver": {"id": "str", "username": "str"}, "status": "pending|accepted|rejected", "created_at": "str"}, ...]`) | `400` (Bad Request) | `401` (No autorizado)
 
-#### `PATCH /friend-requests/{id}`
+#### `PATCH /friend/requests/{id}`
 *   **Descripción:** Acepta o rechaza una solicitud de amistad entrante.
 *   **Input:** `{"status": "accepted|rejected"}`
 *   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es el destinatario) | `404` (Solicitud no encontrada) | `422` (Estado inválido)
 
 #### `GET /friends`
 *   **Descripción:** Lista los amigos del usuario.
-*   **Input:** Query params: `?q=str&status=online|offline|in_match&page=int&pageSize=int`
-*   **Output:** `200` (OK: `[{"id": "str", "username": "str", "club": {"id": "str", "name": "str", "avatar_url": "str"}, "status": "online|offline|in_match"}, ...]`) | `400` (Bad Request) | `401` (No autorizado)
+*   **Input:** Query params: `?q=str&page=int&pageSize=int`
+*   **Output:** `200` (OK: `[{"id": "str", "username": "str", "club": {"id": "str", "name": "str", "avatar_url": "str"},}, ...]`) | `400` (Bad Request) | `401` (No autorizado)
 
 ---
 
@@ -259,6 +255,13 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 *   **Descripción:** Historial de amistosos del usuario.
 *   **Input:** Query params: `?status=finished|pending&page=int&pageSize=int`
 *   **Output:** `200` (OK: `[{"id": "str", "opponent_club": {"id": "str", "name": "str", "avatar_url": "str"}, "status": "finished|pending|accepted|rejected", "result": {"user_score": "int", "opponent_score": "int"}}, ...]`) | `400` (Bad Request) | `401` (No autorizado)
+
+
+#### `DELETE /leagues/{id}/quitLeague`
+*   **Descripción:**  El usuario logueado abandona una liga en la que está inscripto.
+
+*   **Input:** URL Param: id (ID de la Liga)
+*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado)  | 403 (No participa en la liga o es el anfitrión) | 404 (No encontrada) | 409 (La liga ya comenzó)
 
 ---
 
