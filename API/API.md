@@ -90,6 +90,11 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 *   **Input:** URL Param: `id` (ID del Club), Query params: `?q=str&page=int&pageSize=int`
 *   **Output:** `200` (OK: `[{"id": "str", "name": "str", "number": "int", "pacss": {"power": "int", "agility": "int", "control": "int", "speed": "int", "strength": "int"}, "behavior_id": "str (opt, solo dueño)"}, ...]`) | `400` (Bad Request) | `401` (No autorizado) | `404` (Club no encontrado)
 
+#### `GET /players/{id}`
+*   **Descripción:** Obtiene el detalle de un jugador puntual.
+*   **Input:** URL Param: `id` (ID del Jugador)
+*   **Output:** `200` (OK: `{"id": "str", "name": "str", "number": "int", "pacss": {"power": "int", "agility": "int", "control": "int", "speed": "int", "strength": "int"}, "behavior_id": "str (opt, solo dueño)"}`) | `400` (Bad Request) | `401` (No autorizado) | `404` (No encontrado)
+
 #### `DELETE /players/{id}`
 *   **Descripción:** Da de baja lógica al jugador volviéndolo inaccesible.
 *   **Input:** URL Param: `id` (ID del Jugador)
