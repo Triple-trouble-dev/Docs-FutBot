@@ -262,16 +262,25 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 
 ### Partidos
 
+#### `POST /matches/{id}/create`
+*   **Descripción:** Crea e inicializa el orquestador de un partido en memoria, dejándolo listo para recibir conexiones WebSocket.
+*   **Input:** URL Param: `id` (ID del Partido), Body: `{"scripts": {"bot_id": "str", ...}, "duracion": "int"}`.
+*   **Output:** `200` (OK: `{"message": "Match {id} created and ready for connections"}`) | `400` (Match already exists).
+
+#### `POST /matches/{id}/start`
+*   **Descripción:** Dispara el inicio del loop de simulación asíncrona del motor de físicas en segundo plano. Al finalizar, elimina el partido de la memoria.
+*   **Input:** URL Param: `id` (ID del Partido).
+*   **Output:** `200` (OK: `{"status": "Match started"}`) | `404` (Match not found).
+
 #### `GET /matches/{id}`
 *   **Descripción:** Obtiene un snapshot inicial o final del partido vía REST.
-*   **Input:** URL Param: `id` (ID del Partido)
-*   **Output:** `200` (OK: `{"id": "str", "league_id": "str (opt)", "type": "league|friendly", "status": "scheduled|in_progress|finished", "duration": "int", "match_time": "float", "home_club": {"id": "str", "name": "str", "avatar_url": "str", "score": "int"}, "away_club": {"id": "str", "name": "str", "avatar_url": "str", "score": "int"}}`) | `400` (Bad Request) | `401` (No autorizado) | `404` (No encontrado)
+*   **Input:** URL Param: `id` (ID del Partido).
+*   **Output:** `200` (OK: `{"id": "str", "league_id": "str (opt)", "type": "league|friendly", "status": "scheduled|in_progress|finished", "duration": "int", "match_time": "float", "home_club": {"id": "str", "name": "str", "avatar_url": "str", "score": "int"}, "away_club": {"id": "str", "name": "str", "avatar_url": "str", "score": "int"}}`) | `400` (Bad Request) | `401` (No autorizado) | `404` (No encontrado).
 
 #### `GET /users/me/matches`
 *   **Descripción:** Lista de partidos del usuario (jugados, programados o en curso).
-*   **Input:** Query params: `?status=finished|scheduled|in_progress&page=int&pageSize=int`
-*   **Output:** `200` (OK: `[{"id": "str", "league_id": "str (opt)", "league_name": "str (opt)", "type": "league|friendly", "status": "finished|scheduled|in_progress", "opponent_club": {"id": "str", "name": "str", "avatar_url": "str"}, "result": {"user_score": "int", "opponent_score": "int"}, "match_time": "float (opt)"}, ...]`) | `400` (Bad Request) | `401` (No autorizado)
-
+*   **Input:** Query params: `?status=finished|scheduled|in_progress&page=int&pageSize=int`.
+*   **Output:** `200` (OK: `[{"id": "str", "league_id": "str (opt)", "league_name": "str (opt)", "type": "league|friendly", "status": "finished|scheduled|in_progress", "opponent_club": {"id": "str", "name": "str", "avatar_url": "str"}, "result": {"user_score": "int", "opponent_score": "int"}, "match_time": "float (opt)"}, ...]`) | `400` (Bad Request) | `401` (No autorizado).
 ---
 
 ### Ranking Global
@@ -296,39 +305,35 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 
 Para evitar *polling*, el partido (visualización e interacción) se desarrolla sobre WebSockets.
 
-**Endpoint de Conexión:** `wss://api.futbot.com/matches/{id}/live`
+**Endpoint de Conexión:** `wss://api.futbot.com/matches/{id}/ws/watch`
 (Nota: Se validan cookies/tokens al realizar el handshake inicial).
 
 ### Estructura de Mensajes (Envelopes)
 Toda la comunicación vía WebSocket se realiza intercambiando mensajes JSON. Para mantener el orden, se utiliza una estructura estándar:
-* **Desde el Servidor (`event` / `data`)**:
-  * `"event"`: String que le indica al Frontend qué suceso acaba de ocurrir (ej. `"tick_update"`).
-  * `"data"`: Objeto JSON con los datos específicos de ese suceso (ej. el tiempo o el marcador).
-* **Desde el Cliente (`action` / `payload`)**:
-  * `"action"`: String que le indica al Backend qué comando quiere ejecutar el usuario (ej. `"substitute_player"`).
-  * `"payload"`: Objeto JSON con los parámetros necesarios para ejecutar esa acción (ej. qué jugador entra y cuál sale).
+* **Desde el Servidor**: Formato envelope con `"event"` (tipo de suceso) y `"data"` o parámetros al mismo nivel.
+* **Desde el Cliente**: Formato plano enviando la clave `"action"` junto con los parámetros requeridos en la raíz del JSON.
 
 ### Flujo Servidor -> Cliente
 
-El servidor envía mensajes en formato JSON con la estructura `{"event": "nombre_evento", "data": {...}}`:
+El servidor envía mensajes en formato JSON con la estructura `{"event": "nombre_evento", ...}`:
 
 - **`match_start`**: `{"event": "match_start", "data": {}}`
   Indica que el partido comenzó.
-- **`tick_update`**: `{"event": "tick_update", "data": {"time": float, "score": {"home": int, "away": int}, "ball": [x, y], "clubs": {"home": {"id": "str", "name": "str"}, "away": {"id": "str", "name": "str"}}, "players": [{"id": "str", "name": "str", "number": "int", "team": "home|away", "position": [x, y]}]}}`
-  Actualización de simulación enviada varias veces por segundo. Incluye posición de jugadores, pelota, marcador y tiempo.
-- **`goal`**: `{"event": "goal", "data": {"team": "home|away", "scorer_id": "str", "new_score": {"home": int, "away": int}}}`
+- **`tick_update`**: `{"event": "tick_update", "time": float, "score": {"home": int, "away": int}, "ball": [x, y], "players": {"bot_id": [x, y]}}`
+  Actualización de simulación enviada varias veces por segundo.
+- **`goal`**: `{"event": "goal", "scoring_team": "home|away", "new_score": {"home": int, "away": int}}`
   Evento emitido cuando se marca un gol.
-- **`match_pause`**: `{"event": "match_pause", "data": {"reason": "half_time|cooling_break"}}`
+- **`match_pause`**: `{"event": "match_pause", "reason": "PRIMER_COOLING_BREAK|ENTRETIEMPO|SEGUNDO_COOLING_BREAK"}`
   Evento emitido en pausas. Se aplican los cambios pendientes.
-- **`match_resume`**: `{"event": "match_resume", "data": {}}`
+- **`match_resume`**: `{"event": "match_resume"}`
   Termina la pausa, se reanuda el juego.
-- **`match_end`**: `{"event": "match_end", "data": {"winner": "str", "final_score": {...}}}`
-  Finaliza el partido, se envían resultados finales.
+- **`match_end`**: `{"event": "match_end"}`
+  Finaliza el partido y se limpia el entorno de simulación.
 
 ### Flujo Cliente -> Servidor
 
 El usuario interactúa enviando comandos durante el partido en vivo. Deben ser mensajes JSON:
-- **`substitute_player`**: `{"action": "substitute_player", "payload": {"out_player_id": "str", "in_player_id": "str"}}`. Registra un cambio. *Restricciones:* Se efectúa en la siguiente pausa, máximo 1 por evento y máximo 3 por partido en total.
-- **`change_behavior`**: `{"action": "change_behavior", "payload": {"player_id": "str", "behavior_id": "str"}}`. Asigna dinámicamente un comportamiento distinto a uno de los jugadores en la cancha. Efectivo inmediatamente o en el siguiente tick.
+- **`substitute_player`**: `{"action": "substitute_player", "team": "home|away", "out_id": "str", "in_id": "str", "in_data": {"pacss": {...}, "script": "str"}}`. Registra un cambio en la cola. *Restricciones:* Se efectúa en la siguiente pausa, máximo 1 por evento y máximo 3 por partido en total.
+- **`change_behavior`**: `{"action": "change_behavior", "bot_id": "str", "new_script": "str"}`. Actualiza en memoria el script del jugador para que sea evaluado en el siguiente tick.
 
-*(Cualquier espectador usa la misma conexión para recibir `tick_update`, pero los comandos de interacción serán rechazados si no es participante).*
+*(Cualquier espectador usa la misma conexión para recibir los eventos en tiempo real, pero los comandos de interacción serán rechazados en el controlador si no es participante)*.
