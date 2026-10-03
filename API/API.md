@@ -262,10 +262,43 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 
 ### Partidos
 
-#### `POST /matches/{id}/create`
-*   **Descripción:** Crea e inicializa el orquestador de un partido en memoria, dejándolo listo para recibir conexiones WebSocket.
-*   **Input:** URL Param: `id` (ID del Partido), Body: `{"scripts": {"bot_id": "str", ...}, "duracion": "int"}`.
-*   **Output:** `200` (OK: `{"message": "Match {id} created and ready for connections"}`) | `400` (Match already exists).
+#### `POST /matches/create`
+*   **Descripción:** Crea un partido en la base de datos (generando su ID) e inicializa el orquestador en memoria RAM, dejándolo listo para recibir conexiones WebSocket.
+*   **Input:** 
+    ```json
+    {
+      "league_id": "str | null",
+      "type": "friendly | league",
+      "round": "int | null",
+      "duration": "int",
+      "home_club_id": "str",
+      "away_club_id": "str",
+      "home_lineup_id": "str | null",
+      "away_lineup_id": "str | null",
+      "players": {
+        "bot_id": {
+          "team": "home | away",
+          "position": ["float", "float"],
+          "cooldown": 0,
+          "pacss": {"speed": "int", "control": "int", "power": "int", "agility": "int", "strength": "int"}
+        }
+      },
+      "scripts": {
+        "bot_id": "str (Código Python)"
+      }
+    }
+    ```
+*   **Output:** `201` (Creado: `{"id": "str", "message": "Match created and ready for connections"}`) | `400` (Bad Request) | `422` (Datos inválidos / Faltan campos)
+
+#### `POST /matches/{id}/start`
+*   **Descripción:** Dispara el inicio del loop de simulación asíncrona del motor de físicas en segundo plano. Actualiza el estado a `in_progress`. Al finalizar la simulación, guarda el resultado en la base de datos (estado `finished`) y limpia la memoria RAM.
+*   **Input:** URL Param: `id` (ID del Partido)
+*   **Output:** `200` (OK: `{"status": "Match started"}`) | `404` (Match not loaded in memory)
+
+#### `GET /users/me/matches`
+*   **Descripción:** Lista de partidos del usuario (jugados, programados o en curso).
+*   **Input:** Query params: `?status=finished|scheduled|in_progress&page=int&pageSize=int`
+*   **Output:** `200` (OK: `[{"id": "str", "league_id": "str (opt)", "league_name": "
 
 #### `POST /matches/{id}/start`
 *   **Descripción:** Dispara el inicio del loop de simulación asíncrona del motor de físicas en segundo plano. Al finalizar, elimina el partido de la memoria.
