@@ -246,10 +246,10 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 *   **Input:** `{"status": "accepted|rejected", "lineup": "{...} (requerido si accepted)"}`
 *   **Output:** `200` (OK: `{"match_id": "str (opt, solo si accepted)"}`) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es el oponente) | `404` (Amistoso no encontrado) | `409` (Amistoso ya resuelto) | `422` (Lineup inválida o jugadores sin comportamiento asignado)
 
-#### `GET /users/me/friendlies`
-*   **Descripción:** Historial de amistosos del usuario.
-*   **Input:** Query params: `?status=finished|pending&page=int&pageSize=int`
-*   **Output:** `200` (OK: `[{"id": "str", "opponent_club": {"id": "str", "name": "str", "avatar_url": "str"}, "status": "finished|pending|accepted|rejected", "result": {"user_score": "int", "opponent_score": "int"}}, ...]`) | `400` (Bad Request) | `401` (No autorizado)
+#### `GET /friendlies`
+*   **Descripción:** Historial de amistosos del usuario. Permite filtrar por dirección (enviados o recibidos), por estado, y paginar los resultados.
+*   **Input:** Query params: `?direction (opt)=sent|received&status(opt)=finished|pending&page(opt)=int&pageSize(opt)=int`
+*   **Output:** `200` (OK: `{"items": [{"id": "str", "opponent_club": {"id": "str", "name": "str", "avatar_url": "str"}, "status": "pending|accepted|rejected|finished", "user_is_sender": "bool", "result": {"user_score": "int", "opponent_score": "int"} | null, match_id: str | null}, ...], "totalPages": "int"}`) | `401` (No autorizado) | `422` (Parámetros de query inválidos)
 
 
 #### `DELETE /leagues/{id}/quitLeague`
