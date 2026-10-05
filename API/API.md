@@ -212,6 +212,11 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 *   **Input:** Ninguno
 *   **Output:** `200` (OK: `[{"id": "str", "name": "str", "current_teams": "int", "max_teams": "int", "status": "pending|in_progress|finished"}, ...]`) | `400` (Bad Request) | `401` (No autorizado)
 
+#### `DELETE /leagues/{id}/quitLeague`
+*   **Descripción:**  El usuario logueado abandona una liga en la que está inscripto.
+*   **Input:** URL Param: id (ID de la Liga)
+*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado)  | 403 (No participa en la liga o es el anfitrión) | 404 (No encontrada) | 409 (La liga ya comenzó)
+
 ---
 
 ### Amigos
@@ -250,13 +255,6 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 *   **Descripción:** Historial de amistosos del usuario. Permite filtrar por dirección (enviados o recibidos), por estado, y paginar los resultados.
 *   **Input:** Query params: `?direction (opt)=sent|received&status(opt)=finished|pending&page(opt)=int&pageSize(opt)=int`
 *   **Output:** `200` (OK: `{"items": [{"id": "str", "opponent_club": {"id": "str", "name": "str", "avatar_url": "str"}, "status": "pending|accepted|rejected|finished", "user_is_sender": "bool", "result": {"user_score": "int", "opponent_score": "int"} | null, match_id: str | null}, ...], "totalPages": "int"}`) | `401` (No autorizado) | `422` (Parámetros de query inválidos)
-
-
-#### `DELETE /leagues/{id}/quitLeague`
-*   **Descripción:**  El usuario logueado abandona una liga en la que está inscripto.
-
-*   **Input:** URL Param: id (ID de la Liga)
-*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado)  | 403 (No participa en la liga o es el anfitrión) | 404 (No encontrada) | 409 (La liga ya comenzó)
 
 ---
 
@@ -329,8 +327,8 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 
 #### `GET /inbox`
 *   **Descripción:** Lista de notificaciones del usuario (solicitudes de amistad e invitaciones a amistosos).
-*   **Input:** Query params: `?status=pending|accepted|rejected&page=int&pageSize=int`
-*   **Output:** `200` (OK: `[{"id": "str", "type": "friend_request|friendly_invite", "sender": {"id": "str", "username": "str"}, "recipient": {"id": "str", "username": "str"}, "status": "pending|accepted|rejected", "created_at": "str"}, ...]`) | `400` (Bad Request) | `401` (No autorizado)
+*   **Input:** Query params: `?status(opt)=pending|accepted|rejected&page(opt)=int&pageSize(opt)=int`
+*   **Output:** `200` (OK: `{items: [{"id": "str", "type": "friend_request|friendly_invite", "sender": {"id": "str", "username": "str"}, "recipient": {"id": "str", "username": "str"}, "status": "pending|accepted|rejected|finished", "created_at": "str", match_id: str|null}, ...], total_pages:int`) | `400` (Bad Request) | `401` (No autorizado)
 
 ---
 
