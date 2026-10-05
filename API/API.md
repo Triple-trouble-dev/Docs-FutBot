@@ -327,8 +327,8 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 
 #### `GET /inbox`
 *   **Descripción:** Lista de notificaciones del usuario (solicitudes de amistad e invitaciones a amistosos).
-*   **Input:** Query params: `?status=pending|accepted|rejected&page=int&pageSize=int`
-*   **Output:** `200` (OK: `[{"id": "str", "type": "friend_request|friendly_invite", "sender": {"id": "str", "username": "str"}, "recipient": {"id": "str", "username": "str"}, "status": "pending|accepted|rejected", "created_at": "str"}, ...]`) | `400` (Bad Request) | `401` (No autorizado)
+*   **Input:** Query params: `?status(opt)=pending|accepted|rejected&page(opt)=int&pageSize(opt)=int`
+*   **Output:** `200` (OK: `{items: [{"id": "str", "type": "friend_request|friendly_invite", "sender": {"id": "str", "username": "str"}, "recipient": {"id": "str", "username": "str"}, "status": "pending|accepted|rejected|finished", "created_at": "str", match_id: str|null}, ...], total_pages:int`) | `400` (Bad Request) | `401` (No autorizado)
 
 ---
 
