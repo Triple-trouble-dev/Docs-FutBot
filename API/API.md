@@ -212,6 +212,11 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 *   **Input:** Ninguno
 *   **Output:** `200` (OK: `[{"id": "str", "name": "str", "current_teams": "int", "max_teams": "int", "status": "pending|in_progress|finished"}, ...]`) | `400` (Bad Request) | `401` (No autorizado)
 
+#### `DELETE /leagues/{id}/quitLeague`
+*   **Descripción:**  El usuario logueado abandona una liga en la que está inscripto.
+*   **Input:** URL Param: id (ID de la Liga)
+*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado)  | 403 (No participa en la liga o es el anfitrión) | 404 (No encontrada) | 409 (La liga ya comenzó)
+
 ---
 
 ### Amigos
@@ -250,13 +255,6 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 *   **Descripción:** Historial de amistosos del usuario. Permite filtrar por dirección (enviados o recibidos), por estado, y paginar los resultados.
 *   **Input:** Query params: `?direction (opt)=sent|received&status(opt)=finished|pending&page(opt)=int&pageSize(opt)=int`
 *   **Output:** `200` (OK: `{"items": [{"id": "str", "opponent_club": {"id": "str", "name": "str", "avatar_url": "str"}, "status": "pending|accepted|rejected|finished", "user_is_sender": "bool", "result": {"user_score": "int", "opponent_score": "int"} | null, match_id: str | null}, ...], "totalPages": "int"}`) | `401` (No autorizado) | `422` (Parámetros de query inválidos)
-
-
-#### `DELETE /leagues/{id}/quitLeague`
-*   **Descripción:**  El usuario logueado abandona una liga en la que está inscripto.
-
-*   **Input:** URL Param: id (ID de la Liga)
-*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado)  | 403 (No participa en la liga o es el anfitrión) | 404 (No encontrada) | 409 (La liga ya comenzó)
 
 ---
 
