@@ -136,7 +136,7 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 #### `GET /clubs/{id}/lineup`
 *   **Descripción:** Obtiene la alineación actual del club.
 *   **Input:** URL Param: `id` (ID del Club)
-*   **Output:** `200` (OK: `{"formation": "str", "starters": [{"id": "str", "order": "int"}, ...], "substitutes": ["id1", "id2", "id3"]}`) | `400` (Bad Request) | `401` (No autorizado) | `404` (Club no encontrado)
+*   **Output:** `200` (OK: `{"formation": "str", "starters": [{"id": "str", "order": "int"}, ...], "substitutes": ["id1", "id2", "id3"]}`) | `401` (No autorizado) | `404` (Club no encontrado)
 
 #### `PUT /clubs/{id}/lineup`
 *   **Descripción:** Define/Sobrescribe la alineación predeterminada completa del club.
