@@ -230,7 +230,7 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 #### `PATCH /friends/requests/{id}`
 *   **Descripción:** Acepta o rechaza una solicitud de amistad entrante.
 *   **Input:** `{"status": "accepted|rejected"}`
-*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es el destinatario) | `404` (Solicitud no encontrada) | `422` (Estado inválido)
+*   **Output:** `200` `{"sender_id":"str", "receiver_id":"str", "status=pending|accepted|rejected}` (OK) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es el destinatario) | `404` (Solicitud no encontrada) | `422` (Estado inválido)
 
 #### `GET /friends`
 *   **Descripción:** Lista los amigos del usuario.
