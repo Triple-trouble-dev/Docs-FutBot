@@ -49,7 +49,7 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 #### `POST /clubs`
 *   **Descripción:** Crea el club asociado al usuario.
 *   **Input:** `{"name": "str", "avatar_url": "str", "primary_color": "str", "secondary_color": "str"}`
-*   **Output:** `201` (Creado) | `400` (Bad Request) | `401` (No autorizado) | `409` (Usuario ya tiene club o nombre en uso) | `422` (Datos inválidos)
+*   **Output:** `{"id": "string", "name": "string", "avatar_url": "string", "primary_color": "string", "secondary_color": "string"}` `201` (Creado) | `400` (Bad Request) | `401` (No autorizado) | `409` (Usuario ya tiene club o nombre en uso) | `422` (Datos inválidos)
 
 #### `GET /clubs`
 *   **Descripción:** Lista/Busca clubes (excluyendo el club propio del usuario).
