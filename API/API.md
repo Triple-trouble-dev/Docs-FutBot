@@ -360,6 +360,8 @@ El servidor envía mensajes en formato JSON con la estructura `{"event": "nombre
   Termina la pausa, se reanuda el juego.
 - **`match_end`**: `{"event": "match_end"}`
   Finaliza el partido y se limpia el entorno de simulación.
+- **`error`**: `{"error": error message}`
+  Errores como intentar cambiar el comportamiento de un jugador que no te pertenece
 
 ### Flujo Cliente -> Servidor
 
