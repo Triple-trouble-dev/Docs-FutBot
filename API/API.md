@@ -163,19 +163,20 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 ### Ligas
 
 #### `POST /leagues`
-*   **Descripción:** Crea una liga y une al creador (anfitrión).
-*   **Input:** `{"name": "str", "max_teams": "int", "min_teams": "int", "match_duration": "int", "is_private": "bool", "password": "str (opt)", "lineup": {...}}`
+*   **Descripción:** Crea una liga y une al creador (anfitrión). Si no se envía nada en decided_by_penalties se crea con False
+*   **Input:** `{"name": "str", "max_teams": "int", "min_teams": "int", "match_duration": "int", "is_private": "bool", "password": "str (opt)", "lineup": {...}, "decided_by_penalties": "bool"}`
 *   **Output:** `201` (Creado) | `400` (Bad Request) | `401` (No autorizado) | `409` (Nombre en uso) | `422` (Datos inválidos)
+`{"id": str, "name": "str", "host_club_id": "str", "min_teams": "int", "max_teams": "int", "match_duration": "int", "is_private": "bool", "status": "str", "decided_by_penalties": "bool"}`
 
 #### `GET /leagues`
 *   **Descripción:** Busca/Lista ligas disponibles para unirse o activas.
 *   **Input:** Query params: `?q=str&page=int&pageSize=int`
-*   **Output:** `200` (OK: `[{"id": "str", "name": "str", "min_teams": "int", "max_teams": "int", "current_teams": "int", "match_duration": "int", "is_private": "bool", "status": "pending|in_progress|finished"}, ...]`) | `400` (Bad Request) | `401` (No autorizado)
+*   **Output:** `200` (OK: `[{"id": "str", "name": "str", "min_teams": "int", "max_teams": "int", "current_teams": "int", "match_duration": "int", "is_private": "bool", "status": "pending|in_progress|finished", "decided_by_penalties": "bool"}, ...]`) | `400` (Bad Request) | `401` (No autorizado)
 
 #### `GET /leagues/{id}`
 *   **Descripción:** Detalle de una liga (estado, inscriptos, etc).
 *   **Input:** URL Param: `id` (ID de la Liga)
-*   **Output:** `200` (OK: `{"id": "str", "name": "str", "match_duration": "int", "min_teams": "int", "max_teams": "int", "current_teams": "int", "is_private": "bool", "status": "pending|in_progress|finished", "host_club_id": "str", "teams": [{"club_id": "str", "name": "str", "avatar_url": "str"}]}`) | `400` (Bad Request) | `401` (No autorizado) | `404` (No encontrado)
+*   **Output:** `200` (OK: `{"id": "str", "name": "str", "match_duration": "int", "min_teams": "int", "max_teams": "int", "current_teams": "int", "is_private": "bool", "status": "pending|in_progress|finished", "host_club_id": "str", "teams": [{"club_id": "str", "name": "str", "avatar_url": "str"}], "decided_by_penalties": "bool"}`) | `400` (Bad Request) | `401` (No autorizado) | `404` (No encontrado)
 
 #### `GET /leagues/{id}/ranking`
 *   **Descripción:** Devuelve la tabla de posiciones de la liga.
