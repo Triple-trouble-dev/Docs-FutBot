@@ -294,26 +294,10 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 *   **Input:** URL Param: `id` (ID del Partido)
 *   **Output:** `200` (OK: `{"status": "Match started"}`) | `404` (Match not loaded in memory)
 
-#### `GET /users/me/matches`
-*   **Descripción:** Lista de partidos del usuario (jugados, programados o en curso).
-*   **Input:** Query params: `?status=finished|scheduled|in_progress&page=int&pageSize=int`
-*   **Output:** `200` (OK: `[{"id": "str", "league_id": "str (opt)", "league_name": "
-
-#### `POST /matches/{id}/start`
-*   **Descripción:** Dispara el inicio del loop de simulación asíncrona del motor de físicas en segundo plano. Al finalizar, elimina el partido de la memoria.
-*   **Input:** URL Param: `id` (ID del Partido).
-*   **Output:** `200` (OK: `{"status": "Match started"}`) | `404` (Match not found).
-
 #### `GET /matches/{id}`
 *   **Descripción:** Obtiene un snapshot inicial o final del partido vía REST.
 *   **Input:** URL Param: `id` (ID del Partido).
 *   **Output:** `200` (OK: `{"id": "str", "league_id": "str (opt)", "type": "league|friendly", "status": "scheduled|in_progress|finished", "duration": "int", "match_time": "float", "home_club": {"id": "str", "name": "str", "avatar_url": "str", "score": "int"}, "away_club": {"id": "str", "name": "str", "avatar_url": "str", "score": "int"}}`) | `400` (Bad Request) | `401` (No autorizado) | `404` (No encontrado).
-
-#### `GET /users/me/matches`
-*   **Descripción:** Lista de partidos del usuario (jugados, programados o en curso).
-*   **Input:** Query params: `?status=finished|scheduled|in_progress&page=int&pageSize=int`.
-*   **Output:** `200` (OK: `[{"id": "str", "league_id": "str (opt)", "league_name": "str (opt)", "type": "league|friendly", "status": "finished|scheduled|in_progress", "opponent_club": {"id": "str", "name": "str", "avatar_url": "str"}, "result": {"user_score": "int", "opponent_score": "int"}, "match_time": "float (opt)"}, ...]`) | `400` (Bad Request) | `401` (No autorizado).
----
 
 ### Ranking Global
 
