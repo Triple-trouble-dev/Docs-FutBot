@@ -143,21 +143,6 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 *   **Input:** `{"formation": "str", "starters": [{"id": "str", "order": "int"}, ...], "substitutes": ["id4", "id5", "id6"]}`
 *   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es dueño) | `404` (Club no encontrado) | `409` (Jugadores no pertenecen o reglas de lineup violadas) | `422` (Faltan datos/jugadores)
 
-#### `PATCH /clubs/{id}/lineup/formation`
-*   **Descripción:** Modifica el esquema táctico.
-*   **Input:** `{"formation": "str"}`
-*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es dueño) | `404` (Club no encontrado) | `422` (Formación inválida)
-
-#### `PUT /clubs/{id}/lineup/starters`
-*   **Descripción:** Modifica los 3 jugadores titulares y sus posiciones.
-*   **Input:** `[{"id": "str", "order": "int"}, ...]`
-*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es dueño) | `404` (Club no encontrado) | `409` (Reglas violadas) | `422` (Cantidad/Datos incorrectos)
-
-#### `PUT /clubs/{id}/lineup/substitutes`
-*   **Descripción:** Modifica los 3 jugadores suplentes.
-*   **Input:** `["id1", "id2", "id3"]`
-*   **Output:** `200` (OK) | `400` (Bad Request) | `401` (No autorizado) | `403` (No es dueño) | `404` (Club no encontrado) | `409` (Reglas violadas) | `422` (Cantidad/Datos incorrectos)
-
 ---
 
 ### Ligas
