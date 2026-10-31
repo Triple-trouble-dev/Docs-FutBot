@@ -72,11 +72,9 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 *   **Output:** `200` (OK: `{"matches_played": "int", "wins": "int", "draws": "int", "losses": "int", "goals_scored": "int", "goals_conceded": "int", "win_rate": "float"}`) | `400` (Bad Request) | `401` (No autorizado) | `404` (No encontrado)
 
 #### `GET /clubs/{id}/matches`
-*   **Descripción:** Lista de partidos de un club (jugados o por jugar).
-*   **Input:** URL Param: `id` (ID del Club), Query params: `?status=finished|scheduled|in_progress&page=int&pageSize=int`
-*   **Output:** `200` (OK: `[{"id": "str", "league_id": "str (opt)", "league_name": "str (opt)", "type": "league|friendly", "status": "finished|scheduled|in_progress", "opponent_club": {"id": "str", "name": "str", "avatar_url": "str"}, "result": {"club_score": "int", "opponent_score": "int"}}, ...]`) | `400` (Bad Request) | `401` (No autorizado) | `404` (No encontrado)
-
----
+*   **Descripción:** Lista de partidos de un club (jugados o por jugar), del más reciente al más antiguo.
+*   **Input:** URL Param: `id` (ID del Club), Query params: `?status(opt)=finished|scheduled|in_progress&page(opt)=int&pageSize(opt)=int`
+*   **Output:** `200` (OK: `{"items": [{"match_id": "str", "league_id": "str | null", "league_name": "str | null", "type": "league|friendly", "status": "finished|scheduled|in_progress", "opponent_club": {"id": "str", "name": "str", "avatar_url": "str"}, "match_result": {"club_score": "int", "opponent_score": "int"} | null}, ...], "totalPages": "int"}`) | `400` (Bad Request) | `401` (No autorizado) | `404` (No encontrado)
 
 ### Jugadores
 
