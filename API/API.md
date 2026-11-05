@@ -287,9 +287,9 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 ### Ranking Global
 
 #### `GET /ranking/global`
-*   **Descripción:** Obtiene el ranking global de clubes.
+*   **Descripción:** Obtiene el ranking global de clubes según los puntos acumulados en ligas públicas. Un club sin partidos en ligas públicas no figura. La `position` es la posición global.
 *   **Input:** Query params: `?q=str&page=int&pageSize=int`
-*   **Output:** `200` (OK: `[{"position": "int", "club_id": "str", "name": "str", "avatar_url": "str", "points": "int", "is_user_club": "bool"}, ...]`) | `400` (Bad Request)
+*   **Output:** `200` (OK: `{"items": [{"position": "int", "club_id": "str", "name": "str", "avatar_url": "str", "points": "int", "wins": "int", "losses": "int", "goals_for": "int", "goals_against": "int", "is_user_club": "bool"}, ...], "totalPages": "int"}`) | `400` (Bad Request: `page` o `pageSize` menores a 1) | `401` (No autorizado)
 
 ---
 
