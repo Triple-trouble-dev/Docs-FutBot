@@ -42,6 +42,11 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 *   **Input:** Ninguno.
 *   **Output:** `200` (OK: `{"id": "str", "username": "str", "email": "str", "club_id": "str (opt)", "onboarding_status": "account|club|players|lineup|completed"}`) | `400` (Bad Request) | `401` (No autorizado)
 
+#### `PATCH /users/me`
+*   **Descripción:** Modifica el nombre de usuario y/o el avatar del club del usuario logueado.
+*   **Input:** `multipart/form-data`: `username` (str, opt), `avatar` (archivo, opt). Al menos uno es requerido.
+*   **Output:** `200` OK `{"username": "str", "avatar_url": "str"}`| `400` (Bad Request) | `401` (No autorizado) | `404` (Usuario no encontrado / sin club) | `422` (Datos inválidos / nombre de usuario en uso)
+
 ---
 
 ### Clubes
