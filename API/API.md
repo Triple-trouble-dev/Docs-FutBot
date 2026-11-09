@@ -179,9 +179,9 @@ Este documento especifica el contrato de la API. Se divide en tres partes princi
 *   **Output:** `200` (OK: `[{"round": "int", "matches": [{"match_id": "str", "home_club": {"id": "str", "name": "str"}, "away_club": {"id": "str", "name": "str"}, "status": "scheduled|in_progress|finished", "result": {"home_score": "int", "away_score": "int"}}]}, ...]`) | `400` (Bad Request) | `401` (No autorizado) | `404` (No encontrado) | `409` (Fixture no generado, liga no empezó)
 
 #### `GET /leagues/{id}/matches`
-*   **Descripción:** Lista de partidos de una liga (resultados detallados/recientes).
+*   **Descripción:** Obtiene el historial de partidos de una liga, ordenados por ronda descendente y, dentro de cada ronda, por ID descendente.
 *   **Input:** URL Param: `id` (ID de la Liga), Query params: `?page=int&pageSize=int`
-*   **Output:** `200` (OK: `[{"id": "str", "round": "int", "home_club": {"id": "str", "name": "str"}, "away_club": {"id": "str", "name": "str"}, "status": "scheduled|in_progress|finished", "result": {"home_score": "int", "away_score": "int"}}, ...]`) | `400` (Bad Request) | `401` (No autorizado) | `404` (No encontrado)
+*   **Output:** `200` (OK: `{"items": [{"match_id": "str", "round": "int | null", "by_penalties": "bool", "home_club": {"club_id": "str", "name": "str", "avatar_url": "str"}, "away_club": {"club_id": "str", "name": "str", "avatar_url": "str"}, "status": "scheduled|in_progress|finished", "result": {"home_score": "int", "away_score": "int"} | null}, ...], "totalPages": "int"}`) | `400` (Bad Request: página o tamaño de página menor que 1) | `401` (No autorizado) | `404` (Liga no encontrada)
 
 #### `POST /leagues/{id}/join`
 *   **Descripción:** Unirse a una liga. Los jugadores deben tener un comportamiento asignado para poder competir.
